@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-28T11:58:58.288Z",
+  "generatedAt": "2026-11-29T12:10:32.383Z",
   "retentionDays": 120,
-  "count": 50,
+  "count": 52,
   "items": [
     {
       "id": "b2c970de7bce",
@@ -16,6 +16,34 @@
       ],
       "category": "news",
       "firstSeen": "2026-11-28T11:58:58.287Z"
+    },
+    {
+      "id": "fc7731e31faa",
+      "title": "India fixes Election Commission website flaw exposing voters' personal data",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9ldEFhTEU1dTA5RTJUTTEyemcwbnlaLVpfMVdPZW9EbmhrZm41ckdSVkQ2RVhRV3hkRzVudk41MmpCWWZCSVVDS1FpeXFpVmM?oc=5",
+      "publisher": "Hum News English",
+      "publisherUrl": "https://www.humenglish.com",
+      "published": "2026-11-27T08:10:39.000Z",
+      "description": "",
+      "countries": [
+        "SA"
+      ],
+      "category": "news",
+      "firstSeen": "2026-11-29T12:10:32.382Z"
+    },
+    {
+      "id": "fd09d675d3f6",
+      "title": "FIFA Confirms Cyber Attack, Says Personal Data Stolen",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNTXdoNlRmVHhxMS15WEVERTVreklxbjlQNW1hR3RCYktoWTZrUG5XY1hzWlpJMlYxdzgtcEpoeHhTaDVRcnpVcEtHX281eDB6d1BsWEF2MlJkbEFCV2EyS3ZJZTE2bzJoZEpCWUt3cEJJcmVRZ0JPQzdCUzJ1d2RQeEdn?oc=5",
+      "publisher": "The Whistler Newspaper",
+      "publisherUrl": "https://thewhistler.ng",
+      "published": "2026-11-26T16:26:07.000Z",
+      "description": "",
+      "countries": [
+        "KW"
+      ],
+      "category": "news",
+      "firstSeen": "2026-11-29T12:10:32.382Z"
     },
     {
       "id": "6051e6900706",
