@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T05:53:53.751Z",
+  "generatedAt": "2026-12-11T08:45:22.349Z",
   "retentionDays": 120,
   "categories": {
     "projects": "Grid projects & awards",
@@ -399,6 +399,913 @@
   "count": 3000,
   "items": [
     {
+      "id": "97c2a8636ba2",
+      "title": "Voltec Solar invests €1.5m as it unveils a lightweight 7.5 kg aluminium-framed module",
+      "url": "https://www.alcircle.com/news/voltec-solar-invests-1-5m-as-it-unveils-a-lightweight-7-5-kg-aluminium-framed-module-122313",
+      "publisher": "AL Circle",
+      "publisherUrl": "https://www.alcircle.com",
+      "published": "2026-12-11T08:43:15.363Z",
+      "description": "",
+      "categories": [
+        "demand",
+        "aluminium"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": "€1.5m",
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 1
+    },
+    {
+      "id": "e5984568e8dd",
+      "title": "China's 2027 grid reforms put renewable developers ahead with 2-day response rule",
+      "url": "https://www.alcircle.com/news/china-s-2027-grid-reforms-put-renewable-developers-ahead-with-2-day-response-rule-122312",
+      "publisher": "AL Circle",
+      "publisherUrl": "https://www.alcircle.com",
+      "published": "2026-12-11T08:41:32.157Z",
+      "description": "",
+      "categories": [
+        "projects"
+      ],
+      "regions": [
+        "China"
+      ],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
+      "id": "34c432ad0394",
+      "title": "Leh renewable transmission project awarded to POWERGRID",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5zRTlWT3hjRFVBRXhFcGVjaHYwLS0tMmdrd0VYenhFRWYwWXBaYUUzd2F2SS1SSkJyQWFiQ0RBZEhCbFNDMEgyWmdmalE1V3ppZW5PV1Nka0ZDelJFNVp2VHVlUFdEMXFEOHZhTDVHd3laN2pkVnpTQ013?oc=5",
+      "publisher": "Urban Acres",
+      "publisherUrl": "https://urbanacres.in",
+      "published": "2026-12-11T08:40:18.000Z",
+      "description": "",
+      "categories": [
+        "projects"
+      ],
+      "regions": [
+        "India"
+      ],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [
+        "POWERGRID"
+      ],
+      "actor": null,
+      "stage": "Award",
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 2,
+      "dupOf": "9d6319c03d0b"
+    },
+    {
+      "id": "359143527b53",
+      "title": "Masdar bags 3.2GW UAE solar titan with record-low bid",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQOGtia052RkF5bjhNQmxqRnVzak5mQlFYZ1EzWjI2UElGQ25QQUtPZ2hRcFRadXhpMW52U0h1X05KWGVZUm16b1FtU012ZHktbk1rcnd3QmFVX011aTVwQ0VWUk51MV9HN3NpNzgxT0JWalhnX3VhSG1KdE9PNEVMTHYtREIxUWRxaVBJ?oc=5",
+      "publisher": "reNEWS",
+      "publisherUrl": "https://www.renews.biz",
+      "published": "2026-12-11T08:38:50.000Z",
+      "description": "",
+      "categories": [
+        "tenders",
+        "demand"
+      ],
+      "regions": [
+        "UAE"
+      ],
+      "markets": [
+        "Middle East"
+      ],
+      "companies": [],
+      "actor": "Masdar",
+      "stage": "Award",
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 4
+    },
+    {
+      "id": "9d6319c03d0b",
+      "title": "POWERGRID bags Rs 314.27 billion renewable transmission project in Leh",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPVnh2QWV2YWtPbk0tTktONGxxWDhpLWpOU2xUeEw4V29UZzNwREdVTlRYNWxTZ3RZTk1tb2EzSE9ZbjlQTmxGZWtKdVdLdjJfQkhsV2p0ejVZSkg3N0NYVkxzQXFIdlhxdXotYjlaZElsNlBOTVpHSEU1Q1VPLXBJQ2RxdVRyMHNtSlJ0MmVvRUpqYUx4WVRqWjRJYmVsVXdBSGtGVkRsb3RtVnBpVkE?oc=5",
+      "publisher": "Renewable Watch",
+      "publisherUrl": "https://renewablewatch.in",
+      "published": "2026-12-11T08:24:23.000Z",
+      "description": "",
+      "categories": [
+        "projects"
+      ],
+      "regions": [
+        "India"
+      ],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [
+        "POWERGRID"
+      ],
+      "actor": "POWERGRID",
+      "stage": "Award",
+      "value": "Rs 314.27 billion",
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 3,
+      "similar": 3
+    },
+    {
+      "id": "5651e22ddc30",
+      "title": "Romania's Electrica wins approval for €355M EIB loan, eyes battery storage",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdlR4eGx5ZXZRT2FpalBkdWN4a2RPc2c2MG1VZ1FBU3YzcERnY3o2UTVVbkJPUFhubU5YSDRJMlNTVHBsNlZ5b2EtSDBqZHJiRXdfU2tWalREaWRtZGVMVGpoa2VaTUt1MmRPODZmcG5XTlg1RFo1NG9LaWZTLXNFa1ByOU90X3puNWIwVndma3FHWURoMnp5X0Nwc282UWk3UlE1VVJHUkZKZw?oc=5",
+      "publisher": "Dealroom",
+      "publisherUrl": "https://app.dealroom.co",
+      "published": "2026-12-11T08:17:42.000Z",
+      "description": "",
+      "categories": [
+        "demand"
+      ],
+      "regions": [
+        "Nordics & Eastern Europe",
+        "Europe"
+      ],
+      "markets": [
+        "Europe"
+      ],
+      "companies": [],
+      "actor": "Romania's Electrica",
+      "stage": "Award",
+      "value": "€355M",
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 3
+    },
+    {
+      "id": "f311c6631213",
+      "title": "Masdar named preferred bidder for $2.98bn solar park in Dubai",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNVkRweFFNTFB0NjQxQjNkY1RCOEhfVnQ5dmNEcmwyYlp1YUR5RnV3TE5lVEJyWmhaejF1MC1CMjJ0S3kzaHVXNnQyUWVPV1Fzb016S1lJQlZ2aWlqdm1aajlKNGlISkhIZUhtR0pJeGlHaXZhUXdjdXB1Z1Z0OURieUlNSDgydw?oc=5",
+      "publisher": "Power Technology",
+      "publisherUrl": "https://www.power-technology.com",
+      "published": "2026-12-11T08:11:21.000Z",
+      "description": "",
+      "categories": [
+        "tenders",
+        "demand"
+      ],
+      "regions": [
+        "UAE"
+      ],
+      "markets": [
+        "Middle East"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": "Tender",
+      "value": "$2.98bn",
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 5,
+      "similar": 1
+    },
+    {
+      "id": "c07dc950d78b",
+      "title": "Chinese Firms Drive Rapid Expansion of Indonesia's Aluminium Smelting Capacity",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOTVI5X3Zlc3Z3XzFLR0VkeU1BTjRYQThaam1qM1Nnc19PYTRCYnY1NlJiNGtMa3hBX0FvbnQtSnAzSER1ZmdwQ0dJaGlCLVBBRUdDOWJyc3hQQWFnSGd0X1JnMjhKMFc3UlEwVk9EdGlSTzRKc2dqNGtfejJOSm1jck10TTF3cnJPQkFLc3k1VlUxTnBrWWc?oc=5",
+      "publisher": "Wisevoter",
+      "publisherUrl": "https://wisevoter.com",
+      "published": "2026-12-11T08:02:00.000Z",
+      "description": "",
+      "categories": [
+        "aluminium"
+      ],
+      "regions": [
+        "China",
+        "Southeast Asia"
+      ],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
+      "id": "452592957335",
+      "title": "Leh Transmission System Gets ₹31,427 Crore Nod for 7.5 GW",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOdjdZNGlybVB2dkJYV2pSMVUzVjVDTVhHWFJ0VTYxMlpvaXRqbk1SMjB1VDJPeEdNQ24ySUR5QXFCZU96TWdpTEh3R0xWbVA4VjNmNFBITGI3bDF0YW1HajdMUVliWEZvSXpoRkpVRWVuNVV5azN5SzhsY0MyeDQ1d3BBM2FaQWpBaXVqMmx5N0pxZlZF?oc=5",
+      "publisher": "Elets Technomedia",
+      "publisherUrl": "https://smartcity.eletsonline.com",
+      "published": "2026-12-11T07:48:42.000Z",
+      "description": "",
+      "categories": [
+        "projects",
+        "demand"
+      ],
+      "regions": [
+        "India"
+      ],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": "₹31,427 Crore",
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 1,
+      "similar": 5
+    },
+    {
+      "id": "78196b23bee9",
+      "title": "CAAR Delhi Allows Withdrawal of Solar Aluminium Profile Classification Application",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQOWc4dHlpRlVrWk5OMUtra1ZiSFRXZjdzeTRYQVFhaElqZHlQdzlDT0hsUl8wMW43eDVRVGdCdjc0OFoxTVJnV2owZDVRUVBYTkw5S0JhSEFzMmJxUGRMMl9zQkRWeXUwaGI5Z1NhTWRfYVBhXzUycVhSX1hXc0k1SUtxSk14bWlxLTFnOVRiMDNtQkZncmxuSTdSSVpNb0Nocl80NzZWVDNrSW5J?oc=5",
+      "publisher": "TaxGuru",
+      "publisherUrl": "https://taxguru.in",
+      "published": "2026-12-11T07:47:09.000Z",
+      "description": "",
+      "categories": [
+        "demand",
+        "aluminium"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
+      "id": "5500cb2f602e",
+      "title": "PLN Butuh Investasi US$ 29 Miliar untuk Bangun Nusantara Grid",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQM1UtQzFHMXlxNWxnaTdlMjhDSjBFdVF1SEF6aEZ1aHFyZHN2RkNkbTFvTHRYbXRXbGF5NE02TERLaGFObWo5VDh2ZHFGeUlSZi1McWRMUC10RFhWXzdIcUVsLVZEREN3Y05HY0RHQzRBeDFKZkloRVJ6ZTc5WnhibEhEY2FBaWVKRzFRRzNKUFVNd1cxS3NDV21zd9IBlAFBVV95cUxNVXo1U2ZBVXBmeC1TVzRFcGs5SlJhNzZzNHFIMW5LSnhnT2VnSlB0QUMxMnRKUXVaUDZrVnVwbDhHS0RSTy1qT1piLV9nRFFTUXRXcXNBbG9ISFdBbkFyYzlpdUNoTFBER01PMWxJRTBxQ2M1aV9La251amJzQUtYQUx0Z1dkdUZxU1Z0NGZ2UEZ3QkFs?oc=5",
+      "publisher": "kontan.co.id",
+      "publisherUrl": "https://industri.kontan.co.id",
+      "published": "2026-12-11T07:42:50.000Z",
+      "description": "",
+      "categories": [
+        "projects"
+      ],
+      "regions": [
+        "Southeast Asia"
+      ],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
+      "id": "174861823807",
+      "title": "Chinese-led consortium submits sole bid for rehabilitation of 747MW Guddu power plant",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQSUpadm9nMUJNdXJIU0cwTkd6WkN6Z0k0emZFZERaZ3AtczZwZHJzY29qSldtWXEwdVI5QUFEY3BpQzF1SS1tY2szRFZxZ1Y4dGZXekRHeUlMeG5UR2hzLUNRTkdwOFFHVVJNeTJTcEFQUUFTdzFDanktWE5FQUt5V0o4QTBhTGtBclBaSm9LNmpXdThwSW12N0hxQ29SNXhEZU4wQURRbnRpYXMtQldYV1RXWmxZdHQxLWQ3VTlJS2RxTkg5T3VJalFxZjQ?oc=5",
+      "publisher": "Profit by Pakistan Today",
+      "publisherUrl": "https://profit.pakistantoday.com.pk",
+      "published": "2026-12-11T07:42:02.000Z",
+      "description": "",
+      "categories": [
+        "tenders",
+        "demand"
+      ],
+      "regions": [
+        "China"
+      ],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": "Tender",
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 2
+    },
+    {
+      "id": "493a8c42a760",
+      "title": "Apar Industries In Ongoing Discussions For Strategic Partnership, Joint Venture, Acquisition",
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNRFJrU2FMZTAwM0RoeXN6SkhIRVlGaE5oZ05COUhUU1hZUVkxQi01Qk5SekNSRmdZU0w5X2JtZ01GWE01eEIyNm1ValV2VEQyWFJ4alk4ZHhUV0gyd001V3Q1QkRnMTM0LVN1X1pxNXFRdy02bjZDdEpyemtsSGk4R29tSU1PVEFKSHFmWnQzeGxIYkVaX01tRjhBSkQ0SnctT3EwWlYxeGpJMnlSUEFNM1lta1FDLUdHekdlTUs3aEVvZHFtVGJJS2FfRXJIcGJGT1BmUzNFRlNkQU9uNmJ0a1d2NG9DUXZ4SWRLVGxkVkRudw?oc=5",
+      "publisher": "TradingView",
+      "publisherUrl": "https://www.tradingview.com",
+      "published": "2026-12-11T07:39:00.000Z",
+      "description": "",
+      "categories": [
+        "competitors"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [
+        "APAR Industries"
+      ],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 2
+    },
+    {
+      "id": "d54aaa12312b",
+      "title": "EEG Reform and Grid Package Head to Bundestag Vote – Energy Associations Push for EU Approval – Coalition Expects Lower System Costs",
+      "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxQUDJmRFVmMGs1YlVnaHpMMjJteXBaTFViZE9EVWdOLTFFd3FnWlEtQUxBUmdNOGptdnJxbHFMZzBOQVBCYlpJMkxSSEtrVzF0MXk0TXZUSlRRZ2VCdWtheVpMOERmaVk5blpyZW93dFV5c0pvYnF3Zlpkdy1lbzlKZkNWNE0wUHJ3aE40OHpEdnQzN2NzTlpCaFpNakVtWmJZUC12V05jYUNDVmlTWFhBeXlNLVNkVDk2TXd4a0Zvek1xMkZmeDJNU25QdlFIN09QYnFzdzEwM3RoX2RQZW44SnhIWlFRVUFjQUFkNjdNRVA4TUF1czd1UURWNjgzLUVzY0M1OHdRS3NUY29mVktIZVRtQUNOWUpqX1VJeWYyZw?oc=5",
+      "publisher": "www.renewable-energy-industry.com",
+      "publisherUrl": "https://www.renewable-energy-industry.com",
+      "published": "2026-12-11T07:33:06.000Z",
+      "description": "",
+      "categories": [
+        "projects"
+      ],
+      "regions": [
+        "Europe"
+      ],
+      "markets": [
+        "Europe"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
+      "id": "5e0375a92b92",
+      "title": "Telekom Malaysia deploys 4.3 MWp solar systems across data centres and campuses",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVDhUaHdkOWpZWU1oeWptX3FObC1OVXY4dTN2WlI3WWlHLVZUU2VENVg5bkIxbkVuRm5ZMTdwOF9HcHR5M3M5MFc3cTNNRDl3UVZCY0M1Qm5oRThKOXZ0Q3ZUbVFkZUF3dXdZYnRmYVJSanpIV0JJVDR3ZGsxSkxpMU9MVGU2SDhwalRvLUgwcUZrRDdZWW1FRGFFSFZlbVpubnE3ZHJpLVdwWGYxenNyN2tKWHJXWllFc21BbkZR?oc=5",
+      "publisher": "Telecompaper",
+      "publisherUrl": "https://www.telecompaper.com",
+      "published": "2026-12-11T07:32:32.000Z",
+      "description": "",
+      "categories": [
+        "demand"
+      ],
+      "regions": [
+        "Southeast Asia"
+      ],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
+      "id": "8ba641e8d2d2",
+      "title": "PLN Gandeng Investor Percepat Transisi Energi dan Bangun Super Grid",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQcHlvUDQzVVVmVGZweGVob0hGd2dEM1hmVlVfWnE3VWg2b1BDRGxMdjY0R2NPVE9FRFlXazBCT3JBRDBQVVFFaERMZ2NDMC05c0hUaC1HUUlNRVQ5THI0UlJrV2phVXVaZGMxN2pKVGo2TGh3aDdmTHF5QU5GTzYyQjg0UFVjbWYxNFhrcjBwNDJ0ckdaZnJ6cF9UZlpnUjZJYzdrV1pQZDdGcXZXTHNv?oc=5",
+      "publisher": "BeritaSatu.com",
+      "publisherUrl": "https://www.beritasatu.com",
+      "published": "2026-12-11T07:24:48.000Z",
+      "description": "",
+      "categories": [
+        "projects"
+      ],
+      "regions": [
+        "Southeast Asia"
+      ],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
+      "id": "132141d184f7",
+      "title": "Apar Industries addresses European acquisition rumours in media clarification",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQWVFIY2dhR3NjM2tMb0dwRkJZVlRvM2hMd0h0ajZwc0lQTERqQUVGTk1wXzJSVGNoSmdRZnZERG13cHZWVUZCYXBvYy1iR01KYVVEd3B4V054ZFItdTlJa3Mwb1R4SVh0ekVCNnVkNW1VMFFhNmQ0dGtCb0Rla2lSMndkbF95VkhpNEVKeXNWWUpCMFgxTGotcjlfY1FScVdKWVdleldYWGpKcTc2c3UwdEhON2k?oc=5",
+      "publisher": "Business Upturn",
+      "publisherUrl": "https://businessupturn.com",
+      "published": "2026-12-11T07:17:06.000Z",
+      "description": "",
+      "categories": [
+        "competitors"
+      ],
+      "regions": [
+        "Europe"
+      ],
+      "markets": [
+        "Europe"
+      ],
+      "companies": [
+        "APAR Industries"
+      ],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 2
+    },
+    {
+      "id": "573f3ce87c9b",
+      "title": "Copper falls as AI jitters return, heads for weekly drop",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBlNXpUckxNa2N3OV9CejlyQ3Z1YWZ2WjZQeUNBWVdpeTVBWUxqQ1JwOU1WXzRXSll2STVCSVNCNTZpWVlBZTB5NkU1VmNjb2dLb0xRVzJ30gFWQVVfeXFMUGU1elRyTE1rY3c5X0J6OXJDdnVhZnZaNlB5Q0FZV2l5NUFZTGpDUnA5TVZfNFdKWXZJNUJJU0I1NmlZWUFlMHk2RTVWY2NvZ0tvTFFXMnc?oc=5",
+      "publisher": "Business Recorder",
+      "publisherUrl": "https://www.brecorder.com",
+      "published": "2026-12-11T07:11:32.000Z",
+      "description": "",
+      "categories": [
+        "metals"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
+      "id": "7d77f91d8f02",
+      "title": "Labour’s Energy Resilience Strategy makes emergency preparedness key priority",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQa1REZEJvTWtSVTFVUTduTVJmU204RHlLUWw1TG1LRzZpRG5uZmItdlFtNVIwNExHenFUVVJYS2tId2o1T21nQUhJNzROckxmeURDN1RSMi1rZm9uME5aRkJ1azFlRDh5T0JhRUJoS0x6MnJFbUtuMGZzTDhTQjRIX1Bya1lRaDhXeEU5ZDBMZjNMcjVhQ2Y1alBad2xDdy1VXzhuSmZfM0t6SnA2a0FrZWI0eFYtM3BQSGJF?oc=5",
+      "publisher": "Energy Live News",
+      "publisherUrl": "https://www.energylivenews.com",
+      "published": "2026-12-11T07:10:01.000Z",
+      "description": "",
+      "categories": [
+        "government"
+      ],
+      "regions": [],
+      "markets": [
+        "Europe"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
+      "id": "f8f9b8c6c855",
+      "title": "MPE & European Aluminium report 76.5% aluminium beverage can recycling rate in Europe in 2024, avoiding 6.3mt of CO2 emissions",
+      "url": "https://www.alcircle.com/news/europe-recycles-76-5-of-aluminium-beverage-cans-in-2024-avoiding-6-3mt-of-co2-emissions-122309",
+      "publisher": "AL Circle",
+      "publisherUrl": "https://www.alcircle.com",
+      "published": "2026-12-11T07:09:52.203Z",
+      "description": "",
+      "categories": [
+        "aluminium"
+      ],
+      "regions": [
+        "Europe"
+      ],
+      "markets": [
+        "Europe"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
+      "id": "4c30aa7c501c",
+      "title": "Masdar Signs 400 MW Floating Solar Power Deal in Malaysia",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOHd3azl1X3Vyb3A3ZWktSWlOMzljT05YV2hWdkh1dlRSN25XSkxwSHNTS2tvWXhFQlJpbC0tNDNrV2ZTUmotQWdHSlc3dXJjSHlaNmgxRGRwcTBRdmY1Z3BwT2xPLWFIaC16dnhNRUM5cExkLXlaVUUtdDBWVVZ4QWdGQVNwdkZmdGh3?oc=5",
+      "publisher": "energynews.pro",
+      "publisherUrl": "https://energynews.pro",
+      "published": "2026-12-11T07:02:11.000Z",
+      "description": "",
+      "categories": [
+        "demand"
+      ],
+      "regions": [
+        "Southeast Asia"
+      ],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": "Award",
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 2,
+      "similar": 7
+    },
+    {
+      "id": "28b1e2e0ecd6",
+      "title": "Murum floating solar wins 400MW PPA",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBISm5XRlNYampqU1ZiUzc0V3V0MG9IWHZobXMyMER2QlZhOWdpbEJIMUVxU3RNd2RWc3hVUUpqcU5ueFQ3TGMxSHVxLTVyblFaNDN1YnZTVU5pRkdqeGk4Tm9LTl8yZVNCNHFrdG1KUnpfU2dTOGdIaw?oc=5",
+      "publisher": "Utilities Middle East",
+      "publisherUrl": "https://www.utilities-me.com",
+      "published": "2026-12-11T07:00:00.000Z",
+      "description": "",
+      "categories": [
+        "demand"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": "Award",
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 2,
+      "similar": 1
+    },
+    {
+      "id": "becf16daff87",
+      "title": "DEWA Selects Masdar For 3,200 MW Solar And 1,600 MW BESS Project At Record-Low Tariff of 2.485 US Cents/kWh",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxORGpPYU41NnpMNUxiNW9pc2QtYWw1X1gwU1hRNzBIT0VTYmVubUUzVjBFSXlGQ01sdzQ1bFE0a1hDcmNsa2ZWYVZZQ3FycHJsb01NU0dhV3F4OTBTVVhwVDl0ZXVzSFNRZXB6aEJFTGttMENOa3NBYjBySFVUMDg4NTZtcy1uLWFTMkRqQWg3OV9neExvWV9iV2FnQkM4QUtpSXNHREwxdF94cG9pNHVVSWc1ZTFFLXhCRC1fR2tBd3hub1d2YWIxYWg1X2YyMWVPNlBpX1R5VzVkUQ?oc=5",
+      "publisher": "SolarQuarter",
+      "publisherUrl": "https://solarquarter.com",
+      "published": "2026-12-11T06:44:35.000Z",
+      "description": "",
+      "categories": [
+        "demand"
+      ],
+      "regions": [
+        "USA"
+      ],
+      "markets": [
+        "USA"
+      ],
+      "companies": [
+        "DEWA"
+      ],
+      "actor": null,
+      "stage": "Award",
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 2,
+      "similar": 2
+    },
+    {
+      "id": "6b61b47f66f2",
+      "title": "UAE Business: DEWA selects Masdar for 7th phase of solar park; project expanded",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNG9KUjdYUlNPbkx2bmQ0VHVrN2ZFZHJrdWhBYjFkRFpwdEtHeWtpODZHRmRLRGtucjFOMmFLaW9IYjhRUDVRYl9jOGhOQ19iRnYyZzFnaVhhbE02RjAwcjM0aTloaW5JOTlVZDUtb3BaR2dRSUNaNk9PWFNFeWZMMkNYOXRNejBZMkJVSzVRZDVTRWhnYkxJSUtkMk1fYVc4bjdhbFFmZGo3UQ?oc=5",
+      "publisher": "Gulf Daily News (Bahrain)",
+      "publisherUrl": "https://www.gdnonline.com",
+      "published": "2026-12-11T06:35:08.000Z",
+      "description": "",
+      "categories": [
+        "demand"
+      ],
+      "regions": [
+        "UAE"
+      ],
+      "markets": [
+        "Middle East"
+      ],
+      "companies": [
+        "DEWA"
+      ],
+      "actor": null,
+      "stage": "Award",
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 4
+    },
+    {
+      "id": "3f1d5dcbbdfe",
+      "title": "LME aluminium market not functioning, execs say, after latest squeeze intervention",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOeHJ3eWd4UVp1bW9rSGVXbVE0NjZwVDRCakJaSDlqbWxjdEppVUlrenFITjAxSURyNUkwcEpzenh0aVpWOTB3a2tmbXhpYWNhTzZub2NoOGRYS3c4azhXMFVPM25Tc3hnUU9za0FyVER6cUZnNlp2RzF1cjBEeWQ1dUNXVTZwNDhhV2ZKajdzSlVrZkdUejFqM0ZpdjIxSnlxaTRWU1o1VXZsVC1nN1pRb2FRdkhyOG5SSG1sb3B0VWk5NjRuQ08w?oc=5",
+      "publisher": "Mining Weekly",
+      "publisherUrl": "https://www.miningweekly.com",
+      "published": "2026-12-11T06:35:00.000Z",
+      "description": "",
+      "categories": [
+        "aluminium",
+        "metals"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T05:53:52.121Z",
+      "score": 0
+    },
+    {
+      "id": "6d26d490a67b",
+      "title": "Why NASAAC traders are taking their cue from aluminium's $240 spot squeeze",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOeEI0Y3BBdkdFUVB1MV9kT2Zreml6QVc1bGZNUTdjS1RWQ0tvbkdwZ1RRTHd2bm80NmpyeTRPOGV4TjdNYzFiYVFIRjRTdW9DdVo0eG5CSmdOM2FVNnh0enNfcnc2eWxQaXlmbkhMYXlmanZhMjBDc1N1MWl2c183dEhvMVgxNGIxY0o5azZtY1dHTDZqd0stMkVxUUt2a05mVTROQ0IyYUNOckc0TXZsck9n?oc=5",
+      "publisher": "kalkine.co.uk",
+      "publisherUrl": "https://kalkine.co.uk",
+      "published": "2026-12-11T06:31:00.000Z",
+      "description": "",
+      "categories": [
+        "aluminium"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
+      "id": "5122f747cf45",
+      "title": "Why tin is clinging to $42,000 with just 3,440 tonnes left on the LME",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQc0U5WF9GRm5ST3VZVmRFREN6enJkZnAwcTI5NVBtSmRxcjMtdmh2cERsOHNvTXdMcHdqTGNrdGx3bEY5eFplUFM5YXpGZUFmam5hTlNVVnRoQjgzU3hkdHBRS2x6cWhuTDRXYTZjTk9ZQ2F0dDRucmpfbk9BdG9HalZ1LTlrSXlrT2Iyalh1Z3JrZ1Z0ZlNOTFAyVThEdjV6TWdFbGNtbWJidw?oc=5",
+      "publisher": "kalkine.co.uk",
+      "publisherUrl": "https://kalkine.co.uk",
+      "published": "2026-12-11T06:31:00.000Z",
+      "description": "",
+      "categories": [
+        "metals"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": "$42,000",
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 1
+    },
+    {
+      "id": "0c2b4dd0e735",
+      "title": "Hitachi Energy wins €100m contract to stabilise Finland’s power grid",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE95RzlGZmxyS1ZGOXd0SjZsTV9uajYwQUY2QTcydkNIbldOQUlRNzVYVmdDLVpYVkJKOXdVSVAxcXlTV2hsRFhTdkdqZFNvZzNoVTVCOW9XSDRBNFVFd2M5QU94b21WRzRsU3EwbEpMRU93cldCSVE?oc=5",
+      "publisher": "Utilities Middle East",
+      "publisherUrl": "https://www.utilities-me.com",
+      "published": "2026-12-11T06:30:00.000Z",
+      "description": "",
+      "categories": [
+        "projects"
+      ],
+      "regions": [
+        "Nordics & Eastern Europe"
+      ],
+      "markets": [
+        "Europe"
+      ],
+      "companies": [
+        "Hitachi Energy"
+      ],
+      "actor": "Hitachi Energy",
+      "stage": "Award",
+      "value": "€100m",
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 3,
+      "dupOf": "41d692d00754"
+    },
+    {
+      "id": "94619b4f8448",
+      "title": "Taiwan extends 31.36% AD duty on Chinese aluminum foil for 5 years",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNV19zNU1faVV4WEhZdVJsTkhTRlhWLW5PejZXWUFpT252UnVDWEFTNlQ4VVRIQ25zMS1BNm4tbU51MTBfOVVvMXRVZHdhMzVjZVFJRk10Y2pYbEpydFpOOGRQd2RYZUJ6eW5QMFVGdy1mWHN0VWthTGctSXRlNFN3TjdQYzRlSHpwM1dNbTY3MXhpSk1tLTJMNlJlZTk?oc=5",
+      "publisher": "Yieh Corp.",
+      "publisherUrl": "https://yieh.com",
+      "published": "2026-12-11T06:23:12.000Z",
+      "description": "",
+      "categories": [
+        "aluminium"
+      ],
+      "regions": [
+        "China",
+        "East Asia"
+      ],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
+      "id": "751f08fe35af",
+      "title": "Australia initiates interim AD & CVD review on Chinese aluminum extrusions",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUVF4d3k1MWI3aTVUZXAwSHlQUTg0VHpzajlqRlNUaFNaMGV0MWx3dm8zbkVsOHhpSGFCa2VCT2xiQWJNVDV0Y3V0WWdKaFlwamd4RFhjUEp3ZDc5cTlwVHlMLXhCVHB4YjZPbDVIc3FPSk1xVDJ2WFRVV3ZzOXBhV0tzREFEVThGNXVoMVR5c3pLWXB4OEhmdkNmTklsWkdvZDFiTTN6NA?oc=5",
+      "publisher": "Yieh Corp.",
+      "publisherUrl": "https://yieh.com",
+      "published": "2026-12-11T06:23:08.000Z",
+      "description": "",
+      "categories": [
+        "aluminium"
+      ],
+      "regions": [
+        "China",
+        "Oceania"
+      ],
+      "markets": [
+        "Asia",
+        "Oceania"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
+      "id": "e15fc8f24b54",
+      "title": "Masdar signs PPA for 400 MW floating solar project in Sarawak",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5xWWwteXptdXlXVDB2aGxiVDExSGtTNXhSOFB4T1k5WFJycVlMVTZkRk5jVl9OTlJZYXJSVU5sbFQ3Tm1OVlA5QzZMTi11TGRVaFlJdzgyU3ludzdxRkVBd2tlZ0RvZEtjYkVNT0NJT1ZvZk9hWU9FNg?oc=5",
+      "publisher": "Urban Acres",
+      "publisherUrl": "https://urbanacres.in",
+      "published": "2026-12-11T06:12:36.000Z",
+      "description": "",
+      "categories": [
+        "demand"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": "Award",
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 2,
+      "dupOf": "4c30aa7c501c"
+    },
+    {
+      "id": "e91cc0491451",
+      "title": "Tanconville. 22 kilomètres de câbles souterrains pour remplacer une ligne électrique de 1934 : « On imagine le réseau tel qu’il pourrait être dans 50, 60 ou 80 ans »",
+      "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxPUFNZZGgyU1NaSlVFTGlEV3AyTE9DNHY3NUFXOUVPYTl3SE1nTmdtNHBKbmZZMDA2OV9qQk5Hc2JxNXo4OHBhcU1qYW1taWUxSUFMbTRmMXVlSTNwb19QS1pzcU14Vm5NWXhnbENsYk9lal80eWxZeGNQc0F1TUVBb0RBeVRaUVZaSjVHQkstT0tYQm9jOWZNLUxXNzg3Zkt4WjB0UEdwS1VpZHFlcHB3Y2hWRTB2YkxpdWRnV2I5d2RjalZFV1kydUVkcVBXRTQ1cWRsZE5yckpMWWJJVEhJNC1HeUxJQzVneDJ1bmNRUzBnaTE3c2JVYkRKUWdqR0o3UF9GeG9qV0FhZHl1VUQtUHVVcU9OZW5SOU5JTzd6SHRrVFRjeGNB?oc=5",
+      "publisher": "Le Republicain Lorrain",
+      "publisherUrl": "https://www.republicain-lorrain.fr",
+      "published": "2026-12-11T06:04:52.000Z",
+      "description": "",
+      "categories": [
+        "projects"
+      ],
+      "regions": [],
+      "markets": [
+        "Europe"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
+      "id": "3a1963f9e9a8",
+      "title": "Masdar inks 400 MW floating solar PPA in Malaysia",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOVi1xSUs5djY3SlFVWFMxRzNHR3hyc2poVjdHVW9ndEZ0eGdObFRLcVFaWURELTFVSHpYTEl4YU1nYmVRVVBWa193eHpodElnWDl3bXJHaExORE00SndSaVR6a09DYzY3aTFJTWQxamlYcENNT1N1TXVBLTV6SFdzNnh6cDBzNjBickU5R01FWlItTFk?oc=5",
+      "publisher": "Renewable Watch",
+      "publisherUrl": "https://renewablewatch.in",
+      "published": "2026-12-11T05:53:45.000Z",
+      "description": "",
+      "categories": [
+        "demand"
+      ],
+      "regions": [
+        "Southeast Asia"
+      ],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0,
+      "dupOf": "4c30aa7c501c"
+    },
+    {
+      "id": "4d46bc161f4f",
+      "title": "Proposal to Help Bahrainis Install Rooftop Solar Panels",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQby1zWS1ONjBONGdqaUJSWGRSVFdPYXoxWEhtTkxsRVhTSDYxYlRxbGc1Y2RaYlRwb2xqWGd2cF9aOWlIV0NWNWZ5Z1p2WTRBajhvSi1uMFhrUWpIVkp2bk1GWEhJVWtXTG1kcURxOGlDdWZNdGN3ZmIwc01RMVYtU21sWVJTbTJvSVVNa2pxcDVGc1ZOelFpcXJ0T2E?oc=5",
+      "publisher": "News of Bahrain",
+      "publisherUrl": "https://www.newsofbahrain.com",
+      "published": "2026-12-11T05:52:16.000Z",
+      "description": "",
+      "categories": [
+        "demand"
+      ],
+      "regions": [
+        "Bahrain"
+      ],
+      "markets": [
+        "Middle East"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 2
+    },
+    {
+      "id": "ec8b40dbda92",
+      "title": "Masdar secures deal for 400MW floating solar project in Malaysia | Gulf Today - newspaper",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWHNBc2ltZkQ5ckt1Uk1kcFlDZXllejd1enYta3p1bDdOMlNacldpbzZQTzN6b3BXOFZHVlNLdWF2QXhKU0hFbkNIX3RHOXJuZlZ4QldEWENnaWYyNEh1RkFPUVJHVWREUjVxVFlPaGg3Qk5IRGpSMC1qS0oxQ1FDSGZpSzlZZTlvRUlrOGhfU1Nic1o4QmF2ZG1qRld1dUZDRXMyRGhmN2tzcE1EWGNBWU1HS2F2N3Zp?oc=5",
+      "publisher": "Magzter",
+      "publisherUrl": "https://www.magzter.com",
+      "published": "2026-12-11T05:46:37.000Z",
+      "description": "",
+      "categories": [
+        "demand"
+      ],
+      "regions": [
+        "Southeast Asia"
+      ],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": "Masdar",
+      "stage": "Award",
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 2,
+      "similar": 2
+    },
+    {
       "id": "61c47aec2f67",
       "title": "POWERGRID Gets ₹31,427-Crore Mega Transmission Project for Leh Renewable Energy",
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBTazRUN3JFdExwVDdXM29reFN1TWJxY1RwZ2s3em9vVzYwR3duNkw0WmxXOU5ZN0o5Z3o4UGs1dEhrVjRSWjBySjIxcDlSY1F4VnZNT3Y5TUxKa0V2NHJ3Q25zaklLVm9EWHNsUGpWTWV1Rno0UzJVMA?oc=5",
@@ -425,7 +1332,7 @@
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
       "score": 1,
-      "similar": 7
+      "dupOf": "452592957335"
     },
     {
       "id": "2e8bd3420b49",
@@ -433,7 +1340,7 @@
       "url": "https://www.alcircle.com/news/lme-aluminium-cash-bid-rises-101-50-as-asian-reference-price-falls-2-06-122308",
       "publisher": "AL Circle",
       "publisherUrl": "https://www.alcircle.com",
-      "published": "2026-12-11T05:22:33.957Z",
+      "published": "2026-12-11T05:22:33.000Z",
       "description": "",
       "categories": [
         "aluminium",
@@ -456,7 +1363,7 @@
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPRUJrREQtYnVGUnZSUGlyb0FfTXBwSU81ci1IMFBSOTlGZ3NJOHJ6MktfRVJZVlp3MnJ6LWVKU1RfN3ExSWJDRVNUNzBQV0psc1dNZjRnVzNKZmI3cXZ3ekJPVld2U2tobmFQWjhZZ3hFdE9zcVhhZndsSUpXdGg4dkpmRlcxalIzN3c?oc=5",
       "publisher": "grafa.com",
       "publisherUrl": "https://grafa.com",
-      "published": "2026-12-11T05:07:03.000Z",
+      "published": "2026-12-11T05:06:49.000Z",
       "description": "",
       "categories": [
         "competitors"
@@ -470,6 +1377,55 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
+      "score": 0
+    },
+    {
+      "id": "fcd212a4a26c",
+      "title": "Power Grid forms 51:49 joint venture with Nepal Electricity Authority",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPNG0xdkRJa2NsVEtMcU9ZcmhvTURwUU9Cd2NGaF9DUW1pRGhYWHZlOEVjWDhyUjRJOTVGZkpvQ0FfVzdjdE8tR1dCWG04T1ZBQkljM3hvUTZiQ2Y2TWl0R0ZxZjFvVHdoeE1xdGRoNUxTZzRTQmtoTHhjMlFWTnBLX2lvOERuTXQtcHVhSjZ0Z0ZMUDJTXzBrUklCMXZyeFlVWWRCZWNSU1k5M0ZURkpwU1VuMC1xNjRVdlAwVGdQbGU?oc=5",
+      "publisher": "scanx.trade",
+      "publisherUrl": "https://scanx.trade",
+      "published": "2026-12-11T04:52:47.000Z",
+      "description": "",
+      "categories": [
+        "projects"
+      ],
+      "regions": [
+        "South & Central Asia"
+      ],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0,
+      "dupOf": "a4ef67c4aabc"
+    },
+    {
+      "id": "8abb96d5cf18",
+      "title": "LME Copper Faces Fresh Pressure as Strong Dollar Revives Demand Concerns",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVUVCUVFiZGd4Y3RFdHpvdVpNemtrcGx0VjBIWDR4bzZhcHR0MzFTSi1OZFotcXRwOGN3R1djQmNQNVo5Ulp3eGpvY2I4WXluZTJMZW5MU1hjbTV4ZE5pUlN0MUtnVzZFdGVwZ2FScXVRV2E1QVE1ODF1YzlKRlJNWUJiTm1uNnNwU25TUUZSR3U4UEpkYUdHSWNfenpISEgyTWZjS0JubHBia3l4Mk9aYk1B?oc=5",
+      "publisher": "kalkine.co.uk",
+      "publisherUrl": "https://kalkine.co.uk",
+      "published": "2026-12-11T04:48:00.000Z",
+      "description": "",
+      "categories": [
+        "metals"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
       "score": 0
     },
     {
@@ -550,6 +1506,30 @@
       "similar": 2
     },
     {
+      "id": "ba9fbab0b5c3",
+      "title": "Gắn biển Trạm biến áp 220kV Hải Hậu và đường dây đấu nối",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPRm1FZVFNSnpLTTZWSGJjWGN2SmtOMVJrYmRGUTZuaDVVcUx6ZGhNZW5pcjVGM00zRlg3MEtsSFVsV3NkSkdEWkVHLW5Fak44NHFEU2U1TFRNOENaaW56R19UUUJVSDVwMUFXSktUQ25ra2ZvYkhCdlhtSXlveTUwYkR2WFRzVHY0Q3NYeF9YWTMtN0FEZzhGU25CcWtwUmpDQjUzR2RQZUU?oc=5",
+      "publisher": "Tập đoàn Điện lực Việt Nam (EVN)",
+      "publisherUrl": "https://www.evn.com.vn",
+      "published": "2026-12-11T04:24:00.000Z",
+      "description": "",
+      "categories": [
+        "projects"
+      ],
+      "regions": [],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 3
+    },
+    {
       "id": "a4ef67c4aabc",
       "title": "POWERGRID Forms 51:49 Joint Venture With Nepal Electricity Authority For Cross-Border Transmission Lines",
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQOE9JZHJLYmw1S1oydExnTzF6ZWxCMmZyLTUtT3FVenotYXFmUjM5UDRiLVBBUkZYck93TzdIbTBLQW83ckpVWVJWUWVEcjBsV3hVNWpEdmRxOVM0NHYzVXFWaE9QbkV6SGs0cGNBZ0Fia01PZ1RqRFF0Wk1ZZzBVTW1nM3RjRmMxazEtSDV2N0wzZEJobE14dDF0MWU3WDBTN25xY0tOVmF4RF9CTGtuMmdLdnNLZTF1RGk0SFlaY1I3b2N4NkQ3RTl3?oc=5",
@@ -576,7 +1556,8 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
-      "score": 3
+      "score": 3,
+      "similar": 1
     },
     {
       "id": "5132cafd0a75",
@@ -726,6 +1707,34 @@
       "similar": 1
     },
     {
+      "id": "0659b77dff8e",
+      "title": "Masdar selected as preferred bidder for Dubai solar-plus-storage project at $0.02485/kWh",
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNNVo5cWRpR25Ta1BtdkxJRUswdnBjT1llREpMcWV0aHVPbF9nTXhHUDYtVHZoRjVxVUVHaGhsbVVmM0VVVlNrOF9PVVhzMTdoNzdPcXZ3am55dTVuODdBaG81X1NJR1lZU3p5Vm9SYVVsWXRjMTdmRm9sQllZUG5Sdmx4T3dmd2tEcks2T254MjE5RkNqMllDQ25teGw1MmlFOUVrSGJFZk9DLUVMMk0wVXFHYktpb3NKTGZOQ1M2LVdBY01TU216VThhZXRKRXFRdm4tdGpVZFNPSjZwNE5ZU202WXVFbmh6ZXlrSHRUcFgyZw?oc=5",
+      "publisher": "Shanghai Metals Market",
+      "publisherUrl": "https://news.metal.com",
+      "published": "2026-12-11T02:08:00.000Z",
+      "description": "",
+      "categories": [
+        "tenders",
+        "demand"
+      ],
+      "regions": [
+        "UAE"
+      ],
+      "markets": [
+        "Middle East"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": "Award",
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 4,
+      "dupOf": "fa3c0576c1a4"
+    },
+    {
       "id": "103c85fc1860",
       "title": "UAE expert warns how solar storm, damaged undersea cable could cause 'digital pandemic'",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQT25xS1ltb0ZIRHFkSWVSUVdkWWhIWl9DTUszLW4zVGQ5ZmUwekpHQjQ5LXJlOU9PYmV5OWk4S2RDa0VDWlJ4UlNZVlhyaHlfdXZmT2xQVEJHNm9nVVF2NmxwTlhIN1J1YWNvVU5XTmtGTW5ndEN3cDgyWWppWkdlaG5hcFhobWZTa3RsOGN5RFhqZVl6M1I3QWRRRjFTc1c1Mnkw0gGrAUFVX3lxTFBYNHdjSXY5Nm54TFB0bUNOUEJlOWFHLUlrSGlkOURmWkVVUkVCcEVxbmJ1YjkxbUdQUXc4RUlwZGxyZ1hOZzNrTWFleTZQdWxPeUlpbnZ6dm1hWkgtSEVjMkxJYUU4RXYtdExxU0tuRXluaUh0M2RXVlE3ZndsYnpFd3kwU2hINU1nckYzbnM4Y2dIV0NkRUhqeUFvaHNCb2xyLTF2VGo2TjJQUQ?oc=5",
@@ -795,7 +1804,33 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
-      "score": 2
+      "score": 2,
+      "dupOf": "becf16daff87"
+    },
+    {
+      "id": "ae3862b5659a",
+      "title": "テキサス州、AIデータセンター18件・11GWの認可を職権で延期…送電網のボトルネックでAIインフラが動揺",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5sLVF0OWdqdXgyMkNaODllSDhURlotTW5IOFgwRXhDbUpmMlVWd2hfVExHYW1nVVBWVVF4UGhRc0YtUUJKY3FjRUh0M1lXcERXNllReDZCdzVlVGJJLWZBRmlpN3dDMzlib2dJeExWdVlYejV4?oc=5",
+      "publisher": "BigGo ファイナンス",
+      "publisherUrl": "https://finance.biggo.jp",
+      "published": "2026-12-11T01:36:00.000Z",
+      "description": "",
+      "categories": [
+        "projects",
+        "demand"
+      ],
+      "regions": [],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
     },
     {
       "id": "9521d66fb222",
@@ -882,7 +1917,7 @@
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPYWJFSU45NWRwVzNiMVJwc2oyUTNNOTI0M0s2ODhUdDk2S1hKMHhWMVhiLUtrN0V5VHlIQTZXcFctNHBBS2kwbFhQamhPNlFqR0hPc0F6Wkw2NW1VMVpnLVRoRUtRMFFqc0JNQ3Z0ODdhN3JaTnpGZS1lRHByaWxIMk1JZHZOVnVoa2hycFh2WHk1ZU00c055WHF6Q1dwMFprTkNoV1ZxSV9nM1o5NWhyNW1xQUlISktsai14ZkVZeU16eTRJa3hkTk5uOGw?oc=5",
       "publisher": "TradingView",
       "publisherUrl": "https://www.tradingview.com",
-      "published": "2026-12-11T00:58:00.000Z",
+      "published": "2026-12-11T00:58:06.000Z",
       "description": "",
       "categories": [
         "competitors"
@@ -1378,6 +2413,32 @@
       "score": 3
     },
     {
+      "id": "c4fc6e481ecc",
+      "title": "Masdar will build its biggest floating solar plant yet on a Malaysian hydro reservoir",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNZnBZdG5acy05V2NkNXhOMlRkUml5aEd1M3Z1QXdFdmUyZHJlb1NDVWI5Z01PcVUwNFJVNEZZVHFoLUJNUGdRZ0tOUVNDc0tMcHhjMFpneDJheHNFVjl1UTJBaFQxSGlFaUFZMk9VcGJ2ZzVNOGFSdkRyWXJkMUh0dlZ5ZzV6MjJBVUhmdnBPT1QwTWNETTZBTzNQeFVhd0FHOTdQLWlPVmVFcTMtY2M5M3ROYWRlNW5WT0tOMlI1U2s1aGJh?oc=5",
+      "publisher": "EnterpriseAM",
+      "publisherUrl": "https://enterpriseam.com",
+      "published": "2026-12-10T22:00:00.000Z",
+      "description": "",
+      "categories": [
+        "demand"
+      ],
+      "regions": [
+        "Southeast Asia"
+      ],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
       "id": "c649f2559435",
       "title": "Ireland Provisionally Selects European Energy's Tuam Phase 2 Solar Project",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZ1p5c2VKQ1JCaW9sbUlkLW5kR1pGT0Y4WmdNZEtXd0NVYUFRSnJGTUdlaTByUl9xUTRLOFpaS29XNTQ3TnlQMjZ5NXZ1R0FwWmJ5WXEwdnhzTTJYYlQ0VEtjLUlSamtTbUVjY2U2eng5azJCZllKaUg1dmJfZTZROUJ0TWxTRVFpVlBzalJad210UFNONVo4eENGU2dURDB2?oc=5",
@@ -1613,7 +2674,8 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
-      "score": 2
+      "score": 2,
+      "dupOf": "becf16daff87"
     },
     {
       "id": "68d4126baa55",
@@ -1670,6 +2732,30 @@
       "score": 2
     },
     {
+      "id": "56a0e69be232",
+      "title": "Energy Vault to expand energy storage",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1qblNVN0JzdkpwcUFIay1qbndGSHNtWng3SjdMOFluaVEyd0pMLWg4c181SjloeFRPVVg1dlRFZXYwRURQYWVzdWJPdTBKLTBOakpyUl9qdXZ4cWstejZsNjQzdWxSZmdocnlLalAzdHhGQQ?oc=5",
+      "publisher": "Inspenet",
+      "publisherUrl": "https://inspenet.com",
+      "published": "2026-12-10T19:45:22.000Z",
+      "description": "",
+      "categories": [
+        "demand"
+      ],
+      "regions": [],
+      "markets": [
+        "Oceania"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
       "id": "717e7d8c479b",
       "title": "Axia paralisa obras em linhas de transmissão após acidente com 6 mortos",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWjNZcTItT2w4b2hnamttNkpXRml3aW0zSmxCbnZFTWZoNGZSN3JFdjhubUxTNDBWaXhab2JnaUVJSmZkbFBsRUxwVTNzUUxjTUpTNUNMMFYyc1p6a0x2cnZROG5ES3hSM0NSNVZUQ0xsSmFkQWJRalh1T0hQVU5DR2I1TzVaX2ZzbXN1eA?oc=5",
@@ -1719,34 +2805,7 @@
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
       "score": 2,
-      "similar": 5
-    },
-    {
-      "id": "9733d7082401",
-      "title": "Envision Energy Nears 1 GW of Grid-Connected Wind Capacity in Egypt, Advancing the Region's Future Energy Systems",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAtNTNwaUxGNEtDYTBkSDB5Z1Yyako0VlZyRzVsaU12NjViZFQyYzhFVFdicFIteHBzbWdfU1hlVE9TTzhfWXlpSjhLYkhYQ01EemFoakdMWlNFcG1p?oc=5",
-      "publisher": "ACROFAN USA",
-      "publisherUrl": "https://us.acrofan.com",
-      "published": "2026-12-10T19:21:47.000Z",
-      "description": "",
-      "categories": [
-        "projects",
-        "demand"
-      ],
-      "regions": [
-        "Egypt"
-      ],
-      "markets": [
-        "Africa"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-12-10T07:11:46.717Z",
-      "score": 0
+      "dupOf": "28b1e2e0ecd6"
     },
     {
       "id": "87b6449d6f17",
@@ -1905,29 +2964,6 @@
       "score": 0
     },
     {
-      "id": "3f1d5dcbbdfe",
-      "title": "LME aluminium market not functioning, execs say, after latest squeeze intervention",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQR3ZxZi15MzlUak1Ma2hkSW9scHN2cU9FNXRwVUJaTnRZM3d1UGQ5WTRhdERkdkpQQjU3TjlzQS1CU3FkR2dmWUVIbFhyWjBZT1haTHkzUHNuZExZTmFCWG11X05GWUFueGZiRmpYa3p3Q1pjdGFVa1E4VUNaX2xhY25xalQzRFRnSFkxSDhOaDBPbF9kaFUydm9wZXpVTnlTZXhDZElNVDJfRTQ2YkdfTDdZWVJtTmtyNnowaXZaNWh5cWVocWdr?oc=5",
-      "publisher": "London South East",
-      "publisherUrl": "https://www.lse.co.uk",
-      "published": "2026-12-10T18:01:00.000Z",
-      "description": "",
-      "categories": [
-        "aluminium",
-        "metals"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-12-11T05:53:52.121Z",
-      "score": 0
-    },
-    {
       "id": "c666b6fe0035",
       "title": "Suez Wind Energy project installs all 168 turbines as 552MW Italgen section heads to completion",
       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNYXJjVXVUN05FSjNiMU9JV0ZyM1JoVHJnWjZOQUtMWEdPZXRidnRWU2hEQjZHNUJZZHZ4NkFYLWR6MlJEdVlETVZPSWh1a0dyX3QxLWRmbG1OLVMzamJlczlqeHhsVlI5RnIxTGdBQ2QxSkZfbGpOLVNaOTJiSVBFUHdZXy1Nb19Yalg1MUppQ1BZMU9zdlVJQkxzUFFEVHRsUjZ6OUZmSXU1bUhJOFVja2YzWHNlVlE5aXlaWFk4N3RoUC1LTWJWZXRPQV8tdw?oc=5",
@@ -1980,6 +3016,28 @@
       "firstSeen": "2026-12-11T05:53:52.121Z",
       "score": 2,
       "similar": 3
+    },
+    {
+      "id": "7e5da9ec9472",
+      "title": "Why Copper Positioning Collapsed While Supply Stayed Tight",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZVJMbDlNbE9PQWhNQ0pkWG1YandTaHN5OGRCSmZWSzVTUklUbnlrTmNkanp3SkpDZS1Sb0hiX21WanFnRER6S1NQazBUeXdJUGZXb3JKa2JXZzBCNVNqN2YyT25CbjVxVzdORlQ1R3BWSFJXcl93Wlp5bmNhVDBGUF94d2h4SW51REoyMW5KT0l4OTF0aFY2RlJvT2dCUQ?oc=5",
+      "publisher": "www.stonex.com",
+      "publisherUrl": "https://www.stonex.com",
+      "published": "2026-12-10T17:16:48.000Z",
+      "description": "",
+      "categories": [
+        "metals"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
     },
     {
       "id": "c30503008d94",
@@ -2780,7 +3838,7 @@
       "deadline": null,
       "firstSeen": "2026-12-10T09:36:14.449Z",
       "score": 2,
-      "dupOf": "4d72e3b412fd"
+      "dupOf": "4c30aa7c501c"
     },
     {
       "id": "dc454f138844",
@@ -2888,7 +3946,8 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
-      "score": 1
+      "score": 1,
+      "dupOf": "9d6319c03d0b"
     },
     {
       "id": "1d25f600fdd3",
@@ -3371,10 +4430,10 @@
     {
       "id": "13a5de2a2364",
       "title": "Applied Fundamental Research Urges Prysmian Board to List Existing Ordinary Shares on Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPbkJ4eC03eW1SSmRpREMtdk9qYzJ2b2M5Q0o1R0M2NWZxaUVGeG95aUJLTzRnRzNhaHExRFU0bDJzVkVsUE9oYjRpYjVNWWtTSVpWeWQxbzk5T2JBU3J6ZHphcE9feGUxLS12Tl9VdmNNSjdkUWNXU05SLUhZQ0pBUUFMX0Y5TlYxdXR6Y29nSUhXUnRvRHFVX1VDdkZHTlBRWmJyMHhoSFBDbTZoMENqMS1jRGgxOFdBNk40VUFfZlp5NFVZTXRlSEo5clJGZ3RrZGxYX0o3Z2NDdGxPcHZPcw?oc=5",
-      "publisher": "StreetInsider",
-      "publisherUrl": "https://www.streetinsider.com",
-      "published": "2026-12-10T13:01:42.000Z",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQb0dOTVg0eVc0aEVBQ2tuNU05SE41ZzdSUXUya085d2Z4OHpKZmVSZk5ENXo4ajRxdkF1aTlhdFhJUUVwTE01bEhEVHlFVmlVME9qX2M4b2VIblMyaGZIVHJDQ3Q1Mkp1dWRQMUVkYjI2Sk10cmwzU3E3OFR5c2FkYmZCbDN3VWVuVjF3NF9xSzgwYmlaakM4?oc=5",
+      "publisher": "Yahoo Finance Singapore",
+      "publisherUrl": "https://sg.finance.yahoo.com",
+      "published": "2026-12-10T13:01:00.000Z",
       "description": "",
       "categories": [
         "competitors"
@@ -3467,7 +4526,7 @@
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
       "score": 2,
-      "dupOf": "4d72e3b412fd"
+      "dupOf": "4c30aa7c501c"
     },
     {
       "id": "ee823fe27ce2",
@@ -3668,7 +4727,7 @@
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
       "score": 4,
-      "dupOf": "fa3c0576c1a4"
+      "dupOf": "f311c6631213"
     },
     {
       "id": "c989d68630e9",
@@ -3769,7 +4828,7 @@
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
       "score": 1,
-      "dupOf": "61c47aec2f67"
+      "similar": 3
     },
     {
       "id": "934185124418",
@@ -4033,7 +5092,7 @@
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
       "score": 2,
-      "dupOf": "4d72e3b412fd"
+      "dupOf": "4c30aa7c501c"
     },
     {
       "id": "a1c4e545d36c",
@@ -4262,7 +5321,7 @@
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
       "score": 0,
-      "dupOf": "4d72e3b412fd"
+      "dupOf": "ec8b40dbda92"
     },
     {
       "id": "fb02b381a3c9",
@@ -4440,6 +5499,32 @@
       "score": 3
     },
     {
+      "id": "ebd677b8b8c1",
+      "title": "India must ride the aluminium wave, not be swept away by it | Hindustan Times",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNSE05QXdvOXZDckcwbXE0NlpRQktvMzZBTHM5RjZfYkw4RzJWQVpqNW5Fa2dsQnRRUXpUc2U2VFd3eDF5X21WNmlLRWZqSVNGWmZnV1F6TVlELUZRM3BTeFl2WXExckViVExNc2VyT1dhN0piTnJBUW5xdVBkUkpNTGpuZFhvdTRNd1k0cC1YOXNxcmhuY2dDazBzNlAyZGtaNW1BM1ZRNFdHY2FFZXJUcWhPR3pHa0pad2NfdUlOTEN5MFhtaE9KTtIBzgFBVV95cUxOTmFRbHRBRlNBc1lLNjA1QnJLZzBMN09HYVBhNDhycEFxNjJrMXBoVlhfY21UZHE2OVFZNjV1M0tRU08zWWdyS2FJdEpuVDc3eXV0WkNlQjdNcjl3SE1GQnZkWUVGTk9WUUhEZlJrOFBocmItWmZyY01ROW9UM2RxeTB6RDV2TWRia2lJaktvemdYNlo0a3VlV19UdXhDczNHc0oyb1h6NnRLVFpnbFZQQUNVQVNZYm5MLXVKUmNmMUwtUENva2REUW01TTdiUQ?oc=5",
+      "publisher": "Hindustan Times",
+      "publisherUrl": "https://www.hindustantimes.com",
+      "published": "2026-12-10T09:39:07.000Z",
+      "description": "",
+      "categories": [
+        "aluminium"
+      ],
+      "regions": [
+        "India"
+      ],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
       "id": "77b23ae89390",
       "title": "Balfour Beatty Wins £400m Scottish Grid Substation Contract",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOd0FxRUFZV2pOcjEzLW5BamkwVXhBbVF3NTgxZXJ3Mzg1UjBCekNYNWJjUmNuNG50dk5EUXN5X1JIUkNWQ3dLa2xadlNqN2xxYWhmUGY5S0lvUEdGbWhpak1iaF9DZEpjeDY0RHRoQnM5a29hdGM4cEUxSW9fZ1J5dXd5YXV0M3hKNDZucWNiVHJ2eHd3R1JxUklBMA?oc=5",
@@ -4517,6 +5602,30 @@
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
       "score": 0
+    },
+    {
+      "id": "bdf003245c4b",
+      "title": "LME Aluminium Alloy Day-16 Dec '26 Futures Price History",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1BZDExR1R6Zkg0VGNrVUpQaTk4bzIwdV9yYTB5R3dwRHJpOThMM3pfZ3hwMTc3THdoanM3WHNkajVZS29pdGJKcXU1S0lCZzBwb2Q4TVdzdERMT3BWRks4YkhRYmVral9JSndEM2JSRFpIUzV0STlOQWxjLVl5Wm8?oc=5",
+      "publisher": "Barchart.com",
+      "publisherUrl": "https://www.barchart.com",
+      "published": "2026-12-10T09:33:23.000Z",
+      "description": "",
+      "categories": [
+        "aluminium",
+        "metals"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0,
+      "similar": 5
     },
     {
       "id": "428e305f7137",
@@ -4602,7 +5711,29 @@
       "deadline": null,
       "firstSeen": "2026-12-10T09:36:14.449Z",
       "score": 2,
-      "similar": 1
+      "dupOf": "4c30aa7c501c"
+    },
+    {
+      "id": "3d9aaf2b14c2",
+      "title": "CATL Sodium-Ion Energy Storage Systems Roll Off Line in Batch; First Units Enter Whole-Station Delivery",
+      "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOUGlwTTJkMUcydll0bDlMQlhQVldWQ2duTXNia29XcUl0VTNGWnVyRE9icEo0eG1yel8zOGNrNE5sM20ycjBNMy1MZXRCb3NBN1hHZXdpN0RqRjV1Mjh4OFRqWWxHRjdfUnV2aVpsMzRkaGxQaWNHcThVSHQwa2ZnRzdkUmUxUHFXcEhKY203R0RMMnRaODVpdFJ0V0ZtZDVaeGxFUVpJbUpWTFZyUlN0TTFHV19YMmpKZTAzaE8td2NHc1ZheHptcHV0M0NWWkl2UXVFRWx3UThYU0pDQjRrdGlfZDdqOWVPSFZsMkVBc1lWYnNhcXR2cFJUVUlwYms4WXNZZGxxNjY?oc=5",
+      "publisher": "Shanghai Metals Market",
+      "publisherUrl": "https://news.metal.com",
+      "published": "2026-12-10T09:13:00.000Z",
+      "description": "",
+      "categories": [
+        "demand"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
     },
     {
       "id": "cdabd9516369",
@@ -4923,7 +6054,7 @@
       "deadline": null,
       "firstSeen": "2026-12-10T09:36:14.449Z",
       "score": 0,
-      "dupOf": "179e9b8202f4"
+      "dupOf": "4c30aa7c501c"
     },
     {
       "id": "0df2730779f0",
@@ -5108,6 +6239,33 @@
       "dupOf": "2a6dd815b044"
     },
     {
+      "id": "9733d7082401",
+      "title": "Envision Energy Nears 1 GW of Grid-Connected Wind Capacity in Egypt, Advancing the Region's Future Energy Systems",
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOdTFkdHdVT3I4Yk5VUkpxYTdVNnE2TE13SWl4dHJrRndWcUFNOTJWUXQ1QzJTc3ZBaC1pZHAxcjV5R3R4ZVd2M0YyOHcxVzVCaUtDbmo1eFZDZW9FMXdLdDJOa0RRWnU5U3lrM21aX241MnNlazBPSTI5aUFvbF9KNE1qT1kzdGFmVE51T0E3N3dFZ1VDa3NaaE1RbUlVd3lhUl9ibDVrLTM5TXc0bG1jb2hwV0N3QXNvM3B3NlAtQ2E2TmNxTDlPcmdFOUY4cjBsODktdklENmhIWlBweGI4WndUSG5xVFR2QVE0?oc=5",
+      "publisher": "The Malaysian Reserve",
+      "publisherUrl": "https://themalaysianreserve.com",
+      "published": "2026-12-10T07:40:39.000Z",
+      "description": "",
+      "categories": [
+        "projects",
+        "demand"
+      ],
+      "regions": [
+        "Egypt"
+      ],
+      "markets": [
+        "Africa"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-10T07:11:46.717Z",
+      "score": 0
+    },
+    {
       "id": "5d6599617329",
       "title": "Balfour Beatty lands Â£400m SSEN Transmission contract in Scotland | Financial News",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOTXRaZmtNMDcwSEhodmVRcEFTelJfbTVLaWNkYl83MkZ2cWNPQm1qM2hzdkJUZzdianU5WjFkczJVR2Z0bVV6d1M0cVA5R0NJMElKbkVWSXdQVFd0TEVPRTBrcGFtYWpQMHNaSHdRZlhZLTU2bDJCYm9iMkpYSFhUaEE2RFZDcVoweVRwaFJTdFIya1owbFpBMDhsX3hNTHYtdDZVRGhrR0ktSjBtQWw3Y0NSaTV5WVdIQkNn?oc=5",
@@ -5166,6 +6324,36 @@
       "dupOf": "5d6599617329"
     },
     {
+      "id": "cabdd03d219d",
+      "title": "POWERGRID to Build Transmission System for 7.5 GW Renewable Projects in Leh",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQMm13alB5WW43c1VMLU9rS2dZcDJGeTRsVDVWWXlhcjZMN3A3UjJKVWVvYWNSRGNPUmhPc0RMNmg2UUtiOXpkVVljV0Z4eC1rX1NMbTRtdjYybEpzN1ljR1RqZ1VqcFZrR1dCQkhURmtyU01yZURQNWVHbHlJc0Z2eUJVT280Yl9tRjZsY3R1VExONURFUkZvbjBQUWRjUU5tTlJDMHZB?oc=5",
+      "publisher": "Mercomindia.com",
+      "publisherUrl": "https://www.mercomindia.com",
+      "published": "2026-12-10T07:37:57.000Z",
+      "description": "",
+      "categories": [
+        "projects",
+        "demand"
+      ],
+      "regions": [
+        "India"
+      ],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [
+        "POWERGRID"
+      ],
+      "actor": null,
+      "stage": "Plan",
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-10T09:36:14.449Z",
+      "score": 0,
+      "dupOf": "9d6319c03d0b"
+    },
+    {
       "id": "73f987b97bd5",
       "title": "Balfour Beatty bags further £400m Peterhead substation deal with SSEN",
       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOUW5YZ0tJVlpxZXhObGpOQkhYZVpiR09zQW1MQktnWm54cll6aTNUd0F0bkdieE8tMm4xX0w5ejlobUt4NlpXcGdnbGhyWkFGNm9MeVJxcVNUaVJ5MmpJdVZlZ0kzNTNtSlVCUDRNUXdwdTVmd0pMak43ekowYi1IZzBOWGF5QnpkMjh5WHJNT3l0MDM0RDNQdnhsTGR3YXZxcDYzaTFuN0ZaT0NQNG12OHhUclpac1FNWVN2ay1Fck1oM010WEtSeml1X3FwUQ?oc=5",
@@ -5192,36 +6380,6 @@
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
       "score": 6
-    },
-    {
-      "id": "cabdd03d219d",
-      "title": "POWERGRID to Build Transmission System for 7.5 GW Renewable Projects in Leh",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQMm13alB5WW43c1VMLU9rS2dZcDJGeTRsVDVWWXlhcjZMN3A3UjJKVWVvYWNSRGNPUmhPc0RMNmg2UUtiOXpkVVljV0Z4eC1rX1NMbTRtdjYybEpzN1ljR1RqZ1VqcFZrR1dCQkhURmtyU01yZURQNWVHbHlJc0Z2eUJVT280Yl9tRjZsY3R1VExONURFUkZvbjBQUWRjUU5tTlJDMHZB?oc=5",
-      "publisher": "Mercomindia.com",
-      "publisherUrl": "https://www.mercomindia.com",
-      "published": "2026-12-10T07:35:23.000Z",
-      "description": "",
-      "categories": [
-        "projects",
-        "demand"
-      ],
-      "regions": [
-        "India"
-      ],
-      "markets": [
-        "Asia"
-      ],
-      "companies": [
-        "POWERGRID"
-      ],
-      "actor": null,
-      "stage": "Plan",
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-12-10T09:36:14.449Z",
-      "score": 0,
-      "dupOf": "61c47aec2f67"
     },
     {
       "id": "961e3cf68be9",
@@ -5636,7 +6794,7 @@
       "deadline": null,
       "firstSeen": "2026-12-10T07:11:46.717Z",
       "score": 2,
-      "dupOf": "4d72e3b412fd"
+      "dupOf": "ec8b40dbda92"
     },
     {
       "id": "1fa3b09609b0",
@@ -7637,7 +8795,7 @@
       "id": "4feb33d12caf",
       "title": "US stock overhang tests copper’s tight market",
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOaWdVY0NrUVdzR2pxa082WnN4d0M0MmRnckRaM3d0TEJHNFhMU1hydm43dTVYMEo3SVNlUkwzVno2cHVuMDdCenJ6aTM4UmlxMDBtX0dscE10bGFfWF8zbjZPX244M3JqQVVidFRETDNLOHhNZ01UaVRDSF84R3RvTWV2ek1scmVTZDYtcW5EdE5HUzVhdFBpNjV4TEs0LXpXanZBd2JqOFJnUQ?oc=5",
-      "publisher": "ING Think",
+      "publisher": "ing think",
       "publisherUrl": "https://think.ing.com",
       "published": "2026-12-09T18:33:10.000Z",
       "description": "",
@@ -8687,7 +9845,7 @@
       "deadline": null,
       "firstSeen": "2026-12-10T09:36:14.449Z",
       "score": 1,
-      "similar": 1
+      "dupOf": "4ef55a4d8cb5"
     },
     {
       "id": "b2a9d97c5a7d",
@@ -8872,7 +10030,7 @@
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
       "score": 1,
-      "dupOf": "61c47aec2f67"
+      "dupOf": "452592957335"
     },
     {
       "id": "4a28c7ed2bb0",
@@ -8979,7 +10137,7 @@
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
       "score": 1,
-      "dupOf": "61c47aec2f67"
+      "dupOf": "452592957335"
     },
     {
       "id": "2a8908c24ba7",
@@ -9349,7 +10507,7 @@
       "deadline": null,
       "firstSeen": "2026-12-08T05:52:05.110Z",
       "score": 0,
-      "similar": 5
+      "dupOf": "bdf003245c4b"
     },
     {
       "id": "4b8b28c5983e",
@@ -9425,7 +10583,7 @@
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
       "score": 1,
-      "dupOf": "61c47aec2f67"
+      "dupOf": "452592957335"
     },
     {
       "id": "50ff0dc7c075",
@@ -9481,8 +10639,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
-      "score": 1,
-      "dupOf": "b206b5fc4cb5"
+      "score": 1
     },
     {
       "id": "13bec29d1712",
@@ -9561,7 +10718,8 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-10T07:11:46.717Z",
-      "score": 1
+      "score": 1,
+      "dupOf": "4ef55a4d8cb5"
     },
     {
       "id": "07e48d9f663e",
@@ -9713,35 +10871,6 @@
       "dupOf": "c32e479fd424"
     },
     {
-      "id": "ef037fc26dfc",
-      "title": "Celeo (Elecnor) se adjudica seis subestaciones y dos líneas de transmisión en Chile por 134 millones",
-      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQRE12UFFEUzhrUUFjZXRGZXlQcGtJRnV6dnhudHVubmU5clQ4Q2NsbmFHMWpTZGdhNUhyQTFrcEtoeFpYTW1MSFA2NUVGeUVKMDNhV1g5Z01WR0xwcERrTWhZVDZKaVEwdU5PbF9UNjhpM0FwaWI1cHJ0VzFrR2QyN2ppQnZOaFFFcDJiMHNCZVhiUHFQMHloR0dnd0hTUEFJcDhyR3ZqVC03dFh4SXdGeVdveGNhM0NDUXFpYkxHak1sUW9xZVY5S3lTMl9EbDhrYm5YLTBuWUVIZXVPRU5DbGsxQWlQZ9IBgAJBVV95cUxNNE9JRGw0ZHo3VkFzbEpXa2V0b3RDYjdNWjQtZFF3ZWxzamxhZDhsZ1dCUzAxWUw1WVlwVnR4YnNiMU4yM1pWVWd1Y3NHblp3ZmdlVnM5cXlwWVBLUnhzN29JVnZubVVPODY5T0VhRGczeGI3SC04dTBhc05GVkhIOVdqejBRUHB3ZHJlMXh5N2o2VEhROTYwM19xZWJkeGxpY3pPdG5LUkpWNlNvMUZGRk43ZWdwaUFrc3MyQ01TY3dCRGlhNFkyTDc1Q3AzN3JRa2hXd3U4b1JLVElDQk9jaEM3SXdqeFV0V1ZQQnVmVS1DYVdfNzFodzJCLWNqYUth?oc=5",
-      "publisher": "Infobae",
-      "publisherUrl": "https://www.infobae.com",
-      "published": "2026-12-09T10:01:00.000Z",
-      "description": "",
-      "categories": [
-        "projects"
-      ],
-      "regions": [
-        "Latin America"
-      ],
-      "markets": [
-        "Latin America"
-      ],
-      "companies": [
-        "CYMI / Celeo"
-      ],
-      "actor": null,
-      "stage": "Award",
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-12-09T20:49:28.460Z",
-      "score": 2,
-      "similar": 1
-    },
-    {
       "id": "90f3899ed2ee",
       "title": "Celeo, participada por Elecnor, se adjudica proyectos de transmisión eléctrica en Chile por 134 millones",
       "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQeTdXYm9jNXFMN19VS05OME9aY2NMWXB6c3oxQWJJZ0czbk9jQjZMOHR4b0tVNkEzMEJCRkZ6cHYydUtDc09GbHptNGszM2h1NElhdlNSSldNWVFYMV8wVVFDZHVJZkxNaHNoMWh2cVpPUGJQb05zeWN1eUdvbnpSeXV3akdUWTRBaFNQOE5KVGxDVXhMaG1iYklBQU51a2lHRHZBeExJUXZCU2o4Qm9kSkgzVmx1emJ4aGVVcEZwaTgwcDRHQU5EejNya0RUMzVRLUs4cHl6Y3NqcWVGUVE0MmVRS2t5UWNtYkpsRzdkeHNRUdIB9wFBVV95cUxOdHFDTVI2b0RHeDNTREszM3hLaUZjZ2psV1ZWaVV4TlhtSFN0Zi1za2U5ZzE4bVlDQjl0UU9sUkw4cDNwQjZJWGJJcWNXNEhSRjVaQ2I5T0VONmw4Y19DZ1RQdGUyRHBMQmpHOWFZUGVJNHU3R2NoS3hfV1pYdjJvN1Y0al81dFJnWmpsbjNlazdON3dRRURYNTA5RDZZMXhzTGtHbFFsVmpnLTEzOVMzS2xHUjk2N2pFR1FlZlhFcVpuOEQtRGUzUGhaMUhZRkVCNnhGTkRHemoxdWFHZ0NnZDdCc1pTdFAyelZiQU1NWWRoZHh6MmE4?oc=5",
@@ -9768,7 +10897,7 @@
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
       "score": 2,
-      "dupOf": "ef037fc26dfc"
+      "similar": 1
     },
     {
       "id": "6b88a6bad236",
@@ -9797,7 +10926,7 @@
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
       "score": 1,
-      "dupOf": "61c47aec2f67"
+      "dupOf": "452592957335"
     },
     {
       "id": "cec1e9e7ca16",
@@ -9824,7 +10953,7 @@
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
       "score": 1,
-      "dupOf": "61c47aec2f67"
+      "dupOf": "4ef55a4d8cb5"
     },
     {
       "id": "08a90973fdca",
@@ -9907,6 +11036,35 @@
       "firstSeen": "2026-12-10T07:11:46.717Z",
       "score": 8,
       "similar": 1
+    },
+    {
+      "id": "ef037fc26dfc",
+      "title": "Celeo (Elecnor) se adjudica seis subestaciones y dos líneas de transmisión en Chile por 134 millones",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8wWTdXZ0NqdHNUNVBoejA4M3NtblEteVduN3RfLWU0TUR1UE1yNEh6Y0lWNE5vMTlxOFp1Zy1TS0hfWlNPdGtqemNwT0hSeE5xbVpubXAxYURPZGF4bjVpazNfWGc4M3JBQ2lWSA?oc=5",
+      "publisher": "TradingView",
+      "publisherUrl": "https://es.tradingview.com",
+      "published": "2026-12-09T09:38:17.000Z",
+      "description": "",
+      "categories": [
+        "projects"
+      ],
+      "regions": [
+        "Latin America"
+      ],
+      "markets": [
+        "Latin America"
+      ],
+      "companies": [
+        "CYMI / Celeo"
+      ],
+      "actor": null,
+      "stage": "Award",
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-09T20:49:28.460Z",
+      "score": 2,
+      "dupOf": "90f3899ed2ee"
     },
     {
       "id": "77170d971b50",
@@ -10606,6 +11764,28 @@
       "dupOf": "f5d0ed670dce"
     },
     {
+      "id": "a897a2b9f800",
+      "title": "تقوم شركتا Eurowindow و Xingfa بإجراء أبحاث حول أنظمة النوافذ والأبواب المصنوعة من الألومنيوم والمناسبة للهندسة المعمارية الفيتنامية.",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxORzBJcEFYUEdxdHRfbVRkMzdOYVBOTTJYZlUyMnFfSUtIUDFCU3Q2d0s5a1ptOG5vOHJ6OXNvYWlka09Na0hrX3YxejZrNHQ2Q0p3dzNxRHJTc292d0NDdXFOZldqOVM1dTc1U3gzdWJMOUVkcks3c1VTaHh3Mk0tUkNxLUMxVVhxTzY3WExPRFhnUjlEdDMwckVB?oc=5",
+      "publisher": "Vietnam.vn",
+      "publisherUrl": "https://www.vietnam.vn",
+      "published": "2026-12-09T08:00:00.000Z",
+      "description": "",
+      "categories": [
+        "aluminium"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "ar",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
       "id": "af2d47322ed0",
       "title": "Nexans to acquire Viakable for €4.1 billion and plans a capital increase",
       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQX0hOUjc5OWhqN1FUSTRuSUR3dVpLMEs1aGZZMUd2X09lT00tS1NYN3V0RVZEazFxVFN4SDZZaHBjbFlOVE9vRnlDdU41N0tvQ2NDQ1I1bkszUzdhRW1UZ05rMUZ5SFJtUHBiLXdIdGt2QndvUEw0RzFlVlN0bHpqeThtLWE3RlBLaWVwMlVpNTgzeHlaU3hnLU5tWU9wVHZpTUdUSjJhUU83TzhnVGZnRG04Vm01eXYtei0zelhERVMxaEozZ2F0OXI1RVo3Zw?oc=5",
@@ -10737,7 +11917,7 @@
       "deadline": null,
       "firstSeen": "2026-12-08T18:15:21.363Z",
       "score": 0,
-      "dupOf": "f4ebf1424411"
+      "dupOf": "bdf003245c4b"
     },
     {
       "id": "41d692d00754",
@@ -10765,7 +11945,8 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
-      "score": 6
+      "score": 6,
+      "similar": 1
     },
     {
       "id": "296bdffaf55d",
@@ -10801,7 +11982,7 @@
       "url": "https://www.alcircle.com/news/us-midwest-aluminium-premium-falls-11-2-in-early-december-as-lme-backwardation-drives-inventory-sales-122285",
       "publisher": "AL Circle",
       "publisherUrl": "https://www.alcircle.com",
-      "published": "2026-12-09T06:41:33.510Z",
+      "published": "2026-12-09T06:41:33.000Z",
       "description": "",
       "categories": [
         "aluminium",
@@ -10843,7 +12024,8 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
-      "score": 0
+      "score": 0,
+      "similar": 1
     },
     {
       "id": "1cedd0c25bfd",
@@ -12364,7 +13546,7 @@
       "deadline": null,
       "firstSeen": "2026-12-07T02:33:46.025Z",
       "score": 0,
-      "dupOf": "f4ebf1424411"
+      "dupOf": "bdf003245c4b"
     },
     {
       "id": "d555a4e8ab99",
@@ -13856,6 +15038,34 @@
       "dupOf": "b070f638790f"
     },
     {
+      "id": "ae89f27d3e90",
+      "title": "مصرع الرسام السويدي صاحب الرسوم المسيئة للرسول عليه الصلاة والسلام في حادث سير مروع",
+      "url": "https://news.google.com/rss/articles/CBMivgJBVV95cUxNT1dEUGdKZGVUaDl1aFJoYmF1cm5xUjBJQzZmUWVNR05qN1lkOXNDcW43aDY5Q1RoLXRzY3VSZXJJV1hlNEZZaDdfRldELVBLVnIwMWFTMzRIR3FqVlVEZnU3dFd3WlRyUDFMTHY2dkdUeUx5aXBhRmQ5alZ3a2lWcVNKTVpsSkFLVlZBNGlISFlzRUw5UmU1U2lSSExkZVI3TFR2YlN5Qnl5cjZaVEtNWVlxU0dlMHJLQmlhckhNbTdGUFNqYWpiZTdfSmp4blZ6ai13MzNlalUxM3BrQThnNl9JNFd5aE5SQXk2aTlUa2ZPOFRfeFdnOW1NRFhnVTA3a2RycVlKWVoxaTBOLTM3bURfdURHYWxNM0dXY0NIM2w3WjR0eXpOZm83VmZpU01veWIwQ1hVRXAzV0xRR1E?oc=5",
+      "publisher": "mithak.com",
+      "publisherUrl": "https://mithak.com",
+      "published": "2026-12-08T15:34:18.000Z",
+      "description": "",
+      "categories": [
+        "competitors"
+      ],
+      "regions": [
+        "Egypt"
+      ],
+      "markets": [
+        "Africa"
+      ],
+      "companies": [
+        "Elsewedy Electric"
+      ],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "ar",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 2
+    },
+    {
       "id": "cd4186de1a9e",
       "title": "Sri Lankan Navy shows off India’s Jaffna islands power project, 19 months late",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQMG9xWmxiU0VzN1c3dzRhWThsZFdqVXIzUXdERFVPVmhMWk1qN210RFRuamkyQmtMc2s1NWM3Nm9vOHZkTGVVclJ1b1FjOWoyUkRwaU9HUnFicTdQMXdHRnktT21GRTBfNG45U19qbUszQXZ2SDcxem1Qa0lwel82MnB5SzNMaGR5ZzNYR1B5T0RmaDVrT3pLcG40VmZCaGNFWTBYUHk3ZUg4ZFQxSmpvTngtTGFCZzdoR0hWSy1jYUpudFM4VTFj?oc=5",
@@ -14637,6 +15847,28 @@
       "score": 2
     },
     {
+      "id": "110f5c9f6dad",
+      "title": "Global Renewable Energy Project Delays: Cost Overruns, Cancellations and Grid Bottlenecks Threaten Billions in Investments",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNTVUX1dLdWwtV3dBMmwzNEVGMWdtMzZwSkcxeW45S1ltUnpaWDRhX0pnLVAxZjlQQmRJeWJsT2lwU1JMeWNzdjFTamw1TndUai1vVGZGSENobGszSmJYRlAtQ3dHRTVPdEJjZDBpMUZmOGRKMk9WR3V2YUpBS0lUckhEM3dyRU9ZcFROTzNIWkVSRl9vQ2FheEdfUzM1cHZIald4RVJsVUN2ZE53cUJLdVUwcVRJaUFSM1E?oc=5",
+      "publisher": "GreentechLead",
+      "publisherUrl": "https://greentechlead.com",
+      "published": "2026-12-08T12:02:58.000Z",
+      "description": "",
+      "categories": [
+        "projects"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
       "id": "94e63ac893d7",
       "title": "West Burton Solar and Battery Project Secures GBP 476.3 Million Financing - News and Statistics",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNaXB6NExNRVVRXzJ1X0otV3lfSkI4SVFZNGllR2VnQlNINHg0X3o3cnVNTzFnUkVuSlROaGtnZW5jOWtvWjd0Q1NpVVFsbm5XT0JiZGhiSHAtN2w5d25kUU9TSERfNFMzWXhhVFB4SlFGQkZIQkk1REVNMmdkQXJQaGI0X0kzcGxzZk1MM2RVZTFSLW5HZG9Kb3ZxU3FuMmMyaFROTzZEU3AydzZaOGZBeS1zV0s1c3M1dGc1Y3ZZbzhWU3NaNVczMmRKQQ?oc=5",
@@ -14806,9 +16038,9 @@
     {
       "id": "80c475406c1e",
       "title": "Copper claws back ground on China supply squeeze, rising imports",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdF9UU1pKMFYwUEgtTUZyXzhtcm5ubnZZSU1MTHpnZmlhUmU5WFI2LU5HVGYzQ2dBbE5DcUxBMVZpLW00OWRZdmI0MVZJVGFZaFc5UVkwUTg1RFh5ODNtRFhHa2tsNEE0b2ppZFZtX3JMdllGVmdHbmtsVlU0V1FldkJmUW1wZlZKaVJfaHpuV251V0tCVERWa2QxYlNuVUwxZEZyU1djeThJQQ?oc=5",
-      "publisher": "Investify",
-      "publisherUrl": "https://www.investify.pk",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQQkdWTmNXNDA2eTlLYkluRFp0MUxucEVUc19vVHZxSE52ZWVVYU1kUHA5amZud0VNVS1DM3AyWVdKS2xqZktlUk5FSUx4U2Jia3pSb3F0NnJFdGVwQ3BpUHhhN0NMMThRYVZxRVpRZElmSzJGb2kwb3FESmMzcC1nQjBsZnNDWElVZEc3MzBVZjlqTS12RmFtMzVGdVdlWnI2V3gwOERn0gFWQVVfeXFMTTRDQ3BSeGlrVDZXVWxQYllWRUN5VF9weEswQU44aGJNSGR6ZmZyY1NCajNJQklHeGpSYjdRMXdnQ2ZRVVE2WmVfQ3B3SzBpRUFIaUhnZFE?oc=5",
+      "publisher": "Business Recorder",
+      "publisherUrl": "https://www.brecorder.com",
       "published": "2026-12-08T11:16:29.000Z",
       "description": "",
       "categories": [
@@ -15129,7 +16361,7 @@
       "deadline": null,
       "firstSeen": "2026-12-06T20:29:42.854Z",
       "score": 0,
-      "dupOf": "f4ebf1424411"
+      "dupOf": "bdf003245c4b"
     },
     {
       "id": "8942f74f5d15",
@@ -15392,7 +16624,7 @@
     {
       "id": "3be5b7edac1c",
       "title": "KEI INDUSTRIES Share Price Today Up 5%",
-      "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxNRlgtTERISVNoX3NzcW0zcFlfcUM5cVRYdjI0c3dyZlJTMEJvc01IMmxWMThiVXFQSUI1dHF2VFJET3htZ1M5NDRzOXM3S3h1Q1JBZFFObU1rTEwtMkN0T1RFVk1DMnpNdUdiTEJ3eG1GcVZ2eGUxVkxPZ3BSX0hXdFY1OE1wWnJKZWI0TGNpRkp4bFEyQVMxWWhUYmRvTG1MaGdrQTFQYnpIM0pqNVR6U1g1Y2xnTWtjaHY1Zm84c3JqQUotb0RWTmpfR2dadVowTWlpcDNRY2FPVlBXOHZTSlE0S1JVNWcwd29Vdmx6am1MNzFGMXdNZXhQZzlFMEdJcDdZd0FnWmNzZWFXa01FU0owSXl5WnNmYnZuQzR1UXo?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNU2RITnpFVkM3Q3ZXREVfeklkdEFZQjhfQ1liWnozSjVKRzJleXI0eHF1UWpkZ0Q4ZktoOGxYZkVPaFJwUzd4ZEpEQU15ZlhtTi1kX08zUGdfMThnT1NhcmZCX2c4b2xLVGFxYWNpNnZlNVZ1NUkzaWV2TUZoVml6VnVydnVvVDZuZHpuemttR1dmenlPWVE?oc=5",
       "publisher": "Equitymaster",
       "publisherUrl": "https://www.equitymaster.com",
       "published": "2026-12-08T09:31:00.000Z",
@@ -16828,6 +18060,28 @@
       "dupOf": "70bc2c2a2cbc"
     },
     {
+      "id": "b220c9db5c1b",
+      "title": "Copper Price Prediction: Forecast and INR Outlook",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5Ub2U4VWFfVVFGUjZzd2k5Ymc2aDlsM3BWa1BOdWRHU1hWZ21rbUpiczdOcS1HRUI2R2oxQnJDZllOd2QzczBSRGdRMG10TE01RTUzN1hQSTlMenJRcFE5U3Y5TmFMS2hISjBzalFqOXlVdw?oc=5",
+      "publisher": "CoinDCX",
+      "publisherUrl": "https://coindcx.com",
+      "published": "2026-12-08T03:29:58.000Z",
+      "description": "",
+      "categories": [
+        "metals"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
       "id": "ed9e7aae21ec",
       "title": "Power fully restored at 2.09pm after Pantai substation fire, says TNB",
       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5KNW81blB2V3VpdG0xU005SktJRk1XeVJKcGw1VUJYWjZhcEZlNW9HQWN1eVk3Q3A5R3c5eXZZSlc5dTh0VmZFbkRkc1JPTkFS?oc=5",
@@ -16928,34 +18182,6 @@
       "deadline": null,
       "firstSeen": "2026-12-08T04:23:43.110Z",
       "score": 3
-    },
-    {
-      "id": "a4820a537b95",
-      "title": "Egypt, Japan’s Fuji Electric discuss local manufacturing of energy storage systems - Energy - Business",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPZ2d5X25GVWMxUWJ4YU52SDFWTjhVOUdyWTNXVC0wbFpJYUhkVzhQRFNwNklETE04QmtseTJWRUZmMG9WLWZ4SVZ6aFdwYnYxTkRXekoyX1h5TmZ1OVlxTURtRjNoanlGUi1RQ0llNm02YUFydHh3aEpJSGxIa0xaenF5bXFpZDVkRGU5YjJjZldzbFJoX0Q1Q0hqNXBUM2o5ZEQ2LXJzdTYzSnNKSlVlRW5UNkxwS0Rzb3NEblBlNEhOaUo1QjlqdW1BbmU?oc=5",
-      "publisher": "Ahram Online",
-      "publisherUrl": "https://english.ahram.org.eg",
-      "published": "2026-12-08T03:00:00.000Z",
-      "description": "",
-      "categories": [
-        "demand"
-      ],
-      "regions": [
-        "East Asia",
-        "Egypt"
-      ],
-      "markets": [
-        "Asia",
-        "Africa"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-12-08T04:23:43.110Z",
-      "score": 0
     },
     {
       "id": "d8e11f0f1815",
@@ -17937,6 +19163,30 @@
       "score": 0
     },
     {
+      "id": "27fbbd98cc5a",
+      "title": "JSW Energy adds 1,858 MW capacity in FY27, installed base crosses 15 GW",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOaU9KS3ZCZkFQNmZBUmZjdUdFOVhLeWNfZU1FQ1cyRExmaFZnd1hvcUZydGwtZUlybl9YT2pmX0hMZUxpQW9LMkFYdEVoSTBlcDk1MW5xTm1aQU1tUTd3NEMyeGhuTG1NNTYzQndmaUFkUkJ6ZkxyYVh6SmRGenh4Wk5JdkpNLUluS2I4bWtuWkYzUzZoSGVtd3lpVmJqb2dZVUM5Vl9NcVJqbnd1cjNPN0g2aHNGOEk5aklTZkZKd2xVbTF6bTlIU1Y3d3RYMVXSAdQBQVVfeXFMT0V1Q2Y5Q3ZZdWZjY2VhcVA3NU1rM1RkRlB2UnlPV1VZckdGN2hCODMzUExUR0E5LWNlZmpRWUpBc3h0a1Y4RS1Dam80bk9NSERkbnFxRHlJcXB6MXROS0NTQjJaMk9YTndvRmFCZTI0ZllpRERWRFF0SWU2ZS1nWTBubU1GSjNuV1hGc3lNeFdkeFhXQjVWaTlTdzBEa3hkdXItVTVlWWtPcmROZlBtYTRwdHJMOTNacnRHeDUxOFl1WV84ampvenNvVlIxZDZmaUcwX0E?oc=5",
+      "publisher": "ET EnergyWorld",
+      "publisherUrl": "https://energy.economictimes.indiatimes.com",
+      "published": "2026-12-07T21:01:00.000Z",
+      "description": "",
+      "categories": [
+        "demand"
+      ],
+      "regions": [],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
       "id": "29a0b3510e59",
       "title": "Steel for transmission network build arrives in Central Qld",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPWERpS2xPNVpPa1NxMW1BOVBTMWo1MjJ4YWZkZmxwV3BMSW5BMmQ0UVdmcHpFcEJDb3o5RDctMnFSRFZwb1MxMnZHMWRURExaOTBsaE5LOEJUc1Q5MktaRzhFS3dpdGNiWlQ1dXZUREY1NGRxRWlKTzcwTVFtalRBcjZ2dDNva0ZvdjNn?oc=5",
@@ -18474,29 +19724,6 @@
       "score": 0
     },
     {
-      "id": "36708ee7610a",
-      "title": "Tempestas Copper Price (TCU29/USD) Today | Live Price, Market Cap & Chart",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9wWFJ0UWdJMFA5NEhWcndETzVZSExvUlBWSDVrN08tY2pEUUthOUhHY3ZJUVRSLXBnbnE2Sk12UkVaek54ZU1HZGJIc1RSR3RUbi00OE1Td2w3SzF2OUE?oc=5",
-      "publisher": "Binance",
-      "publisherUrl": "https://www.binance.com",
-      "published": "2026-12-07T17:19:00.000Z",
-      "description": "",
-      "categories": [
-        "metals"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-12-03T17:21:10.736Z",
-      "score": 0,
-      "similar": 1
-    },
-    {
       "id": "9b225210c138",
       "title": "China’s copper squeeze puts physical premiums and LME spreads in focus",
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNQ3Ftdy1lNTBiSWZ5enprZldBcDR1bXd4V19tNlNKRXdlYTZWNElsbkZuTmlrVktlSFBFcFN6aVZuWjVrclpZM0hjVkM1MHRUUC1WUUhJRlAxUzBUaldEczBnQmZHUE9tczJUNjQzbmRTRVFURW5FSTVNR2htVGk4eGlFLXp1bDlxQlNXY25uNlZlRjNaeDg0RXNZRDNWYTRmbFNGZG5LT2I3Zw?oc=5",
@@ -19006,6 +20233,34 @@
       "score": 2
     },
     {
+      "id": "a4820a537b95",
+      "title": "Egypt, Japan’s Fuji Electric discuss local manufacturing of energy storage systems - Energy - Business",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPZ2d5X25GVWMxUWJ4YU52SDFWTjhVOUdyWTNXVC0wbFpJYUhkVzhQRFNwNklETE04QmtseTJWRUZmMG9WLWZ4SVZ6aFdwYnYxTkRXekoyX1h5TmZ1OVlxTURtRjNoanlGUi1RQ0llNm02YUFydHh3aEpJSGxIa0xaenF5bXFpZDVkRGU5YjJjZldzbFJoX0Q1Q0hqNXBUM2o5ZEQ2LXJzdTYzSnNKSlVlRW5UNkxwS0Rzb3NEblBlNEhOaUo1QjlqdW1BbmU?oc=5",
+      "publisher": "Ahram Online",
+      "publisherUrl": "https://english.ahram.org.eg",
+      "published": "2026-12-07T14:57:46.000Z",
+      "description": "",
+      "categories": [
+        "demand"
+      ],
+      "regions": [
+        "East Asia",
+        "Egypt"
+      ],
+      "markets": [
+        "Asia",
+        "Africa"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-08T04:23:43.110Z",
+      "score": 0
+    },
+    {
       "id": "35466257228c",
       "title": "كامل الوزير: رفع الطاقة الاستيعابية للموانئ إلى 400 مليون طن سنويًّا",
       "url": "https://news.google.com/rss/articles/CBMijgNBVV95cUxNbFl0UmdZSE5iMFE5bDhoenUwMXhuMTJXYTlGRmlyeDIzdmZqSUt5cW0zem82UVFSb3lUX0pwbmtmT21IcV83QnpGZWhCeGg0bmpSUGFpZUdvOE43SDB6MTV3UlF2ZTNJd1FQZmlua3Z3RXdQOXJTczU5Q3lFX3N2TmFJRzlBWnZhSXRJekVFXzVuMWtPSWxqRjRTYXoyNG1ONjY1SjhaQnZlaEJIbzhQdGhBVTk3WkRPTTB4djFBQ3Fsc2VqTHJuOEJGY2RRYThNYXZLN0RCRVJQZng3bER2Y2VlMzVfYlVNeHBUUEM0ME1pWXRxSkVfcm9Db1NUQVhiZG9VX0dNMnJKbGN6MGNJSkJRM1d2ZjNaTmQ3bTh0WV9MdVdXM2VTTU1lWnAyYlZwajJTRTdFTWliNDdVTTN6SnpnVHBVSXF4MjQxbldUU05nY2Jadm40REI5R1dxeUJJU3hJQTNGR3lUd1hNeG5BWFJsUjczRHFiXzJNZzc0WmtkeXI4b2lTOFI2RVhydw?oc=5",
@@ -19404,7 +20659,7 @@
       "deadline": null,
       "firstSeen": "2026-12-08T18:15:21.363Z",
       "score": 0,
-      "dupOf": "f4ebf1424411"
+      "dupOf": "bdf003245c4b"
     },
     {
       "id": "f03964efde8f",
@@ -19587,15 +20842,15 @@
       "dupOf": "b95b828b2874"
     },
     {
-      "id": "f178d14913ac",
-      "title": "Tech jitters, oil and Fed meeting weigh on copper",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQWGVqUU9wNDdYVEpuMzA0OWZ3T044Y094em5EUkhXZ04wR05IQ1Ewc1BtdWNpamxTRFVHdkIzLUFfT3lPLS0tdXpKWE9mQTlJS21iZERYQmxSOUxhT1ZhNHgtSjRELVVoMzh4cEUwWVJONHVfc015ZjJPTUFUbFV2em5rSE02YlBSTklSNmc1VGM4NDBXQ3drbTl3c1EyalJteldkVQ?oc=5",
-      "publisher": "The Standard (HK)",
-      "publisherUrl": "https://www.thestandard.com.hk",
-      "published": "2026-12-07T13:49:59.000Z",
+      "id": "bc29a35ff79d",
+      "title": "Battery Energy Storage Cost per kWh in 2027: Global BESS Prices, Projects and Investment Trends",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNaEotVFZqMmpZNXF4U21aX0xLVXBHM1JnLTB1Tm9hcmFlR0IweDJyTTM2azZiN3FEaEROdVp1WERBNUZEbVFSOTlpSW9PeWF2X3VMYV96Zm9yV3hydDVGd3VDWUJYcTdaS0I5d1ZfY1h6cGJOSjNzR09zNU5GMnVVNHZSRm1uMmZsdXo0TVVWeHRfN25JekVaYzhSTEpUUUlUeEZjMmhBUWtFY3VnZ05rUXI0TjhkcDVERzNBS2NjcVBBSVg5ei11VzdzaDVEXzIzWWdydUlreW1WQQ?oc=5",
+      "publisher": "GreentechLead",
+      "publisherUrl": "https://greentechlead.com",
+      "published": "2026-12-07T13:48:04.000Z",
       "description": "",
       "categories": [
-        "metals"
+        "demand"
       ],
       "regions": [],
       "markets": [],
@@ -19605,7 +20860,7 @@
       "value": null,
       "lang": "en",
       "deadline": null,
-      "firstSeen": "2026-12-07T13:14:01.517Z",
+      "firstSeen": "2026-12-11T08:45:21.438Z",
       "score": 0
     },
     {
@@ -20244,6 +21499,28 @@
       "score": 0
     },
     {
+      "id": "f178d14913ac",
+      "title": "Tech jitters, oil and Fed meeting weigh on copper",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPdTc5N3ZiVmh0RUM5WnVVUS1UdlRVd3E1VzZiamg1dnFqMUthcEpIZ1pwVV9TeWQyV0MyQlNLSTJNOVRCaElFSm9KYTIyYkh6MWxocHR6dnBqN0dnNzUyWm5MVmVhb2k1TS1DSGpIRXNLQzViVEVtTVFiM1hIOGhpeXpMVU9QRFJPdVVseGtWTTBEZ9IBVkFVX3lxTFBDcGVSeTMwVHZBbTJ4ZUw4QThfOG4xMVI1Qk5VS0xUTHlyWFR3T2p3UEltREFnYlVDbGtuYlhNOWRKYWE5azA2V2pBeDlMX1R6Y2h5ZnFB?oc=5",
+      "publisher": "Business Recorder",
+      "publisherUrl": "https://www.brecorder.com",
+      "published": "2026-12-07T11:02:29.000Z",
+      "description": "",
+      "categories": [
+        "metals"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-07T13:14:01.517Z",
+      "score": 0
+    },
+    {
       "id": "a16953e8b49b",
       "title": "Tata Projects wins $431 M HVDC contract",
       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxORHVKcFYzM3piYk5ublJCVEMybEhnRzZpbHpxZlBtbVV3VkFCYkI5WGh0SW0zaDgxSEYyODlLWUQ3dVF3ZUQ4V1lBMkVTQXcxcGtkWVY1dWJiSjROVXpsTkxlZTRXMXYyNmwtRWdqYjlLT1dWdFRKVEY3ejR2d3pQY19IWQ?oc=5",
@@ -20537,6 +21814,28 @@
       "score": 0
     },
     {
+      "id": "6078d85067a1",
+      "title": "مركز بيانات بقدرة 100 ميجاوات.. «نقل الكهرباء» تبدأ دراسة توصيله بالشبكة القومية",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE10dVZlU0hETUJwU0JoNzNvd3NmeTM5QUhMUDZEckw0YzJhUXpxUzdyQTU0MlJuaWZfUWhhejcyZEFyaHUwN0FSd09yMXlMZ2l6cENF?oc=5",
+      "publisher": "شبكة تواصل الإخبارية",
+      "publisherUrl": "https://twaslnews1.twaslnews.com",
+      "published": "2026-12-07T10:31:05.000Z",
+      "description": "",
+      "categories": [
+        "projects"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": "Plan",
+      "value": null,
+      "lang": "ar",
+      "deadline": null,
+      "firstSeen": "2026-12-07T13:14:01.517Z",
+      "score": 3
+    },
+    {
       "id": "ccfce04cf056",
       "title": "Antisipasi Pertumbuhan Kebutuhan Listrik, PLN Siapkan PLTMG Flores 2 Berkapasitas 30 MW",
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQRTI1cllqLVphR255VGZjMG5haFF1YWpKd3VTLUVyaUU2NDcyZnR2VjhKX0poT1RlY0tOUzIwc1F4TTJiNGJTQVQzdElqR2UyZG9aaUJxaWRCZWx5WG5sVnNDRTExRDNCeWNpRlZIdHFZd2VXaFhmNkRwY0NwdDkxcjdRTEJmRnNZTVNZblpxLUUxYWhqNXNCc2d6NkZEWWFvQk1neUtMLUp1azh1V1JWcmFqSkJGdnkzWUhnZjBua2RhVkI5SGFybERn?oc=5",
@@ -20561,28 +21860,6 @@
       "deadline": null,
       "firstSeen": "2026-12-07T13:14:01.517Z",
       "score": 0
-    },
-    {
-      "id": "6078d85067a1",
-      "title": "مركز بيانات بقدرة 100 ميجاوات.. «نقل الكهرباء» تبدأ دراسة توصيله بالشبكة القومية",
-      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFA1T3M3WUhvMS1RYkhFY0NnUUNRak90NXlIZ1V3NjZST2pxWk5HbW92cFB2S2tYZy1UWFpld2ozU1Q0U3ZZc0pJ?oc=5",
-      "publisher": "صدى البلد",
-      "publisherUrl": "https://www.elbalad.news",
-      "published": "2026-12-07T10:26:00.000Z",
-      "description": "",
-      "categories": [
-        "projects"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": "Plan",
-      "value": null,
-      "lang": "ar",
-      "deadline": null,
-      "firstSeen": "2026-12-07T13:14:01.517Z",
-      "score": 3
     },
     {
       "id": "5f327cf8980d",
@@ -21075,6 +22352,31 @@
       "deadline": null,
       "firstSeen": "2026-12-07T13:14:01.517Z",
       "score": 0
+    },
+    {
+      "id": "34d63f652e94",
+      "title": "NALCO rides Gulf aluminium revival as Middle East alumina orders rebound, prices climb $80",
+      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQYzM4U3pKYXhPQk5zSWpSaHdlZFBhQ2lHRnpDYTlyZDl4c0xVX1JRbEFqcHpmVnZuY21PMjJXMU5xZDdxNlA1bWRobVZTNnZmV0xwTko5ejdWRVFrMXAyenZXSnhhV2lmeXZPTk1xcHhaalVsVGtzMENVcm13OW8xcXJBWGZUNGpXdmpPZnBsaV9ka0JmNzAwUGd4OUlab3RRVV9RN2VfSjNwUkttcU9GNUxaSW93bmVZbVNDQUhuRm9OM0ZVcmZnZFA5VGlMM25fM2VOR2JjbE16TjVhSHgxd2lHV1dNUHRrSDNneC1ZckdHSV9KUnp6bnB3a9IB-wFBVV95cUxQYzM4U3pKYXhPQk5zSWpSaHdlZFBhQ2lHRnpDYTlyZDl4c0xVX1JRbEFqcHpmVnZuY21PMjJXMU5xZDdxNlA1bWRobVZTNnZmV0xwTko5ejdWRVFrMXAyenZXSnhhV2lmeXZPTk1xcHhaalVsVGtzMENVcm13OW8xcXJBWGZUNGpXdmpPZnBsaV9ka0JmNzAwUGd4OUlab3RRVV9RN2VfSjNwUkttcU9GNUxaSW93bmVZbVNDQUhuRm9OM0ZVcmZnZFA5VGlMM25fM2VOR2JjbE16TjVhSHgxd2lHV1dNUHRrSDNneC1ZckdHSV9KUnp6bnB3aw?oc=5",
+      "publisher": "ET Manufacturing",
+      "publisherUrl": "https://manufacturing.economictimes.indiatimes.com",
+      "published": "2026-12-07T10:00:00.000Z",
+      "description": "",
+      "categories": [
+        "aluminium",
+        "competitors"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [
+        "NALCO"
+      ],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-07T13:14:01.517Z",
+      "score": 2
     },
     {
       "id": "90877a7de97a",
@@ -21955,31 +23257,6 @@
       "deadline": null,
       "firstSeen": "2026-12-10T07:11:46.717Z",
       "score": 0
-    },
-    {
-      "id": "34d63f652e94",
-      "title": "NALCO rides Gulf aluminium revival as Middle East alumina orders rebound, prices climb $80",
-      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOczFQdWoteW41ZFNvY1hxZlhETlNWRXo2RWdNLUs2ajd5N0xNbmJNeGk4V3pUcFBHTUE0bnlTa1BXU2NuaGRsWWJkTTFyeWlfckhTQ25wQXBxZEZwVzBicl9RSTVUV1JPbHF0VkFtM1RXcXZMMVRkb1ZnQXBiUHNFN3VsM2MxNk4zQjk2WU5ZbUNqb2JQbkhMQzg2YlpGUkhiZzc2N0ZpbW15cTBnanhiVE5TMWJaUlFPTXJ5ck00V2tZa2pPRmZGdGw0c1FpQ19DQXc1QzlkazBVNU9QZXZtazRrUkh2QWwxQ1lRMVdKRWpvWmp6MVN2aUZyai01QzJlVzl0UjFSLXUzOU4t0gGSAkFVX3lxTE9abjl4OFJ3NEhHS0x2MjVGbkh6UHEyRXZER0o4bkJsd0oyZW8yYUI2eldUdlVVbnAtWFN4UW1xd1huWlNwbl9KVm53S2VoMGdMbTFwUXZYUE9JWS1TS1Itb1lFcXNIRVRrTDB4U2ZNUk9zdWlXVUtmVy05M1dqQXRHTkVSUGVFekNPbGlrLTY3aEdWbXFyMFhFQzk5T2lWb2VkVmVUTjlTS1FzdDJmR2ktd3IxYVdKb3ZNUVJaYjJPWFF0WTFlcnJFbHhLcjJybGlxV0ZBNTRDSnNoTUFTZm1EZnJkanJkcU1rcGFndXk4akxmOWM1XzJ6NUZIdmxPT1NBTXMtYUh5VTdkYnRsWGZMbmc?oc=5",
-      "publisher": "The Economic Times",
-      "publisherUrl": "https://m.economictimes.com",
-      "published": "2026-12-07T08:29:06.000Z",
-      "description": "",
-      "categories": [
-        "aluminium",
-        "competitors"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [
-        "NALCO"
-      ],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-12-07T13:14:01.517Z",
-      "score": 2
     },
     {
       "id": "73a358b8fe59",
@@ -24706,7 +25983,7 @@
       "id": "b368fd6c66dd",
       "title": "NALCO Begins Bauxite Production From South Block-2 of Panchpatmali Mines in Odisha",
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNF9Wb3cwRWx3X0ZoOXNIcVVieVNGYWx0TmtRa3JISFg2Z1RTVFVVMUxNNjFJQVZMRXBXVlBLZDFKc29PbzFHdEVrVncyR3RkWG1LU2h5SmxlcmRpblZTdHEzNHIwc3VhUWxzTTRqMlBYOGpjajZDUi1VRmdJMXU4Umg3clN4UklVQUdlRFNPNEZ5SDMtckx0R2k0Z05tY2xYUDBsYnNPYVIxdlhfZHdrLVotZHhtOVZCOTlGdnlHaDU?oc=5",
-      "publisher": "PSU Connect",
+      "publisher": "PSU Connect News",
       "publisherUrl": "https://www.psuconnect.in",
       "published": "2026-12-06T17:37:00.000Z",
       "description": "",
@@ -26351,6 +27628,54 @@
       "score": 5
     },
     {
+      "id": "8fd62310f6fd",
+      "title": "Southwire Company LLC",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9ackY4bU9DOE5XeVpNR1B0R3NlRjdpWS1iLTJ0a2wteEd1aHZRTVFpU3E2TjF2VEt6S3R3bktWM0ZudVJoQ0p2QVNJYXFsV2JOX2dnUHJKTnQ5TDFpd2I1N0Z3bnM?oc=5",
+      "publisher": "Reuters",
+      "publisherUrl": "https://www.reuters.com",
+      "published": "2026-12-06T08:00:00.000Z",
+      "description": "",
+      "categories": [
+        "competitors"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [
+        "Southwire"
+      ],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-05T11:53:50.774Z",
+      "score": 2
+    },
+    {
+      "id": "889584b2386b",
+      "title": "MGEN-backed 3 Barracuda Energy Corp. eyes P7.5B battery storage facility in Pangasinan",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOY2c1ZG5aLWVtb3F2ZlREaWo2aWZnT0dIWnRiV3pJY3EtbVNhZVlKLWExS0w1bnFma1FKSHBjclVGc01yd3JCdTlTbGhjcFVYeHNwd2hFWGFUV1lNd1BpS2tTNnRHdlF4S2t2dDdNOWFYZm9BZ1ZLbWI0N1hQM2ItTmpndHo3S19sYzZINmFRX1prTXNlbjBHQzdNVUFIXzR6eUR5VkNkbXlqbTJ5M3c?oc=5",
+      "publisher": "Bilyonaryo Business",
+      "publisherUrl": "https://bilyonaryo.com",
+      "published": "2026-12-06T08:00:00.000Z",
+      "description": "",
+      "categories": [
+        "demand"
+      ],
+      "regions": [],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-11T08:45:21.438Z",
+      "score": 0
+    },
+    {
       "id": "f10ff061f98d",
       "title": "ベトナム経済と投資の要、フーコック島で386億ドン規模の送電網3件が着工 | 日刊ベトナム経済通信",
       "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9GMFZnS1pPQlJYOGxfWGZhR2t0a0ZRR25aQXVHcGpXTm1zRVE4ZGY0b0x0U0FUTEc5d2tN?oc=5",
@@ -26772,7 +28097,7 @@
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
       "score": 0,
-      "dupOf": "f4ebf1424411"
+      "dupOf": "f04bd82b3bb4"
     },
     {
       "id": "7a92ac0850f1",
@@ -27781,7 +29106,7 @@
       "deadline": null,
       "firstSeen": "2026-11-30T08:10:36.989Z",
       "score": 0,
-      "dupOf": "36708ee7610a"
+      "similar": 2
     },
     {
       "id": "23c30ed1755e",
@@ -27808,6 +29133,29 @@
       "deadline": null,
       "firstSeen": "2026-12-05T11:53:50.774Z",
       "score": 4
+    },
+    {
+      "id": "36708ee7610a",
+      "title": "Tempestas Copper Price (TCU29/USD) Today | Live Price, Market Cap & Chart",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9wWFJ0UWdJMFA5NEhWcndETzVZSExvUlBWSDVrN08tY2pEUUthOUhHY3ZJUVRSLXBnbnE2Sk12UkVaek54ZU1HZGJIc1RSR3RUbi00OE1Td2w3SzF2OUE?oc=5",
+      "publisher": "Binance",
+      "publisherUrl": "https://www.binance.com",
+      "published": "2026-12-05T08:27:00.000Z",
+      "description": "",
+      "categories": [
+        "metals"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-03T17:21:10.736Z",
+      "score": 0,
+      "dupOf": "cb623e7c8ada"
     },
     {
       "id": "0d1d0baa4c71",
@@ -28051,30 +29399,6 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-10T07:11:46.717Z",
-      "score": 2
-    },
-    {
-      "id": "8fd62310f6fd",
-      "title": "Southwire Company LLC",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9ackY4bU9DOE5XeVpNR1B0R3NlRjdpWS1iLTJ0a2wteEd1aHZRTVFpU3E2TjF2VEt6S3R3bktWM0ZudVJoQ0p2QVNJYXFsV2JOX2dnUHJKTnQ5TDFpd2I1N0Z3bnM?oc=5",
-      "publisher": "Reuters",
-      "publisherUrl": "https://www.reuters.com",
-      "published": "2026-12-05T07:15:25.000Z",
-      "description": "",
-      "categories": [
-        "competitors"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [
-        "Southwire"
-      ],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-12-05T11:53:50.774Z",
       "score": 2
     },
     {
@@ -36600,7 +37924,8 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-03T17:21:10.736Z",
-      "score": 0
+      "score": 0,
+      "dupOf": "cb623e7c8ada"
     },
     {
       "id": "f58d3b745952",
@@ -66318,8 +67643,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-03T17:21:10.736Z",
-      "score": 0,
-      "similar": 1
+      "score": 0
     },
     {
       "id": "9deb90d9f3e8",
@@ -66654,7 +67978,7 @@
       "deadline": null,
       "firstSeen": "2026-11-29T07:21:12.076Z",
       "score": 11,
-      "similar": 3
+      "similar": 2
     },
     {
       "id": "22e0b9d839f3",
@@ -67109,8 +68433,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-11-29T07:21:12.076Z",
-      "score": 3,
-      "similar": 2
+      "score": 3
     },
     {
       "id": "35c267d3f6d6",
@@ -71114,7 +72437,7 @@
       "deadline": null,
       "firstSeen": "2026-11-27T21:14:28.953Z",
       "score": 2,
-      "similar": 6
+      "similar": 3
     },
     {
       "id": "15e8cc06cedc",
@@ -71525,8 +72848,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-11-27T12:11:32.220Z",
-      "score": 0,
-      "similar": 3
+      "score": 0
     },
     {
       "id": "eee729a2739e",
@@ -71606,7 +72928,7 @@
       "deadline": null,
       "firstSeen": "2026-11-27T12:11:32.220Z",
       "score": 6,
-      "similar": 11
+      "similar": 5
     },
     {
       "id": "76df8be8a889",
@@ -71635,8 +72957,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-11-27T12:11:32.220Z",
-      "score": 4,
-      "similar": 1
+      "score": 4
     },
     {
       "id": "56c227ecaa7c",
@@ -71784,8 +73105,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-11-27T12:11:32.220Z",
-      "score": 6,
-      "similar": 2
+      "score": 6
     },
     {
       "id": "5fa0659df239",
@@ -71839,7 +73159,7 @@
       "deadline": null,
       "firstSeen": "2026-11-27T12:11:32.220Z",
       "score": 10,
-      "similar": 2
+      "similar": 1
     },
     {
       "id": "806783bd2704",
@@ -72387,7 +73707,7 @@
       "deadline": null,
       "firstSeen": "2026-11-23T12:27:12.958Z",
       "score": 2,
-      "similar": 2
+      "similar": 1
     },
     {
       "id": "8f8715e771c1",
@@ -73330,8 +74650,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-11-27T12:11:32.220Z",
-      "score": 2,
-      "similar": 1
+      "score": 2
     },
     {
       "id": "8d70dfef5fbe",
@@ -73537,8 +74856,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-11-27T12:11:32.220Z",
-      "score": 2,
-      "similar": 1
+      "score": 2
     },
     {
       "id": "59aa643a725b",
@@ -75883,1322 +77201,6 @@
       "firstSeen": "2026-11-26T16:52:56.901Z",
       "score": 2,
       "dupOf": "e59883157f27"
-    },
-    {
-      "id": "4419740cd2fb",
-      "title": "كنعان بعد إقرار الموازنة التشغيلية لوزارة الطاقة: المطلوب تقرير مالي مدقق بوضع \"كهرباء لبنان\"",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBLNzRJdm5hTEJrOVVoQTN2aVJlUDFaVVRMcGcxXy1IcDI1YUtFUlRjSG1yR0tTN0YwLVZTZDVPMnlCdDJfdWN4TG5uR1FOYTNaeUlxS3diOU9zZXVSN1JCaUVGaUg2SmxfdEE?oc=5",
-      "publisher": "Elnashra",
-      "publisherUrl": "https://www.elnashra.com",
-      "published": "2026-11-26T13:35:17.000Z",
-      "description": "",
-      "categories": [
-        "government"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": "Commissioned",
-      "value": null,
-      "lang": "ar",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 0,
-      "similar": 1
-    },
-    {
-      "id": "5e705f2cc0a6",
-      "title": "Areen Hospitality Partners with Kanoo CleanMax for Solar PV at Bahrain Resorts - News and Statistics",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOM0xORmM0S0IzZUU3NjF2T2hnZ3lBRmhuS3FzRl9lb19FQWh3R045bTUwVTBZSlR4TU4weTIwa3gxTmh4VmVOellVME5mYW85SDk0S29vWFVBXzNZTFUtdjR2RWRBa3VIX0RyQ3lQQkdVcDNmdWNNX29Fb2k4N0Zua1lneEZjQy1rckZqRHB2VUdvaVVEUlFhVDVZYUhlMVYwTkJhdURNaENWbjdaOGpOT09LdmNXd0FsSktaMWpEejJlWTFqdFVN?oc=5",
-      "publisher": "IndexBox",
-      "publisherUrl": "https://www.indexbox.io",
-      "published": "2026-11-26T13:31:35.000Z",
-      "description": "",
-      "categories": [
-        "demand"
-      ],
-      "regions": [
-        "Bahrain"
-      ],
-      "markets": [
-        "Middle East"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 2,
-      "dupOf": "75ad524a6615"
-    },
-    {
-      "id": "f2e7a38120b2",
-      "title": "Archaeologists digging ahead of an electricity substation in western Hungary found more than 200 Celtic s",
-      "url": "https://news.google.com/rss/articles/CBMinANBVV95cUxOd1ZMUVpCT1A1azBvUklES1VWOVJDSk55anVPUWVHV2hXVktOeFBBcXlpYmtadmJpR0hEaXQ1cUhFZG9BVC1BSXJPX1E3VGYxOFVLN0tDUUlCWWRpQTZTM1o5YmhFMjU2d1lRQ0RDc2lsYkdhVjhTcTgxZzN6Qk9nam9qOFZOUGU4aVQyRWNrOEQtYkFVQkZZMjhGODR5VmhuTzg4MVg4STFnNGl0VkUwaGlDR0xfdVozN2JzR0t0Z2pmc3NMd2swNXljY3VoSV9zdkpaMTdyelpPbUpvd0ZJdk96RlJOTnk2MkVBNkdqT3dzTndqNkdOdzVhdy1zbTVfZDhPZEZRY0RCN0VZd1QwSDNoeFZjM21zclVRRlpDSWNaSkRUUDlZaVpfMExhcEJRT3I3UGxLY0RldHpEeURCX3plWFRJUEIwU1FHVVpfSkhnQVZ4d0tNVS1TM3V1eU9NZzM0SGYzMXRSdWlrRHQ2V0lMUGpNVWhPY053cGhsRWR2ODRmcm80STg2UExWNzRIMVZtZ1FWNmlid1ZX0gGiA0FVX3lxTE1aRkM0THl6VzRaOGRNTFVDTHRRdUNnMXFYU1p3TGdiZDBXNDVTU191eVVUdFptTllmb1M2NEU3QWtoU3NmLTJvQ2s2WU95MHFJeWpzS1duT3BTc3JIbHZCeFE0Ui1zLWtJR3NGYzkzUWZ0d2pnUzBmOUJWMTdxMnNoc0pEN0FlbDNjYmZVZ2l4R2RxMlpISm5DS0NMQ3NnVEJfZFZURUxwWU9iQ2VzVU1ZN1llWVBMdGw1SlpubE8tQV9TblZUeEM3MjZNNjMtY1MxODhUQ0d1VlBZa3AwdmtsQmxPTUhidk1Ibmw5UklZU3dyV19pZWFVVjlyT0pJUE1fUWdUS3pDcHVod09XdHBMNWVrckZrSG91UWhsd2liVkJ1TGFuU1VwZV9mWDJMSUtmRzFTR05nODdqdGhydWFPQWZrcnhZbXduX1pTV0VzclFGX05QU201ZXM5ZFctdjI2Q3BhTG1jeHdDOGVnUWQ2QlgxMi0wMkVaZHdoQmJBbG1CYnZxeFJzaDVHQS1PQUYtNWw1NTVwWl8xVVhIejBUd0E?oc=5",
-      "publisher": "The Times of India",
-      "publisherUrl": "https://timesofindia.indiatimes.com",
-      "published": "2026-11-26T13:22:00.000Z",
-      "description": "",
-      "categories": [
-        "projects"
-      ],
-      "regions": [
-        "Nordics & Eastern Europe"
-      ],
-      "markets": [
-        "Europe"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-30T22:33:14.817Z",
-      "score": 3
-    },
-    {
-      "id": "248ca8bc1b4d",
-      "title": "Apar Industries Says Tax Department Initiates Investigation Visit At Apar Industries On November 26, 2026",
-      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNZU5YRUdDUzNkSDVzY0M2anhtbWNRaThIRTJLdENQd04zeXhuV2hwcko3RDBKWTNiVWgwNmU1aldzeEVxNXNYQ011eVBTN2JEeHp4YUN4QndCZlIxN2ZHTE56ZWp1N3JOQ09lMHZSZWYxa0kwb3hqREN2WVhRV20xdWV4RmxVZFVtUXFSNlNFYjUyNEMwWVJqdXJtVFkxbEExajhoLVd5SzNHY1ZEbFNBcW9VYy1QNW14endETm42bE1PUkV5SG45Unk3Z0VKZHdZQmRRTUNCbFBTNTBrOUtWUHo5bnJMZGFPLUs2aHI4T3NqRkhNeG81Z1h2R2hoVko0ODVLRg?oc=5",
-      "publisher": "TradingView",
-      "publisherUrl": "https://www.tradingview.com",
-      "published": "2026-11-26T13:08:21.000Z",
-      "description": "",
-      "categories": [
-        "competitors"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [
-        "APAR Industries"
-      ],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 2
-    },
-    {
-      "id": "98317b12e6bf",
-      "title": "GB grid margin notices hit record levels",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPMmJQRFItOTVNVEdOZTZibXJHWFM4UW1Va2pRTjJnajdxR25TdjBUNV9LYy1YNFRIalFWelZkQ0VfRVA5SU5WbHEzeFRaWE04a2FSd0JJQ3QtX2VtWXFqYmIzbmlrcHdkY0ZjaTFrUlgyaWFPOFh1VC1sTDQ3SW8zcQ?oc=5",
-      "publisher": "reNEWS",
-      "publisherUrl": "https://www.renews.biz",
-      "published": "2026-11-26T13:03:32.000Z",
-      "description": "",
-      "categories": [
-        "projects"
-      ],
-      "regions": [],
-      "markets": [
-        "Europe"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 0
-    },
-    {
-      "id": "590b21ccf331",
-      "title": "TECO lands Fengmiao II substation contract",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPVy1iODBOYVRmZUxrWV94clZOT3dBTDV3c3pSYnZtLWlENEQzMnNybnQxQVBscGRSYzNidmttajZ5VGNRSWlRVWhoemZvOGp3b2ZDaXRTZk9LZW9Bdk5PWURqYl9qdEtGeTRVLTZOX3JhRTh3RGpwYmJPdEw2WVJTV2lwbXRpZVE?oc=5",
-      "publisher": "reNEWS",
-      "publisherUrl": "https://www.renews.biz",
-      "published": "2026-11-26T13:00:00.000Z",
-      "description": "",
-      "categories": [
-        "projects"
-      ],
-      "regions": [],
-      "markets": [
-        "Europe"
-      ],
-      "companies": [],
-      "actor": "TECO",
-      "stage": "Award",
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 5,
-      "similar": 1
-    },
-    {
-      "id": "f905577742d9",
-      "title": "TECO lands Fengmiao 2 substation contract",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPVy1iODBOYVRmZUxrWV94clZOT3dBTDV3c3pSYnZtLWlENEQzMnNybnQxQVBscGRSYzNidmttajZ5VGNRSWlRVWhoemZvOGp3b2ZDaXRTZk9LZW9Bdk5PWURqYl9qdEtGeTRVLTZOX3JhRTh3RGpwYmJPdEw2WVJTV2lwbXRpZVE?oc=5",
-      "publisher": "reNEWS",
-      "publisherUrl": "https://www.renews.biz",
-      "published": "2026-11-26T13:00:00.000Z",
-      "description": "",
-      "categories": [
-        "projects"
-      ],
-      "regions": [],
-      "markets": [
-        "Europe"
-      ],
-      "companies": [],
-      "actor": "TECO",
-      "stage": "Award",
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-27T01:14:17.314Z",
-      "score": 5,
-      "dupOf": "590b21ccf331"
-    },
-    {
-      "id": "0a01c1bb8266",
-      "title": "Apar Industries Ltd Sees Sharp Surge in Open Interest Signalling Market Positioning Shift",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQSi16WjYzUzgyaTBZM3RSLWdzMVpqVjRWZDdfWTJnWnZUYmdYUXMtMDUwZGNpOFN6ZkJvN3BFenktc2t2aXFXeVpWNlJ5NHVrRzZXSUgyenVrU1lyc1BXMXZzZkJMeDlKOV9STFc1TTA2N3RVV085ejI2a2ZIcVVzMlJMU2h5eFVmNGwtanJkVTVuLXZ3U2ZpNC1hT3pyXzhQaXh2d3ZnQWpSZjVJY1dVT1U4TEdtM1QwRGVkRzVtUU8yTlB2TmZzcmR6V2Z0WUV0ODQyNWk3eUllV0pjNF9TTw?oc=5",
-      "publisher": "MarketsMojo",
-      "publisherUrl": "https://www.marketsmojo.com",
-      "published": "2026-11-26T12:43:51.000Z",
-      "description": "",
-      "categories": [
-        "competitors"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [
-        "APAR Industries"
-      ],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-27T01:14:17.314Z",
-      "score": 2,
-      "dupOf": "7442f16e9f19"
-    },
-    {
-      "id": "457698c16062",
-      "title": "المركزية | لجنة المال تقرّ الموازنة التشغيلية لوزارة الطاقة: المطلوب تقرير مالي مدقق بوضع كهرباء لبنان.. ومعالجة الإعفاءات والأضرار وتراكم الديون والفواتير",
-      "url": "https://news.google.com/rss/articles/CBMimgNBVV95cUxPVThtdTZ3LW5UZGE3ZThSXzNETnlxSElXcERERXoyRkQ2dFV1Q19yNUIzVk9OYll0NTRYVTMweVZqNGxzZ2xyWU1OdXBkYzJIekJRMWVBTmw0WWUtc1NuRFkxUkR3TEJ0eUs3dFpfN2laMWlWUWJiUm5VMWc5dDBPTWRZUUdOT1p2dDFObFFKQ0Z6TUswZl9rRnBYSmZZczN3NDdQWE1IWV9RU0NHSTU3TjJyaUhFNTBpT1A0NElqY1Z6YWM3Ync2NHNydmMtYWh6STd4M1V4RkFtaVhxYVp6TTFhQmVDYTRfRjBuU2loX1JUZDBFQUtYNlFJbnFJQWZpdzkyWU5wQXR6VHowMjNvYThMcHNBbDVhaEt2eV81OTRWRUVEZVVzYkpHRmV4M1QydHJ4Z2h4NWpjalk0ZVRfY3NWWVRRTFhRekcyblBjMlNRcVVJSWhrc2daSlRRVmFVdy1JbWUtV19pWU1ZbmdTcjE5aWFVYTQtQmh0SnpuZW11U2FjeEhzR1dXMVlzTjZ1VnpBS3BtQU1PQQ?oc=5",
-      "publisher": "المركزية",
-      "publisherUrl": "https://almarkazia.com",
-      "published": "2026-11-26T12:41:29.000Z",
-      "description": "",
-      "categories": [
-        "government"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": "Commissioned",
-      "value": null,
-      "lang": "ar",
-      "deadline": null,
-      "firstSeen": "2026-11-27T21:14:28.953Z",
-      "score": 0,
-      "dupOf": "4419740cd2fb"
-    },
-    {
-      "id": "3fdd66bed8e7",
-      "title": "وزير الكهرباء: نسابق الزمن لرفع نسبة الطاقة المتجددة إلى 45% بحلول 2028",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1ncC1PV3d1ZzV1TWFJbl9VM1ozcGtKYmhaR0NFck1nLWlpdHlIWXpFRFlwRTg0RmxNeFBSTmxiUUFGUkxJcUtvNzJ2bEh6c1FyOUE?oc=5",
-      "publisher": "بوابة دار الهلال",
-      "publisherUrl": "https://darelhilal.com",
-      "published": "2026-11-26T12:30:57.000Z",
-      "description": "",
-      "categories": [
-        "government"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "ar",
-      "deadline": null,
-      "firstSeen": "2026-11-27T01:14:17.314Z",
-      "score": 0
-    },
-    {
-      "id": "6cf73422f8e4",
-      "title": "Study shows heat-treated nano-alumina grains deliver 33% longer abrasive belt life",
-      "url": "https://www.alcircle.com/news/study-shows-heat-treated-nano-alumina-grains-deliver-33-longer-abrasive-belt-life-122123",
-      "publisher": "AL Circle",
-      "publisherUrl": "https://www.alcircle.com",
-      "published": "2026-11-26T12:30:00.000Z",
-      "description": "",
-      "categories": [
-        "aluminium"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 0
-    },
-    {
-      "id": "5870f011aeb1",
-      "title": "Diamond Power Gets ₹488.18 Crore HVDC Conductor Orders",
-      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPUjNXa3RsOUhBQ0dkVkk0TlNfbDEyTEppYVJkSWdkVXlBMEpCd3dIM2RFdFFHVGUtczJid0Jiek4zOHNCdXM2Z3FhbFAzQ25MSGJNSTdmVzY4NF9Ba01BRV9ubXFGRDhNSE9BczVnbmxyclhQZE9DbVhzQ3g1N2tZcFZMSVI1aHVqX18xS0YxbGZqT3EyOEJEcEtVbExRZUVLWUl1NkF2N0RxeE5jbE5iQ281bGVWQ1hQUEFBc1Y2Z3JJdXI0NlZUN2ZtNV94cVdXeUpKS2Zpazg2Nm0xMk81TkpFVG9KWmM?oc=5",
-      "publisher": "Kalkine India",
-      "publisherUrl": "https://www.kalkine.co.in",
-      "published": "2026-11-26T12:27:00.000Z",
-      "description": "",
-      "categories": [
-        "projects"
-      ],
-      "regions": [
-        "India"
-      ],
-      "markets": [
-        "Asia"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": "₹488.18 Crore",
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-12-02T14:43:24.107Z",
-      "score": 8,
-      "dupOf": "9be8d31cbd94"
-    },
-    {
-      "id": "688494358b08",
-      "title": "EXCLUSIVE: Bids close in December for Tunisia’s first grid battery at Béni Mhira",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZmNudThIT1hmVXZJRGZSNTk5ak5GMTQ1WExzMHZPc0FuS2hVanhlb1JIS0FrLWF0TGVFV0ltOUROVXBRUDN1RFJJXzJRRTZBNVNyT3lwRlNSZlAyRDA5Q2I2LUNrdy0zX1hQaFpCZEx6MFd3SHBQeFU1MWhDTDZJZTlQVGUyMk8zZ3BjYkpjY3JJalFFU3Z3NE44ZjA1d2dWaGJ6TUk1eW5qY0lZVkFmZDlmNURFXy1iTVZacHJCMnE2RWs?oc=5",
-      "publisher": "Energy News Network",
-      "publisherUrl": "https://energy-news-network.com",
-      "published": "2026-11-26T12:06:02.000Z",
-      "description": "",
-      "categories": [
-        "projects",
-        "tenders",
-        "demand"
-      ],
-      "regions": [
-        "North Africa"
-      ],
-      "markets": [
-        "Africa"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": "Tender",
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 2
-    },
-    {
-      "id": "2cfe28ae2f3a",
-      "title": "Adani Energy Solutions Wins Bihar Transmission Project",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOWUNPRjI4enlPRTg1Zm5lUldkYzhsUUh1LS1nUHhENTBOdVc0TVE2NlJlQ01sSGJ1RGdBbEF1VkVDTE5aaUF6dVNQSEdhSFV5UGlaM0FsTWhWRWwza0IxNHFLQ0FTbjBSbVJrUFk2aHJfZUR0VTFFQnNKU3NraXgxeU5VbWE0eklwMmRFWDlKdTd6Zw?oc=5",
-      "publisher": "Machine Maker",
-      "publisherUrl": "https://themachinemaker.com",
-      "published": "2026-11-26T12:05:36.000Z",
-      "description": "",
-      "categories": [
-        "projects"
-      ],
-      "regions": [
-        "India"
-      ],
-      "markets": [
-        "Asia"
-      ],
-      "companies": [
-        "Adani Energy Solutions"
-      ],
-      "actor": null,
-      "stage": "Award",
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-19T11:36:18.428Z",
-      "score": 2
-    },
-    {
-      "id": "d0505c1a60c2",
-      "title": "Bintai Kinden wins RM25m TNB substation job in Perak",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTkJkeGItM2FEX2VRWnNxQ3QtYlV0djd0SHlhbnl5WHJzUFNkS25xaDhwTG1NOW1SX3ZjcFFMSXBocG45cnlOWUk5emo1enU5aHdLUGhTMUdVQ2xSNkE1UVVUaDhjbUc4cDZZaEY4RE9tdUc3aHEtTVZGSTNaaDJIWm5SMy0tZzJRQURiMGkySHlZQWl3NTVIVTJkQlY?oc=5",
-      "publisher": "The Malaysian Reserve",
-      "publisherUrl": "https://themalaysianreserve.com",
-      "published": "2026-11-26T12:04:54.000Z",
-      "description": "",
-      "categories": [
-        "projects"
-      ],
-      "regions": [
-        "Southeast Asia"
-      ],
-      "markets": [
-        "Asia"
-      ],
-      "companies": [],
-      "actor": "Bintai Kinden",
-      "stage": "Award",
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 5
-    },
-    {
-      "id": "f3b69bc53409",
-      "title": "Jyoti Structures Secures INR 272 Crore LOI from Sterlite Grid 5 for Transmission Project",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOVnE5SDk4TV9CNEdILXc3a01xUnhWWjNxYzVMOVRPT1NzWmIzSGZHWFR1dXdpcVE4MDcxRXBBRXhqSHlKWXJoQ2ROX3p1ekdhVEtFZThpUHdleV83dEV5aW1vVDhyR2F0X1JZWEphdlJRaUJTMzJGd2Z6ajRNSG1haWFVazlmUzZLdzkxeWtNdlBOQ2dtUzdGYmtyNk9xR2YzbFNiRGdOZVVxTDQyWHllOFBQMzF6NmR0TWJOSElnY1I4TlZw?oc=5",
-      "publisher": "Energetica India Magazine",
-      "publisherUrl": "https://www.energetica-india.net",
-      "published": "2026-11-26T11:58:54.000Z",
-      "description": "",
-      "categories": [
-        "projects"
-      ],
-      "regions": [
-        "India"
-      ],
-      "markets": [
-        "Asia"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": "Award",
-      "value": "INR 272 Crore",
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 3,
-      "dupOf": "2e9b08a5bdad"
-    },
-    {
-      "id": "f5b2d6707e98",
-      "title": "Nama Electricity Distribution Allocates RO 22.47 Million For Muscat Grid Upgrades In 2026",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNQmx1ZXRDeUNKV0pxaDNfR0FNSG11aUZsYWRaM1BBaElmYVQ2aXYtQ1J1LWxnRExZME5CY0JnUmhJUzNsTHg5MDk5ZUg5czVXTndYZTVrX3FEVFFYcmZzQ0Z6RE5RRTdYcUVlYkRFLWZPZDdERzlobktfRHpjX3p3aXhrVW5xVHdJVTBsR285OTFGcW9obHIzaGRpLUpiZnRId245OF9sQXdtNDZWWXZqQ1lCd2dHYmJwUkw2S0dqX094dXM0?oc=5",
-      "publisher": "SolarQuarter",
-      "publisherUrl": "https://solarquarter.com",
-      "published": "2026-11-26T11:58:07.000Z",
-      "description": "",
-      "categories": [
-        "projects"
-      ],
-      "regions": [
-        "Oman"
-      ],
-      "markets": [
-        "Middle East"
-      ],
-      "companies": [
-        "Nama / OETC"
-      ],
-      "actor": null,
-      "stage": null,
-      "value": "RO 22.47 Million",
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 6,
-      "similar": 1
-    },
-    {
-      "id": "57c561dab3f6",
-      "title": "وزير الكهرباء يترأس اجتماع اللجنة التوجيهية المصرية الدانمركية للتعاون",
-      "url": "https://news.google.com/rss/articles/CBMi1gRBVV95cUxQWEd4MkJLZ2FmU09KY21IMWM0RjhQcUZMaUFsakxDX3prdEY5VDVJQkhhRDlCMV9EY1VTX29yMmhDVmU2cnR6cGhoV0MtR3dqOXVXNDNhQnAxNzNrOGFfMHNiMmluWVBEZUNSaFRNcDFYOVFCR1NSU1hQM24yV1JZNnNXSHc5YUozY1JrNlFmdHIyMFpoc19VX3FxcDBIcDF5bWp2d0hVSDdSZENsZ1p3MXM1M2JORUctemhxejRsNi1oTnc3MG9DSjZBeVBoMjdiMFZUSnRBTDZuYkotWlAweThBSUdOUHM5cFFGWVJjX3VMSTlzV1UxOGhCX3RHeGpTTmJheGNFSjB2dk9ZOHdNYkRnVDVDUjBXRnR4VnVhdjVaUTlGSkZ5SlphOThwTmctNkZoQ2hHQnRiQVJzNF8tTzZzd201dVE3QzQ5dTR4dGlmLTcyc0pTMVFNSVVHSmh6cUpHeHJzUjl3VWFwMVpVeE5yOHd4NHFIeFhoNVBSRHVsN3JOQnk4dDZnTVBtRmZ4cGY3TXprT2ttUzBqZjRMcVM3VUJmUHNRbVdDMVFvQ2lyY2kzaWtNWTdhRXRvRXEwVVdJR1p4M29oalp0X3o2U0RrdHZ1akRtbzNuOVh0RkxEM0lYMHpsQ3pYTkRFQlZpamk3SVlKQXl6MDc5U0VibHJ3NnVnMzZkek81WGxuNUpxQ0tEb0tkM2FPM2N1bnI1d0tyVXZiNXlrVXZBVEFOLWhNWmlKUXFFVlVnV3pJRWdNNlFPdUQwNHVGbXZEb19sMnUtcUZ30gHQBEFVX3lxTE1Nd2x5NG1KU0hyQXBwbTRHbDJlS3FBd0ptNFQtYW9jR2RiR0N5eWstdGRkUVN6NElteFVMeFJNamh0dzRGY2wtYWN3eEJiSkpFRi0td2RLM1d2TGF2NzZJUFd2d0VMcFg5N0c1bEcyUXFqeEl3c2ZPUDhoRXc5RUN5MXl1d2RkVVc1YUNBYkJ1Q3R1a2s5LWVqZE81YWtMX1JxZjN0UDRjcUpzYmtRX3VrZUluTHJyTkVfdjVNV1NJejhWal9yc0RyQzR5bkE3aGh3MkQyTU5ZUHJmUEFBQ2tRZ2lBbzFQSGVwZ3o2cmxhRjVBdjRjQTBINENfUExpMU5YTGhVVTlNVWw3T2RRZ09uMFZaUmxFYmJCMGlkM2hzZTZGTzBtVjVOc0czS0FHZ0VpN1BHV3VIZ3UyLW9HbUtsS1dIbkhFVGN2cGF4Q2RJN3dwR3NSR1RGRkNCU3VJcVZIdU56N0wwMk5uckhkVE9DTTVvMzhtV3ltVVdPLXdjREU0UEtMMWtaQWItWXJUUExfMWcxcVZwaHMyOWZlcFVQYlNnN0VCUkpjZ29uVlhIcUNSLWpPWThXRkota2cxMmxQc1YxUEpnclA0QkRqRVVaaDgyTGZwM2JyLTNtMlhaMUlMNmYtQ2toSXVHel9NcFROLXFkYk1SRjdiVWwwZVZMX1JsSEhPbW9IcE8wNGo5M1E5eTNxU0tvZ2JKdFNaNXJjN2V1MlI1T3F0Q0d1YXRrb25oZWpmY3VKWGYwaWE3ZUgzXy1Pb25STmdVaktNYnY?oc=5",
-      "publisher": "اليوم السابع",
-      "publisherUrl": "https://www.youm7.com",
-      "published": "2026-11-26T11:56:00.000Z",
-      "description": "",
-      "categories": [
-        "government"
-      ],
-      "regions": [
-        "Egypt"
-      ],
-      "markets": [
-        "Africa"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "ar",
-      "deadline": null,
-      "firstSeen": "2026-11-28T03:22:04.681Z",
-      "score": 0
-    },
-    {
-      "id": "40b1c33e32e4",
-      "title": "Tata Projects wins turnkey contract for 1.6GW Indian power plant",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9VeHlRZEE4Vmx4elAtcjRwMHAzZWlrQ0NWcXdBUnI3b3d4VGVmTzd2Z1gyaUpvMXc1QzgwckgyVFAySXFxZFBlbmd5Vm45LVVWaVc3YXZBQS05X2lJT2RhV2p0TTFkUjBIQW8wS3d3?oc=5",
-      "publisher": "Utilities Middle East",
-      "publisherUrl": "https://www.utilities-me.com",
-      "published": "2026-11-26T11:45:00.000Z",
-      "description": "",
-      "categories": [
-        "demand"
-      ],
-      "regions": [
-        "India"
-      ],
-      "markets": [
-        "Asia"
-      ],
-      "companies": [],
-      "actor": "Tata Projects",
-      "stage": "Award",
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 2
-    },
-    {
-      "id": "483bd11640a6",
-      "title": "Coordinador Eléctrico prepara nueva licitación para reforzar la seguridad del sistema en el norte de Chile",
-      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQQjFocVVIejhaWFFQd2pRNlVycG1IZnUtZkxwSkhkYmZWVXhsdlp0QkpKSkd1ekFVMnJDVVUtZ1hxX1FTb2N4WGY2ajlSdmhiMUpfTzkxWWRTLVJPdm9hdnVXcDl6M0lZSDItRzZEMnZfbVl3aDdZYWRpQS1lSUpMTmJ1a25wVDEtcEQtWldfU3NqdkdFQ0JWZTZVYkFlaUVzb1FLUDRkUlRnOW5ka1dwd3dKVDd3b2hCN2xnT3oxZUhHMjdVVjZkVExEUndZVVYxYWVjYnJCUzd4VGMt?oc=5",
-      "publisher": "Nueva Minería y Energía",
-      "publisherUrl": "https://www.nuevamineria.com",
-      "published": "2026-11-26T11:37:11.000Z",
-      "description": "",
-      "categories": [
-        "tenders"
-      ],
-      "regions": [
-        "Latin America"
-      ],
-      "markets": [
-        "Latin America"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": "Tender",
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 2,
-      "similar": 2
-    },
-    {
-      "id": "f0733861db3c",
-      "title": "CIP, TECO Enter Onshore Substation Deal for Fengmiao 2 Offshore Wind Farm",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQaWpvUTFKNjJZZ2ZIcmt1VVZWY2NGdDlhdmRkc2lGYzVGYXQ0amVKRi0wN2xHMUY1QjJ2Z0h5ak5MN3lKaTdmYmxxS0otdzRSdGJtZ1REMkRvWDhadjgyZ0ZndUlaM0FpRUlrekUwRFZ1QUJmMEdfS2hjY3NQSjc2MDlZT2hOS09mb3dYQ0Zla2JsX0NWWFhReGdqbnoxMHZYMlFpLVRFSkVWTlhBUUtjc2RR?oc=5",
-      "publisher": "Offshore Wind",
-      "publisherUrl": "https://www.offshorewind.biz",
-      "published": "2026-11-26T11:29:34.000Z",
-      "description": "",
-      "categories": [
-        "projects",
-        "demand"
-      ],
-      "regions": [],
-      "markets": [
-        "Asia"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-27T01:46:44.816Z",
-      "score": 3
-    },
-    {
-      "id": "0935e25e0ca5",
-      "title": "Sungrow unveils advanced solar-storage tech for Mideast",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQXlwQW9ZZFVMZEFMNnMyQl9MM3dmY3NBRmhXb3lIZ3lQT25VN1czX0JTU1psWGgyX21tNzlLUk94SGtmdE1qQVBlUXNZbVlHVEJkSEFOT3I5OXpSdXc1QU5rTEdXdDZwcWZRZ0RzMFZYeU9feEFzWTY3eGVpdENkTDRKX1ZDOTZIZ1VZeGs4czBTdzV1eEgwa1RVNEU2UHJMTnhCNURub0s3bk1vUGJaY1didHhTUTg?oc=5",
-      "publisher": "Zawya",
-      "publisherUrl": "https://www.zawya.com",
-      "published": "2026-11-26T11:22:00.000Z",
-      "description": "",
-      "categories": [
-        "demand"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-27T01:14:17.314Z",
-      "score": 0
-    },
-    {
-      "id": "2ac7b0a678eb",
-      "title": "كهرماء توقع عقودا استراتيجية بأكثر من 3 مليارات ريال لتطوير شبكات الكهرباء والماء",
-      "url": "https://news.google.com/rss/articles/CBMi_gRBVV95cUxQQ3RSVDlid014X2ZTdnEzNWxHc1dsUnZic0ZSQ3hfcDVtUVdRMnE0ZVZLSUg0cHJ6SGpQWDhYWUJMbUp4R2VGTE9Xc1FXR1ZrN0dkUGdQTk1HaG1oV1dhdEdiRFd1alpaSjZlMGxXT2N5dVlRNDdyMG13cXN6aXZjLVJWdUxBVm1nZHFmSHdGdnpvNnVGb09lV3RWQm9kS3dteVNMMXRFZzE5NzA2bXBzdTk3T2pFVm1kRlVmMWlOQWJ5Ti1iOVlmdWM1MVFhNnd5WEY2cWk4RHl5SHBwX096bnhKcEFJU0wyWjlldmw2d3RZWVdGVDFOcGpkWHZ0UWtwZHRmUHZaNW5BNkNielpETVY5WGNuYy1palhubWxnbEdiSU5UU2JzS2lmcEpIbWtEaHRUMURvRkNOV0JwaDNwa3JtbU9BUTI3R1ZTNW9QXzJKdnBVbl9OcklVNlQyVWdRcGdUNnFpS080SkJPbWtuVEZxOFJMMjVFRnRWV2VBYVZiaVBBQy1VV2FEQ3hnSHpFeTdMRUk0ZFYzb1Y2dG54SUZtbUZickNQbTNoR01JZ0doSFg4cllFdHFScEZtY0dYTTdXTURlalQ0aGpCVTlsTC1mY1RDdl81MmtYNEgzd2xqdHNwZ3VJVDZPRWwzZ0k5X1FKZTR2STlFQVVQT0RhTVhXUnpmbVVRN3JRd0IwLVlXcHVxa3VFZkVLdXg2Q215Uk1ueHNMeWlYekREaHdVTkhfeEJCVEpwNGxnNnVib3NKQTlSeGk4dlJwanJ0Y1haQkFQalVkMGpnVnF2UXdkSG5hZHlaWHl2Q2xETTRkRHZoeExDNW12Vjc1TmZvQdIB_gRBVV95cUxQQ3RSVDlid014X2ZTdnEzNWxHc1dsUnZic0ZSQ3hfcDVtUVdRMnE0ZVZLSUg0cHJ6SGpQWDhYWUJMbUp4R2VGTE9Xc1FXR1ZrN0dkUGdQTk1HaG1oV1dhdEdiRFd1alpaSjZlMGxXT2N5dVlRNDdyMG13cXN6aXZjLVJWdUxBVm1nZHFmSHdGdnpvNnVGb09lV3RWQm9kS3dteVNMMXRFZzE5NzA2bXBzdTk3T2pFVm1kRlVmMWlOQWJ5Ti1iOVlmdWM1MVFhNnd5WEY2cWk4RHl5SHBwX096bnhKcEFJU0wyWjlldmw2d3RZWVdGVDFOcGpkWHZ0UWtwZHRmUHZaNW5BNkNielpETVY5WGNuYy1palhubWxnbEdiSU5UU2JzS2lmcEpIbWtEaHRUMURvRkNOV0JwaDNwa3JtbU9BUTI3R1ZTNW9QXzJKdnBVbl9OcklVNlQyVWdRcGdUNnFpS080SkJPbWtuVEZxOFJMMjVFRnRWV2VBYVZiaVBBQy1VV2FEQ3hnSHpFeTdMRUk0ZFYzb1Y2dG54SUZtbUZickNQbTNoR01JZ0doSFg4cllFdHFScEZtY0dYTTdXTURlalQ0aGpCVTlsTC1mY1RDdl81MmtYNEgzd2xqdHNwZ3VJVDZPRWwzZ0k5X1FKZTR2STlFQVVQT0RhTVhXUnpmbVVRN3JRd0IwLVlXcHVxa3VFZkVLdXg2Q215Uk1ueHNMeWlYekREaHdVTkhfeEJCVEpwNGxnNnVib3NKQTlSeGk4dlJwanJ0Y1haQkFQalVkMGpnVnF2UXdkSG5hZHlaWHl2Q2xETTRkRHZoeExDNW12Vjc1TmZvQQ?oc=5",
-      "publisher": "جريدة الراية",
-      "publisherUrl": "https://www.raya.com",
-      "published": "2026-11-26T11:17:00.000Z",
-      "description": "",
-      "categories": [
-        "government"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [
-        "Kahramaa"
-      ],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "ar",
-      "deadline": null,
-      "firstSeen": "2026-11-28T00:46:41.844Z",
-      "score": 0
-    },
-    {
-      "id": "c9686391d15f",
-      "title": "Aluminium's policy dilemma: Protect producers or give recyclers cheaper raw material?",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOMmlGeE8xVTVLWGlFUm9tNmdhb083YmdDTFZlWGVCWS1EV1FTaWVVOXl0V01ETTNuQUdHZ1FqcUtEU25mYi1JanhjaUU5SFU3QTlILTE2TVJ2TWpNZDNvTXc1bC1VUXlIaEktXzg2SHBaZDNQXzdnWTl3cUE4dG93c05fWkZiYTZOTEhCN25GYUpCX2xiRnhpQjNKQlhnZmJTOU1sQkdXRmUtZ0RJTEZIcUVWQlhydDJfNWRIMm5GLVRONXE5Wm80ckthSGJZYTVUNThiendDa9IB3AFBVV95cUxNYVR2cS1iNjZXSk9fbEZuakRHQnVyREZfamxzRHpVMnJTM1NYTjNRc01uUXBrenItUlZGcXhQWXdoSndJbXlvaURPUlpwNVZNS2tscGszTUJYRndnRDRRQVJlVm1KVW5Ta2ZDWHFqeEpUc0RJUnZpOFdYNjVmTERwRHZuLWRhM3ZQcnBjbWZWcjJMQ3VWWjhyTmN5Q0tqUnlQREpXV0lPMFJUN2hxQ1VMZVlJQXFIU3lQNkdXQXh5SGZhVVNwQ2c0NjgxT1V6NS05SDRNaERzLWlWa1Zn?oc=5",
-      "publisher": "Moneycontrol.com",
-      "publisherUrl": "https://www.moneycontrol.com",
-      "published": "2026-11-26T11:15:23.000Z",
-      "description": "",
-      "categories": [
-        "aluminium"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 0
-    },
-    {
-      "id": "1905cd15ccba",
-      "title": "EV charging reshapes power grid planning as fast hubs expand",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1hM1IwbC1TcFJ5ek5ic0toV18tTW5FRmtZcmk5QlZYUVJSVERnNmVfcXJWLWlfLUliWFkxcjZmVUo4Ukt3UXpjMnlQTllER216YktoUVBFUlV1bVBjS0Q2S0hNMHZzR2lzN3BKaQ?oc=5",
-      "publisher": "Utilities Middle East",
-      "publisherUrl": "https://www.utilities-me.com",
-      "published": "2026-11-26T11:15:00.000Z",
-      "description": "",
-      "categories": [
-        "projects",
-        "demand"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 0
-    },
-    {
-      "id": "655b818e6383",
-      "title": "Nexans shares rebound 3% after breaking their €113.6 support",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOdjFZb2ZmN3B3V255S1VVUmtnZi16MVR1MmIwYWdtUlVyOEJhcVZiTDVoLXJZOE9PTDlMdTNfR2JKakV6TWhLZWJ3R2JUenkyeE15M3VZOGxvSXFJVTA4aTc0ZlhyZS1BSEx2YnlNOVZrbWVMa2plSzlaWUNUdG5JM0Yza3JJUjV6czItMmZNVlh0TjVGazhkUmVxZlNXSmQyWkM1OEd6ZG0tUkE1ZWh3ejhMV2dGN3J2b0dvNQ?oc=5",
-      "publisher": "Idéal Investisseur",
-      "publisherUrl": "https://www.ideal-investisseur.fr",
-      "published": "2026-11-26T11:05:00.000Z",
-      "description": "",
-      "categories": [
-        "competitors"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [
-        "Nexans"
-      ],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-27T21:14:28.953Z",
-      "score": 2,
-      "similar": 1
-    },
-    {
-      "id": "c406daf616fd",
-      "title": "Prysmian advances Greek island interconnection projects",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZmVwcDdpUGl4Qmw4bWxCWWVjc2czdVl0Snl1cVJpZFRRM01pcE5XTGk5UG5weGY1cHlTSlV1WXpWdGdsVGJvLTI1QkNsUmhMb1VWZVY3ZTMxc015V2ZCUG4tZDNFRjBEN1c4ZUFrZUZoc2ltLXNJSUh3cjlWTklObGtobFpLYUlYNzhEbVliMmFTZFBkQTFjdFo2a0U?oc=5",
-      "publisher": "TGS 4C Offshore",
-      "publisherUrl": "https://www.tgs4c.com",
-      "published": "2026-11-26T11:03:51.000Z",
-      "description": "",
-      "categories": [
-        "projects",
-        "competitors"
-      ],
-      "regions": [
-        "Nordics & Eastern Europe"
-      ],
-      "markets": [
-        "Europe"
-      ],
-      "companies": [
-        "Prysmian (incl. General Cable)"
-      ],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 5,
-      "dupOf": "d4a49c0d9f9f"
-    },
-    {
-      "id": "b1c858c1996f",
-      "title": "NHS Trust installs rooftop solar on hospitals and office buildings",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOVWdmZEFycjNrTUtxWlFWN0xndmJnR05ZMExjQ2ppS2pNeHVBZlFFeThzaVRqOXVweE50bnZYcTR2SGdBaTY1Ykktb2swbFdkVFFWby1VV1pSOXFqTXhMMkI2YjNyMDFEbmMwVHNZZUVwdk9PNGFXY2I4RHoxVTBFaXRMdWU4cUJVMzVORC1FNENKbG53SzRKZl95bThTeXRId2xZS1NualdwN0J2Z2c?oc=5",
-      "publisher": "Energy Live News",
-      "publisherUrl": "https://www.energylivenews.com",
-      "published": "2026-11-26T11:03:06.000Z",
-      "description": "",
-      "categories": [
-        "demand"
-      ],
-      "regions": [],
-      "markets": [
-        "Europe"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-27T21:14:28.953Z",
-      "score": 0
-    },
-    {
-      "id": "949798f429d2",
-      "title": "French solar sector fights contract termination plans",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQc2JOUWEzbXRmdk5wcFVVU3p0ZHhGUDVfREdlQjVGeGlrZy1oQ002TVhmM2lGdHE4WlNXaXhBUG1TcVg5dG10QzRNQ09abGlhR1plU3d0bWZnOElGdnNzYzcta1hpbGM1S3pTbXRtSDJsaENpcFZRUzBNYmQ1eS1BcnNlMXI2QnM3RWtz?oc=5",
-      "publisher": "reNEWS",
-      "publisherUrl": "https://www.renews.biz",
-      "published": "2026-11-26T11:01:40.000Z",
-      "description": "",
-      "categories": [
-        "demand"
-      ],
-      "regions": [
-        "Western Europe"
-      ],
-      "markets": [
-        "Europe"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": "Plan",
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-27T01:14:17.314Z",
-      "score": 0
-    },
-    {
-      "id": "7f9a5844cba0",
-      "title": "Vertiv introduces medium-voltage power system to help AI data centers",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOc1g2WGJISkZFWFdkVmV1QXFtcl9Ha1NsbEIzNW9zREh4a1dzQnJVYVRTVDdBb0txQ2swcnNPLXAxa05TaTRjNjZVUGV1TmhOTklwRVVMQVFSVmhWRUU0Z21WektMbWZpSTJLSUxmY25VeTFKUnAxbFExMjRIbGRldHpQLU9wYVU1V0FKODNhcnAybVY1VVJySDV3by1hWElzeVJWaUVpMHVYM3c3R244MEFxNEU0SlIyNEE?oc=5",
-      "publisher": "TahawulTech.com",
-      "publisherUrl": "https://www.tahawultech.com",
-      "published": "2026-11-26T10:57:01.000Z",
-      "description": "",
-      "categories": [
-        "demand"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-27T21:14:28.953Z",
-      "score": 0
-    },
-    {
-      "id": "337641dc3fe0",
-      "title": "NPCL تغلق مناقصة الطاقة المتجددة على مدار الساعة بقدرة 300 ميغاواط",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQSjNfYWZ4Y1hwcXA0SE9DVFZ6ZEZCR2RJNGNuZDk4NDZhZjA0azVyRk5la0hoM1Z6Z3RjeEJUQWZuSUg5elJwRDNaS2lRa3pLR25yaEt2Umt6UFRWTUthZk90STlLMVpwTG5nblpNREp5Zl9pQmdvMFFENVlmYmxKT0F2dUgzT2ljeVA3YQ?oc=5",
-      "publisher": "IndexBox",
-      "publisherUrl": "https://www.indexbox.io",
-      "published": "2026-11-26T10:54:16.000Z",
-      "description": "",
-      "categories": [
-        "tenders"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": "Tender",
-      "value": null,
-      "lang": "ar",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 2
-    },
-    {
-      "id": "2d54807fc34e",
-      "title": "LME Lists PT Hua Chin Aluminum Indonesia Brand as New Supply Relief - News and Statistics",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWmc5dWNDMHpPcFNlRmp2MDVtNExfRENFMHZsU3YzdGRwdVh0aVVZWGlmc29LS0RpQVFBR19wZDQwY2lKeTZHYWVrdE5rel9MbFB1dVBfNkxfQjBpdk5feHhsSnRjMlZSXzBhVDZqQTY0UkxsN1djSm00M1lrNmZoUS1WVTJfTERoQkVQbXEyU3dZN0FpQnJRaS12NWFFN1UwZmxvaU5vT1M?oc=5",
-      "publisher": "IndexBox",
-      "publisherUrl": "https://www.indexbox.io",
-      "published": "2026-11-26T10:51:28.000Z",
-      "description": "",
-      "categories": [
-        "aluminium",
-        "metals"
-      ],
-      "regions": [
-        "Southeast Asia"
-      ],
-      "markets": [
-        "Asia"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 0
-    },
-    {
-      "id": "455f434a2847",
-      "title": "JD Cables Secures Cable and Conductor Order From Private Firm",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUGVPWl9oME9PcG16Z0huYlM3V1dnRndRSkpjZXBZcGg1N1d2UjdTX2lySFhNT1hIeFRFRDBsZ3NqVkVBdG5uNUtKNWg5cXhmb0twTzlyVndjdlZKM1laVE5yeUI1cXFLUmZ3Mk0yb3RZUFZFSWYySzY2QWJsdHc2S256NFJrMjFtQUc0bnVGNVA?oc=5",
-      "publisher": "Sahi",
-      "publisherUrl": "https://www.sahi.com",
-      "published": "2026-11-26T10:51:27.000Z",
-      "description": "",
-      "categories": [
-        "competitors"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": "Award",
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 7
-    },
-    {
-      "id": "346c6a0fc6ee",
-      "title": "Lebanese Energy Minister Meets UAE Delegation to Boost Cooperation in Energy Sector",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPOFlEQ3ItUWtObkZ2WVh1bG90LUE5ZEx6VE4zc2JGdGJqTjd1LXNNZVE1RkxUcDBNQnExS1F4akJ0dEllYkRTWjlFR3NqQXRXU05TVkU4QlM5NDh0Q3Z4RGVQWDNnRlRMb2hYTFZLbWEtNzFiNDNQbDN1MkhKLURWLUFVc2FRdlA5YkpUbkNSYm9jM19adWhjdlVIbWdkSWNOOUs1SmtQczhPX29JODBZVm9mVFJqV0x0ZFlPY3Jn?oc=5",
-      "publisher": "Daily Beirut",
-      "publisherUrl": "https://dailybeirut.com",
-      "published": "2026-11-26T10:50:49.000Z",
-      "description": "",
-      "categories": [
-        "government"
-      ],
-      "regions": [
-        "UAE"
-      ],
-      "markets": [
-        "Middle East"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 2
-    },
-    {
-      "id": "bfed78f77293",
-      "title": "«شنايدر إلكتريك» و«السويدي» توقعان اتفاقية شراكة لتطوير البنية التحتية وتسريع التحول الرقمي",
-      "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE9OWTdwWVgtQnJXblpLN1FaTjlqTWlTSm4wcV9sTVk5SnlNZmcxbHMtVFVOVGNtSWJrWEtRUm1NS0JBdlVE?oc=5",
-      "publisher": "بوابة التكنولوجيا المالية",
-      "publisherUrl": "https://fintechgate.net",
-      "published": "2026-11-26T10:49:06.000Z",
-      "description": "",
-      "categories": [
-        "competitors"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [
-        "Elsewedy Electric"
-      ],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "ar",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 2
-    },
-    {
-      "id": "756eabefa21e",
-      "title": "LME approves Indonesian HCAI aluminium brand for delivery against high-grade contract",
-      "url": "https://www.alcircle.com/news/lme-approves-indonesian-hcai-aluminium-brand-for-delivery-against-high-grade-contract-122113",
-      "publisher": "AL Circle",
-      "publisherUrl": "https://www.alcircle.com",
-      "published": "2026-11-26T10:37:57.000Z",
-      "description": "",
-      "categories": [
-        "aluminium",
-        "metals"
-      ],
-      "regions": [
-        "Southeast Asia"
-      ],
-      "markets": [
-        "Asia"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 0
-    },
-    {
-      "id": "7557ee2dfb38",
-      "title": "NKT starts manufacturing HVDC cables for TenneT's IJmuiden Ver Beta link",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQd0wxdmVrUmpsak8zVzJJaTliWXVYd3lVaVpEaTM3Q09qRXoxd0xTYzE2d3ZyeUFudVJlX0t0RTNJNDNHQlQteGVGcExKRS1VR0ZUVFFJaG5sR1UyeGRGUnFER19oY0w0RFJBZjU1RUl6cE5jSUVka3dzRHBiM3JDRVhFa2NmM3p1WlBhblVnZ1p1OHRJQzYzODNoSHhfZw?oc=5",
-      "publisher": "energynews.pro",
-      "publisherUrl": "https://energynews.pro",
-      "published": "2026-11-26T10:33:47.000Z",
-      "description": "",
-      "categories": [
-        "projects"
-      ],
-      "regions": [
-        "Western Europe"
-      ],
-      "markets": [
-        "Europe"
-      ],
-      "companies": [
-        "TenneT / EU TSOs"
-      ],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 4,
-      "similar": 1
-    },
-    {
-      "id": "72b9c3f0ddc2",
-      "title": "30% Export Growth and ₹450 Crore Capex: How Wheels India Is Building Its Presence Across Automotive and Wind Energy",
-      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPWHNkdFMtR25sM0ZwWWw2UXc4LW5zQVgxQjFTS1NZMlhOUGJLYkNnVWc0RDRrV0NlZ1RSVk5DWnB4S0Y3OUhXZFdsc0VrdHJmd1I3UENoMDVJR0k3dVVDU1FSb3dEMnhfQlUwdTBJT2RBZGlzS1BWYmtjbE1ZeWVrbTlwaV9uWGZ0emFsTFdTM3FzTWgzaHNZaUtPRDdtZDJETXJPc000ZVdQcld3ZjJzUTJtWVpoTmhYbnRiR2I0TWpUSS0wU0lZRXl6dlUzNTd6bkNRdE9RWks1cVNBM3lrdENpdS0wSFk?oc=5",
-      "publisher": "Trade Brains",
-      "publisherUrl": "https://tradebrains.in",
-      "published": "2026-11-26T10:30:37.000Z",
-      "description": "",
-      "categories": [
-        "government"
-      ],
-      "regions": [
-        "India"
-      ],
-      "markets": [
-        "Asia"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": "₹450 Crore",
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-27T01:14:17.314Z",
-      "score": 1
-    },
-    {
-      "id": "6f9f77021bbd",
-      "title": "Jyoti Structures Secures INR 272 Crore LOI For 400 kV Xeldom–Narendra Transmission Line Project",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQNHBVcEtkZW5uS0VjMjRJeEhkbllDTHFUZUVvbE9NOWhhWHNMM2hRMnlWN2ozT0JLel9jYzhjVXhlVEpreS1ZZk4wcHRjWm5Cc01sZUdrS3p3OU9TZmdkdUJ3YUFEUDNCbnQySjZCbEFsOFRYUjVLb0dsM2lZN2JkdjNTdzhnWFRuOHo1YnctMS1sZHBsdlBFNFREQ210N01KRE5xR001YVAzYWxwZEZObDA4UTYwc05DMmNscGpyUldxcVJ6ZlpSaDRPNTY?oc=5",
-      "publisher": "SolarQuarter",
-      "publisherUrl": "https://solarquarter.com",
-      "published": "2026-11-26T10:28:54.000Z",
-      "description": "",
-      "categories": [
-        "projects"
-      ],
-      "regions": [
-        "India"
-      ],
-      "markets": [
-        "Asia"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": "Award",
-      "value": "INR 272 Crore",
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 6,
-      "dupOf": "2e9b08a5bdad"
-    },
-    {
-      "id": "fb54c4cc2ce3",
-      "title": "Italy’s Terna Awards 16 GWh of Battery Energy Storage Capacity",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPems4RzVJenI1RUxPLXJ1Z2g5TzZ6MFREaXV1RnJ0NDR2d0RxUmF0US1ra2xBN005LVU3RmpoQ1FaVVB3OEtMbGVjUTRNUldSdzlONDV0T3dYdXlfYVg5UXp6RkRYVkp2X2RLYV9FdnIwbXJVRHk2UURhaTRWOVJhUjQtTkpaVFh5Y1BOUmcxYm1VT0U?oc=5",
-      "publisher": "Mercomindia.com",
-      "publisherUrl": "https://www.mercomindia.com",
-      "published": "2026-11-26T10:23:21.000Z",
-      "description": "",
-      "categories": [
-        "demand"
-      ],
-      "regions": [
-        "Western Europe"
-      ],
-      "markets": [
-        "Europe"
-      ],
-      "companies": [
-        "TenneT / EU TSOs"
-      ],
-      "actor": null,
-      "stage": "Award",
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 2
-    },
-    {
-      "id": "616d1d4be033",
-      "title": "US proposes 25% tariff on Indian goods under Section 301, keeps aluminium and steel duties separate",
-      "url": "https://www.alcircle.com/news/us-proposes-25-tariff-on-indian-goods-under-section-301-keeps-aluminium-and-steel-duties-separate-122120",
-      "publisher": "AL Circle",
-      "publisherUrl": "https://www.alcircle.com",
-      "published": "2026-11-26T10:20:00.000Z",
-      "description": "",
-      "categories": [
-        "aluminium",
-        "policy"
-      ],
-      "regions": [
-        "India",
-        "USA"
-      ],
-      "markets": [
-        "Asia",
-        "USA"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 0
-    },
-    {
-      "id": "5898d41551c8",
-      "title": "Massive energy footprint near Wagga Wagga: huge solar project reached its critical federal milestone",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPZU5HUFd6NklBY2JRclNUc0d5ajk0UWRhSzRvWW9oYm8tbFNObFFsM0tIRjgwQjFUcndFNGg1OVp1X0R4cG51cm5XM1BzUVNsQnF6UVZCbkhiX0xtUEg0S3l6S1RCMVR6SFd3ckFxVndoYmtYeDdIektHNG5zbEotRVlpV1FYUW9nc2lWTHhzcVB0QQ?oc=5",
-      "publisher": "PravdaReport",
-      "publisherUrl": "https://english.pravda.ru",
-      "published": "2026-11-26T10:15:00.000Z",
-      "description": "",
-      "categories": [
-        "demand"
-      ],
-      "regions": [],
-      "markets": [
-        "Oceania"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-27T01:46:44.816Z",
-      "score": 0
-    },
-    {
-      "id": "78d8ffb91171",
-      "title": "Iraq's draft 2027 budget sets aside 2.3 trillion dinars to buy Kurdistan Region electricity, much of it for old debts",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbEZPMnpmTnlZRFptR3BVdlllcU5NdjZEN19JREVZZGpSUUhHRjJLLVJVTWhBN0E2UzZOMy1tRms2TnN6SGN4bkJESlhUM05TM2wzSzlPYVFQZGMzUURXSlM1eU96bmlJU29MZVlQQ1RVU091dE4xektYZXNsUlE1aFJPbENjeHY4eFNjS05GODR4RzFOamg1N2hnWmdBcFpITGl0b0p6M0hoRmFod1pWaQ?oc=5",
-      "publisher": "The Insight International",
-      "publisherUrl": "https://theinsightinternational.com",
-      "published": "2026-11-26T10:09:42.000Z",
-      "description": "",
-      "categories": [
-        "government"
-      ],
-      "regions": [
-        "Iraq"
-      ],
-      "markets": [
-        "Middle East"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 0
-    },
-    {
-      "id": "9fbc7ff8b420",
-      "title": "NKT Begins HVDC cable production for 2 GW IJmuiden Ver Beta offshore wind project using Hydro’s low-carbon aluminium",
-      "url": "https://www.alcircle.com/news/nkt-begins-hvdc-cable-production-for-2-gw-ijmuiden-ver-beta-offshore-wind-project-using-hydros-low-carbon-aluminium-122121",
-      "publisher": "AL Circle",
-      "publisherUrl": "https://www.alcircle.com",
-      "published": "2026-11-26T10:06:00.000Z",
-      "description": "",
-      "categories": [
-        "projects",
-        "demand",
-        "aluminium"
-      ],
-      "regions": [],
-      "markets": [
-        "Europe"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 4
-    },
-    {
-      "id": "f378e50aa415",
-      "title": "Prysmian secures notice to proceed on $997m Greek cable projects",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPcHp5LVBiNFZmU29faVlHRHhFaXlpbkRVZXkxc2ppcVAtMlRBU0I4bFoxYkVHZHFpd205M0FXX2oyNnZoMkpsS0djTmlHR1NEX1R1bXd3SFlJVzFJN0hMZEFwQWcxZGVsZVNEX19vY0thUDE0RmJEZlBZT01MSDZZanhSNUhvb0w5ekE?oc=5",
-      "publisher": "Yahoo Finance",
-      "publisherUrl": "https://finance.yahoo.com",
-      "published": "2026-11-26T10:05:32.000Z",
-      "description": "",
-      "categories": [
-        "competitors"
-      ],
-      "regions": [
-        "Nordics & Eastern Europe"
-      ],
-      "markets": [
-        "Europe"
-      ],
-      "companies": [
-        "Prysmian (incl. General Cable)"
-      ],
-      "actor": "Prysmian",
-      "stage": "Award",
-      "value": "$997m",
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 6
-    },
-    {
-      "id": "9f055326911a",
-      "title": "ITAC Reviews Aluminium Tariffs and Rebates",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOWDExU2k0V0ItUWVXQVdVeERYWkptb1dNaDVSSXVuTGZGSHhLTG43TXVxc1Fnd3pvVFZKRE9fV0w3andKV3ltR2JkTThVaU1UYlBZUFRkeURDRDJ0bEdyTTQ1VFhWRHdmZnF4amt5NDlRcVphVjkxU0t3WHFXeXpzeU9Lcl83QzU1anJRNHBB?oc=5",
-      "publisher": "Wisevoter",
-      "publisherUrl": "https://wisevoter.com",
-      "published": "2026-11-26T09:52:46.000Z",
-      "description": "",
-      "categories": [
-        "aluminium",
-        "policy"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 0,
-      "dupOf": "dcb520a75fc6"
-    },
-    {
-      "id": "e01e12020ae5",
-      "title": "Dubai Net Zero 2050 and the Clean Energy Strategy: What It Means for Dubai Businesses",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNMlNRQ1pRUmx4Z1kxUnN4MS1oRzFXeno0U2pxT2JrbkRYZ2k4ZEVSb2hnODQxUmJIUnEwaGw4Yk9QblhKcWZqVDlSMi1XeWZpOXFkenB5aEd0Ui1aQXlGZ21FbEI4X2NlTkhSZnB1ek9OX1JCU3NzVkgzSmUzZndoNnVGamU5VkV3MTAw?oc=5",
-      "publisher": "Spectreco",
-      "publisherUrl": "https://www.spectreco.com",
-      "published": "2026-11-26T09:50:39.000Z",
-      "description": "",
-      "categories": [
-        "government"
-      ],
-      "regions": [
-        "UAE"
-      ],
-      "markets": [
-        "Middle East"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": "ro 2050",
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 3
-    },
-    {
-      "id": "0b4a20a3ac09",
-      "title": "Port of Barcelona to tender shore power network concession",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPaW1pVTJtUEg5NE4xX1htVEQzRmlISkhfUXVJX0RfdXlRUlhMcEdBc3JXcGtVV0FkM2VxSTd4SWhUb1J2clNOTHp6ZWxwOEFMQk5UNUdaa1NjczhKRXR6bnotZlFLUnJvUzZCdmtKZ3JvcXB0TDNTdjhMXzlCTFhKYk9xQXE2TC1jeTIzQWdURXhWMWdwb0VNRXc0SQ?oc=5",
-      "publisher": "Shippax",
-      "publisherUrl": "https://www.shippax.com",
-      "published": "2026-11-26T09:50:20.000Z",
-      "description": "",
-      "categories": [
-        "tenders"
-      ],
-      "regions": [],
-      "markets": [
-        "Europe"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": "Tender",
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-30T22:33:14.817Z",
-      "score": 2,
-      "dupOf": "b7d655ce779a"
-    },
-    {
-      "id": "c3ac8dc33f2b",
-      "title": "Court lets Puerto Rico governor fire firm that runs the island's troubled power grid",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZHJ2RW9rRkZUSGtpa3gtVjV0dU1DT2U5Z0xCaGplOTlTdlRDY0t1NzQ3dVUxb0w5am8wUG5WTTZqSkhpLV9WQ2tqZjVYS3R6OVdDWS0tbWZXdUdmMUJjd0k3cmtqc3FQUjdFSWpaOFU0ZklMaE9xOEdHZk1uVkRtN1VkUndfY3YyT2U0TUxPMU5Ubm9rdUNFYWx4U18zTEVqZlBKbTBOaV9adGUxRE1jdDJwU3hLVFZPUnQzTW1ZZDY1ams?oc=5",
-      "publisher": "NPR",
-      "publisherUrl": "https://www.npr.org",
-      "published": "2026-11-26T09:44:20.000Z",
-      "description": "",
-      "categories": [
-        "projects"
-      ],
-      "regions": [],
-      "markets": [
-        "Asia"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-30T22:33:14.817Z",
-      "score": 0
-    },
-    {
-      "id": "c6fd879c6a29",
-      "title": "ABC’s ‘food fraud’ claims debunked by ACCC",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTzRYbzdVYzJkZkJrSU13TUI3d29oQldzMk1HWkh5dUlRdFV1R3JWdHVVQVVVQUJ0ZG9NWk8zT29zV3A3Sk5nbER5X1RzXzZMaEx5M1NKellOLW5qSHRUd1dUTVhCVGNxd0VfOHVhU1RyeHVTVFpFODk0QW5XaWNIRkpjZ3g?oc=5",
-      "publisher": "New England Times",
-      "publisherUrl": "https://www.netimes.com.au",
-      "published": "2026-11-26T09:41:27.000Z",
-      "description": "",
-      "categories": [
-        "competitors"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 0,
-      "dupOf": "008db493e222"
-    },
-    {
-      "id": "296d853b2d97",
-      "title": "ألمنيوم تسينغشان الإندونيسي يدخل بورصة لندن للمعادن رسمياً",
-      "url": "https://news.google.com/rss/articles/CBMi-ANBVV95cUxQSkZkOExpbDdsQmRQNFJtbEF3MWdkS1NzTmJrUnNNeG9FQ243YVNoeDBCekg1dmJKMFN2cy1BcGhQS096T1prMkxQQUZ1bmhzUGpoSk9NT1B3U0dHekhwbjhaR2VualM3bXJGSE9KQUFVUkI5Zk0xWGQ3SC02aDRtOU1pMW81NGd1SXFBZlRsSnRzVmlobHY2SFZPcHUyYS1rUDgwaGIyakpMUktCS0xickp3WVhrWFZtX1FTd0VqeGtaNmYwV016cDlmYkhHOGxOTktrd19iMVltQlIwdVB5M2JLdEZwSkZMbU1KUkZGWHptMUlXVzZtdnpxbW0zdTluZ2lMZ3BvUEkya2FNMXlTS0JNczRhVFhIZ1FIUEJPaVUwbE5NV3czNTVYaWN4eFljTmVnYVFMM3dVd25GbVpaQUFOR1BDMFd4eFNvMEZwU1VpRzhYazVKbUV6d01zWE5ISWY2NDRhQVVpMHRfS05lSFF6N1FoakZLdVNtV3Eydi1HelQ4MjRib21PYjZZTW5iSDlzWkE1LTdHQ19qWlR1b3I5b2Y2NnVERWJqNnB5OXBORnk3LU9ubEp2ZGRGSkN5R2V0QWFwVmc0Qk42X0Nzb0laQWNDM2VFQW5ESjhGcUJZeEdsTmF6dUhaS1VFQTRqMTcwakYzRW8?oc=5",
-      "publisher": "IDNFinancials",
-      "publisherUrl": "https://www.idnfinancials.com",
-      "published": "2026-11-26T09:40:00.000Z",
-      "description": "",
-      "categories": [
-        "aluminium"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [
-        "Ma'aden"
-      ],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "ar",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 0
-    },
-    {
-      "id": "e6baa3bdf02a",
-      "title": "Laos’ Solar Project for Cambodia Export 89 Percent Complete, Set to Open mid-December",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOemFXN0tsUkQteFVqMjNpS3RHM0ZFaTVhcHpMYm1KUlBrcm9hUnRMVGt6N0pOYi1xeVpsZ0liYV9aSzF6SWZ4WENfd25iM3QxLTNoZFNGcXdSM2Q1T1dJdURheVd1Qk1qSVduX1ZMdEZzdHNTOG81OWdKMno3WFVfUDhodDNGcWdBUVYyZWtVTW1pLV80QUZJY3JrNmh1Z3ZGdFlRVG45S1NSUlhxd19UVVZBSHNBWUN3UjBjZA?oc=5",
-      "publisher": "Laotian Times",
-      "publisherUrl": "https://laotiantimes.com",
-      "published": "2026-11-26T09:36:07.000Z",
-      "description": "",
-      "categories": [
-        "demand"
-      ],
-      "regions": [
-        "Southeast Asia"
-      ],
-      "markets": [
-        "Asia"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": "Construction",
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-11-26T16:52:56.901Z",
-      "score": 0
     }
   ]
 }
