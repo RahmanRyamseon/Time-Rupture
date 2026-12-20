@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-19T09:25:15.245Z",
+  "generatedAt": "2026-12-20T09:33:02.885Z",
   "retentionDays": 120,
-  "count": 83,
+  "count": 84,
   "items": [
     {
       "id": "73ce42d6b5da",
@@ -16,6 +16,34 @@
       ],
       "category": "news",
       "firstSeen": "2026-12-19T09:25:15.243Z"
+    },
+    {
+      "id": "5787b83ba2ed",
+      "title": "SDAIA Opens Registration for Personal Data Protection Track in Data Regulatory Sandbox",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMjFocFJ3UFJpZUFJUF9FSF9ONmxSbGpIMFhYUnhGZGJ5ZzUtYVAwTWhEZ3JzRFF2ci1MVzhKdHFaTXJzWHVZTHFybjJPZWtGbFhsd1p1Mmt0dGJTSzdqUGdYODd4bGFWV205aDlJdWs5MThoVXBNdW55c1R6WHR3THhDUHo0MXIxd2k5R2tnVDMwRlBfTE5OWE5WbVg4V2pKaXphLUxQQ1ZQOF9nY1FZdA?oc=5",
+      "publisher": "الهيئة السعودية للبيانات والذكاء الاصطناعي",
+      "publisherUrl": "https://sdaia.gov.sa",
+      "published": "2026-12-19T06:29:13.000Z",
+      "description": "",
+      "countries": [
+        "SA"
+      ],
+      "category": "official",
+      "firstSeen": "2026-12-08T14:39:48.600Z"
+    },
+    {
+      "id": "d02a0a207da9",
+      "title": "Data Privacy Day 2014",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNlI5RlQ5dFgwaXd2eTc5UFVDV3E3LXNlSEt1aWV3SmJWWm9ob2VnU3dOdFFhMnZQaXItMTNuT2MwUGJVWDBib1NOSGM2Y0lLS2dmRURCM1BvcVJtTWllZTRKdE4tNmllajd6XzlsZDRYZDBrSnktOTJzcjUzTHhqQkRsRFotMWRH?oc=5",
+      "publisher": "Legal 500",
+      "publisherUrl": "https://www.legal500.com",
+      "published": "2026-12-18T17:54:34.000Z",
+      "description": "",
+      "countries": [
+        "QA"
+      ],
+      "category": "news",
+      "firstSeen": "2026-12-20T09:33:02.883Z"
     },
     {
       "id": "c6c85cd59363",
@@ -310,20 +338,6 @@
       ],
       "category": "news",
       "firstSeen": "2026-12-07T13:48:58.463Z"
-    },
-    {
-      "id": "5787b83ba2ed",
-      "title": "SDAIA Opens Registration for Personal Data Protection Track in Data Regulatory Sandbox",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMjFocFJ3UFJpZUFJUF9FSF9ONmxSbGpIMFhYUnhGZGJ5ZzUtYVAwTWhEZ3JzRFF2ci1MVzhKdHFaTXJzWHVZTHFybjJPZWtGbFhsd1p1Mmt0dGJTSzdqUGdYODd4bGFWV205aDlJdWs5MThoVXBNdW55c1R6WHR3THhDUHo0MXIxd2k5R2tnVDMwRlBfTE5OWE5WbVg4V2pKaXphLUxQQ1ZQOF9nY1FZdA?oc=5",
-      "publisher": "الهيئة السعودية للبيانات والذكاء الاصطناعي",
-      "publisherUrl": "https://sdaia.gov.sa",
-      "published": "2026-12-06T08:00:00.000Z",
-      "description": "",
-      "countries": [
-        "SA"
-      ],
-      "category": "official",
-      "firstSeen": "2026-12-08T14:39:48.600Z"
     },
     {
       "id": "8d3342ceb336",
