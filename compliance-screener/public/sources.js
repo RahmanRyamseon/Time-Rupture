@@ -645,7 +645,7 @@
       var alts = e.alt_names || [];
       for (var j = 0; j < alts.length; j++) if (alts[j]) addEntry(alts[j], e.name, listDef, prog, e.type || "", "");
     }
-    var asOf = lastMod ? Date.parse(lastMod) : Date.now(); if (isNaN(asOf)) asOf = Date.now();
+    var asOf = (lastMod && Date.parse(lastMod)) || null;   // unknown stays unknown, never "now"
     return { code: listDef.code, label: listDef.label, authority: listDef.authority, jurisdiction: listDef.jurisdiction, loaded: count > 0, count: count, asOf: asOf };
   }
 
