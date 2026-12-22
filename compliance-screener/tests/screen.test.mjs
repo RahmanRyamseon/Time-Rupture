@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHandler } from "../netlify/functions/screen.mts";
+import { createBuilder } from "../netlify/functions/build-index.mts";
 import { encode, decode } from "../netlify/lib/snapshot.mts";
 
 const src = readFileSync(new URL("../public/sources.js", import.meta.url), "utf8");
@@ -55,4 +56,36 @@ test("if the server fails mid-run the browser downloads the lists and matches lo
   const [r] = await S.check(["Rosneft Oil Company"]);
   assert.equal(r.sanctions.status, "hit");
   assert.equal(r.sanctions.program, 'EO "13662", x');
+});
+test("a damaged refresh keeps the loaded index in use", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.now() });
+  let s = snap(), reads = 0;
+  const h = createHandler(async (kind) => { reads++; return { data: s[kind] }; });
+  assert.equal((await h(post({ names }))).status, 200);
+  s = { sanctions: Buffer.from("not an index"), pep: s.pep };
+  t.mock.timers.tick(11 * 60_000);
+  const r = await h(post({ names }));
+  assert.equal(reads, 4);
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).results[0].sanctions.status, "hit");
+});
+test("the answer carries the age of both indexes", async () => {
+  const at = Date.now(), a = snap(at), b = snap(at - 5000);
+  const j = await (await api({ sanctions: a.sanctions, pep: b.pep })(post({ names }))).json();
+  assert.deepEqual([j.retrievedAt, j.pepRetrievedAt], [at, at - 5000]);
+});
+test("only one build of a kind runs at a time, and a failed one frees its lock", async () => {
+  const held = new Set(); let builds = 0, built = 0, fail = true;
+  const run = createBuilder({
+    lock: async (k) => !held.has(k) && !!held.add(k), unlock: async (k) => void held.delete(k),
+    builtAt: async () => built, save: async () => { built = Date.now(); },
+    build: async () => { builds++; await new Promise((r) => setTimeout(r, 20)); if (fail) throw new Error("down"); return Buffer.from("x"); },
+  });
+  const go = () => run(new Request("http://x/api/build-index?kind=sanctions", { method: "POST" }));
+  await assert.rejects(go());
+  fail = false;
+  await Promise.all([go(), go(), go()]);
+  assert.equal(builds, 2);
+  await go(); // recent now
+  assert.equal(builds, 2);
 });

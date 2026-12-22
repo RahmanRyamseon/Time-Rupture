@@ -22,11 +22,16 @@ export function createHandler(read: typeof load) {
 
   async function refresh() {
     await Promise.all(kinds.map(async (kind) => {
-      const got = await read(kind, etag[kind]).catch((e) => { if (!metas[kind]) throw e; return null; }); // keep the loaded index
-      if (!got) return;
-      const snap = decode(got.data);
-      engine.mount(kind, snap.store, snap.meta);
-      metas[kind] = snap.meta; etag[kind] = got.etag;
+      try {
+        const got = await read(kind, etag[kind]);
+        if (!got) return;
+        const snap = decode(got.data);
+        engine.mount(kind, snap.store, snap.meta);
+        metas[kind] = snap.meta; etag[kind] = got.etag;
+      } catch (e) {
+        if (!metas[kind]) throw e;
+        console.warn(`Keeping the loaded ${kind} index:`, (e as Error).message); // until MAX_AGE
+      }
     }));
     checkedAt = Date.now();
   }
@@ -44,7 +49,7 @@ export function createHandler(read: typeof load) {
     }
     try { await ready(); } catch (e) { console.warn("Index unavailable:", (e as Error).message); return json({ error: "Index unavailable" }, 503); }
     if (!names) return json(metas);
-    return json({ retrievedAt: metas.sanctions.retrievedAt, results: (names as string[]).map((n) => engine.match(n)) });
+    return json({ retrievedAt: metas.sanctions.retrievedAt, pepRetrievedAt: metas.pep.retrievedAt, results: (names as string[]).map((n) => engine.match(n)) });
   };
 }
 

@@ -289,8 +289,13 @@
       txt.textContent = what === "names" ? "Checked " + done + " of " + total + " names\u2026" : "Downloading official watchlists \u2014 " + done + " of " + total + " lists loaded\u2026";
     };
 
-    await window.Sources.check(entries.map(function (e) { return e.name; }), true);
-    window.Sources.onProgress = null;
+    try { await window.Sources.check(entries.map(function (e) { return e.name; }), true); }
+    catch (e) {
+      show("uploadView");
+      toast("The check could not be completed, so nothing was screened. Please try again.");
+      return;
+    }
+    finally { window.Sources.onProgress = null; }
     bar.style.width = "96%";
     refreshSourceUI();
     var meta = window.Sources.sanctionsMeta();

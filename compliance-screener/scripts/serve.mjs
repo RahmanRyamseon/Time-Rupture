@@ -43,7 +43,7 @@ http.createServer(async (req, res) => {
       const chunks = []; for await (const c of req) chunks.push(c);
       return await send(await screen(new Request(url, req.method === "POST" ? { method: "POST", body: Buffer.concat(chunks) } : {})));
     }
-    if (url.pathname.startsWith("/lists/")) return await send(await fetch("https://data.opensanctions.org/datasets/latest/" + url.pathname.slice(7)));
+    if (url.pathname.startsWith("/lists/")) return await send(await fetch("https://data.opensanctions.org/datasets/latest/" + url.pathname.slice(7) + url.search));
     let file = join(root, normalize(decodeURIComponent(url.pathname)));
     if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
     if (file.endsWith("/")) file += "index.html"; else if (!extname(file)) file += ".html";

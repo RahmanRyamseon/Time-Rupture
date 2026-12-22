@@ -714,6 +714,7 @@
   async function loadRemote() {
     sMeta.tried = true; sMeta.loading = true;
     var j = await screenApi();
+    if (!j.sanctions || !j.pep) throw new Error("Unexpected answer");
     sMeta = j.sanctions; pMeta = j.pep; remote = true;
     return sMeta;
   }
@@ -729,9 +730,9 @@
       while (next < names.length && !failed) {
         var part = names.slice(next, next + CHUNK), got = null; next += CHUNK;
         for (var t = 0; t < 2 && !got; t++) { try { got = await screenApi(part); } catch (e) { await sleep(800); } }
-        if (!got || got.results.length !== part.length) { failed = true; return; }
+        if (!got || !got.results || got.results.length !== part.length) { failed = true; return; }
         for (var k = 0; k < part.length; k++) checked.set(part[k], got.results[k]);
-        if (got.retrievedAt !== sMeta.retrievedAt) newer = true;
+        if (got.retrievedAt !== sMeta.retrievedAt || got.pepRetrievedAt !== pMeta.retrievedAt) newer = true;
         done += part.length;
         if (names.length > CHUNK && window.Sources.onProgress) window.Sources.onProgress(done, names.length, "names");
       }
