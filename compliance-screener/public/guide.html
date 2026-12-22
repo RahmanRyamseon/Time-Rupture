@@ -117,13 +117,13 @@
       <li>Checks each one against the <strong>U.S. Consolidated Screening List</strong> (OFAC SDN + Consolidated, plus Commerce &amp; State Department lists) using the API's built-in <strong>fuzzy matching</strong>,</li>
       <li>Searches <strong>live news (GDELT)</strong> for adverse coverage,</li>
       <li>Writes <strong>Yes/No + details + a confidence score + a risk level</strong> back into the sheet,</li>
-      <li>Stamps each row with the <strong>list version (as-of date), a reference ID, and the time checked</strong> — so every result is auditable, and</li>
+      <li>Stamps each row with <strong>when the list was queried, a reference ID, and the time checked</strong> — so every result is auditable, and</li>
       <li>Emails you whenever something is flagged for review.</li>
     </ul>
 
     <div class="note">
       <span class="ni">i</span>
-      <p><strong>Why the extra columns matter.</strong> A screening result is only defensible in an audit if you can answer three questions: <em>which list version did you check, when, and who/what reviewed the hit.</em> The schema below captures all three automatically — mirroring the audit trail the Compliance Screener tool produces for manual runs.</p>
+      <p><strong>Why the extra columns matter.</strong> A screening result is only defensible in an audit if you can answer three questions: <em>which list did you check, when, and who/what reviewed the hit.</em> The schema below records them. It logs when the live list was queried, not the date the list itself was last updated; the Compliance Screener tool records that date for manual runs.</p>
     </div>
 
     <h2>Before you start — 3 free accounts</h2>
@@ -149,7 +149,7 @@
         <p>Call it <em>Screening Queue</em>. In <strong>row 1</strong>, add these column headers exactly, left to right:</p>
         <table class="field-map">
           <tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th></tr>
-          <tr><td>Name</td><td>Status</td><td>Sanctions</td><td>Confidence</td><td>Sanctions Detail</td><td>Negative News</td><td>Risk</td><td>Disposition</td><td>List Version</td><td>Reference</td><td>Checked On</td></tr>
+          <tr><td>Name</td><td>Status</td><td>Sanctions</td><td>Confidence</td><td>Sanctions Detail</td><td>Negative News</td><td>Risk</td><td>Disposition</td><td>List Queried At</td><td>Reference</td><td>Checked On</td></tr>
         </table>
         <p>You'll type names into column <strong>A</strong>. The automation fills B–K. Leave <strong>Status</strong> blank for new rows — that's how the automation knows what's unscreened. <strong>Disposition</strong> starts as <code>Pending</code> on any hit; a reviewer changes it to <em>Confirmed / False positive / Cleared</em> by hand once they've checked the official record.</p>
       </li>
@@ -179,7 +179,7 @@ Jane Henderson</pre>
           <li><strong>Headers:</strong> add one — name <code>subscription-key</code>, value = your trade.gov API key.</li>
           <li><strong>Parse response:</strong> Yes (so Make reads the JSON for you).</li>
         </ul>
-        <p>The response includes <code>total</code> — the number of matches (<code>0</code> = no hit). Each result also carries a <code>score</code> (0–100, the match confidence) and the response header <code>Date</code> tells you the <strong>list version</strong> you screened against — you'll record both.</p>
+        <p>The response includes <code>total</code> — the number of matches (<code>0</code> = no hit). Each result also carries a <code>score</code> (0–100, the match confidence) and the response header <code>Date</code> tells you <strong>when the live list was queried</strong> (not when the list was last updated) — you'll record both.</p>
       </li>
       <li>
         <span class="st"><span class="module">HTTP › Make a request</span> — search news</span>
@@ -211,7 +211,7 @@ if({{2.total}} &gt; 0 and {{2.results[].score}} &gt;= 92; "High";
           <tr><td>Negative News</td><td><code>if(length({{3.articles}}) &gt; 0; "Review"; "No")</code></td></tr>
           <tr><td>Risk</td><td><code>{{4.Risk}}</code></td></tr>
           <tr><td>Disposition</td><td><code>if({{4.Risk}} = "Low"; "No match"; "Pending")</code></td></tr>
-          <tr><td>List Version</td><td><code>{{2.headers.date}}</code> <em>(the API response Date — your as-of stamp)</em></td></tr>
+          <tr><td>List Queried At</td><td><code>{{2.headers.date}}</code> <em>(when the API answered, not the list's own update date)</em></td></tr>
           <tr><td>Reference</td><td><code>"SCR-" + formatDate({{now}}; "YYYYMMDD-HHmmss") + "-" + {{1.`Row number`}}</code></td></tr>
           <tr><td>Checked On</td><td><code>{{now}}</code></td></tr>
         </table>
