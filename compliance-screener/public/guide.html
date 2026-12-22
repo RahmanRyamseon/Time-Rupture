@@ -185,7 +185,7 @@ Jane Henderson</pre>
         <span class="st"><span class="module">HTTP › Make a request</span> — search news</span>
         <p>This looks for adverse media via GDELT (no key needed). Configure:</p>
         <ul class="plain">
-          <li><strong>URL:</strong><br/><code>https://api.gdeltproject.org/api/v2/doc/doc?query="{{1.Name}}" (fraud OR sanctions OR corruption OR laundering OR fraud OR bribery)&amp;mode=ArtList&amp;maxrecords=5&amp;format=json</code></li>
+          <li><strong>URL:</strong><br/><code>https://api.gdeltproject.org/api/v2/doc/doc?query="{{1.Name}}" (fraud OR sanctions OR corruption OR laundering OR bribery)&amp;mode=ArtList&amp;maxrecords=5&amp;format=json</code></li>
           <li><strong>Method:</strong> GET · <strong>Parse response:</strong> Yes.</li>
         </ul>
         <p>If the returned <code>articles</code> list has items, there's adverse news to review.</p>
@@ -212,7 +212,7 @@ if({{2.total}} &gt; 0 and {{2.results[].score}} &gt;= 92; "High";
           <tr><td>Risk</td><td><code>{{4.Risk}}</code></td></tr>
           <tr><td>Disposition</td><td><code>if({{4.Risk}} = "Low"; "No match"; "Pending")</code></td></tr>
           <tr><td>List Version</td><td><code>{{2.headers.date}}</code> <em>(the API response Date — your as-of stamp)</em></td></tr>
-          <tr><td>Reference</td><td><code>"SCR-" + formatDate({{now}}; "YYYYMMDD-HHmm")</code></td></tr>
+          <tr><td>Reference</td><td><code>"SCR-" + formatDate({{now}}; "YYYYMMDD-HHmmss") + "-" + {{1.`Row number`}}</code></td></tr>
           <tr><td>Checked On</td><td><code>{{now}}</code></td></tr>
         </table>
       </li>

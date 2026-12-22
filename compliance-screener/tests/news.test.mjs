@@ -28,3 +28,13 @@ test("falls back to GDELT when Google returns a block page", async () => {
 test("502, not an empty result, when every source fails", async () => {
   assert.equal((await withFetch(async () => new Response("no", { status: 503 }), () => post({ name: "Acme" }))).status, 502);
 });
+test("entities are decoded once, and CDATA is left alone", () => {
+  const item = (t) => parseRss(`<rss><item><title>${t}</title><link>https://a.b</link></item></rss>`)[0].title;
+  assert.equal(item("A &#38;lt; B &amp;amp; C &#x27;D&#39;"), "A &lt; B &amp; C 'D'");
+  assert.equal(item("<![CDATA[Tom &amp; Jerry]]>"), "Tom &amp; Jerry");
+});
+test("GDELT results are capped", async () => {
+  const articles = Array.from({ length: 50 }, (_, i) => ({ title: "T" + i, url: "https://a.b/" + i }));
+  const r = await withFetch(async (u) => { if (u.includes("google")) throw new Error("down"); return Response.json({ articles }); }, () => post({ name: "Acme" }));
+  assert.equal((await r.json()).items.length, 20);
+});

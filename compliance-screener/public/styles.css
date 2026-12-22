@@ -541,4 +541,4 @@ details.acc .acc-body code { font-family: var(--mono); font-size: 12.5px; backgr
   .site-footer { flex-wrap: wrap; justify-content: center; text-align: center; }
 }
 @media (max-width: 520px) { .topbar { position: static; } }
-.drawer:not(.open) { box-shadow: none; visibility: hidden; }
+.drawer:not(.open) { box-shadow: none; visibility: hidden; transition: transform 0.34s var(--ease), visibility 0s 0.34s; }

@@ -22,7 +22,8 @@
 
   function loadLog() { try { return JSON.parse(localStorage.getItem(LS_LOG) || "[]"); } catch (e) { return []; } }
   function saveLog(log) {
-    try { localStorage.setItem(LS_LOG, JSON.stringify(log.slice(-200))); }
+    // Never trim: an audit log must not lose runs silently. A full store warns instead.
+    try { localStorage.setItem(LS_LOG, JSON.stringify(log)); }
     catch (e) { toast("The screening log is full, so this run was NOT saved. Export the log to Excel, clear it, then run again."); }
   }
   function upsertRun(run) {

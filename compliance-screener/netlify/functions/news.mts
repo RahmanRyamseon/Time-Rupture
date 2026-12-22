@@ -14,13 +14,13 @@ export type Item = { title: string; url: string; domain: string; date: string };
 const quote = (t: string) => (t.includes(" ") ? `"${t}"` : t);
 const query = (name: string, mode: string) => `"${name}" (${TERMS[mode].map(quote).join(" OR ")})`;
 
+// One pass, so text that was escaped twice is only unescaped once. CDATA is literal.
+const NAMED: Record<string, string> = { lt: "<", gt: ">", quot: '"', apos: "'", amp: "&" };
 function decode(s: string): string {
-  return s
-    .replace(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/, "$1")
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => codePoint(parseInt(h, 16)))
-    .replace(/&#(\d+);/g, (_, d) => codePoint(Number(d)))
-    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&")
-    .trim();
+  const cdata = s.match(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/);
+  if (cdata) return cdata[1].trim();
+  return s.replace(/&(?:#x([0-9a-f]+)|#(\d+)|(lt|gt|quot|apos|amp));/gi, (_, hex, dec, named) =>
+    named ? NAMED[named.toLowerCase()] : codePoint(hex ? parseInt(hex, 16) : Number(dec))).trim();
 }
 const codePoint = (n: number) => (n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : "");
 const isHttp = (u: string) => /^https?:\/\//i.test(u);
@@ -52,7 +52,8 @@ async function gdelt(name: string, mode: string): Promise<Item[]> {
       title: String(a.title ?? ""), url: String(a.url ?? ""), domain: String(a.domain ?? ""),
       date: String(a.seendate ?? "").replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z$/, "$1-$2-$3T$4:$5:$6Z"),
     }))
-    .filter((i: Item) => i.title && isHttp(i.url));
+    .filter((i: Item) => i.title && isHttp(i.url))
+    .slice(0, MAX_ITEMS);
 }
 
 const json = (body: unknown, status = 200) =>

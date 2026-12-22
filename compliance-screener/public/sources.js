@@ -580,7 +580,7 @@
       var r = await withTimeout(fetch(url, { headers: { "Accept": "text/csv" } }), ms || 30000);
       if (r.ok) {
         var text = await r.text();
-        var lastMod = r.headers.get("Last-Modified") || r.headers.get("Date");
+        var lastMod = r.headers.get("Last-Modified");
         cachePut(url, text, lastMod);
         return { text: text, lastMod: lastMod };
       }
@@ -637,7 +637,7 @@
     var listDef = { code: "us_trade_csl", label: "US Consolidated Screening List", authority: "US Govt (OFAC / BIS / State)", jurisdiction: "United States" };
     var r = await withTimeout(fetch(CSL_URL, { headers: { "Accept": "application/json" } }), 30000);
     if (!r.ok) throw new Error("HTTP " + r.status);
-    var lastMod = r.headers.get("Last-Modified") || r.headers.get("Date");
+    var lastMod = r.headers.get("Last-Modified");
     var data = await r.json(), rows = data.results || [], count = 0;
     for (var i = 0; i < rows.length; i++) {
       var e = rows[i], prog = (e.programs || []).join(", ");

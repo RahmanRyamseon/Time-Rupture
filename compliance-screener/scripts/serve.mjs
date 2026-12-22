@@ -1,5 +1,5 @@
 // Local server: static files, /api/news and /lists/* behave as on Netlify,
-// with the same security headers. No dependencies. PORT=8888 by default.
+// with the same Content-Security-Policy. No dependencies. PORT=8888 by default.
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { join, normalize, extname } from "node:path";
@@ -14,7 +14,10 @@ const port = Number(process.env.PORT ?? 8888);
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
-  const send = async (r) => { res.writeHead(r.status, { "content-type": r.headers.get("content-type") ?? "text/plain" }); res.end(Buffer.from(await r.arrayBuffer())); };
+  const send = async (r) => {
+    const body = Buffer.from(await r.arrayBuffer()); // read first: a failure here must still be able to send a 502
+    res.writeHead(r.status, { "content-type": r.headers.get("content-type") ?? "text/plain" }).end(body);
+  };
   try {
     if (url.pathname === "/api/news") {
       if (req.method !== "POST") { res.writeHead(405).end(); return; }

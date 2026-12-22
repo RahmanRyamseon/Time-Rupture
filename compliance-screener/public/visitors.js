@@ -42,6 +42,8 @@
 
   function run() {
     var ep = endpoint();
+    // set before the request: if the reply is lost, a refresh must not count twice
+    if (ep.counting) { try { sessionStorage.setItem(SESSION_FLAG, "1"); } catch (e) {} }
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 7000);
     fetch(ep.url, ctrl ? { signal: ctrl.signal } : undefined)
@@ -50,7 +52,6 @@
         clearTimeout(timer);
         var v = (j && (typeof j.value === "number" ? j.value : j.count));
         if (v == null) return;
-        if (ep.counting) { try { sessionStorage.setItem(SESSION_FLAG, "1"); } catch (e) {} }
         render(v);
       })
       .catch(function () { clearTimeout(timer); /* service unreachable — leave pill hidden */ });
