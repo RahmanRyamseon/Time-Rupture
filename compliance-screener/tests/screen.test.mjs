@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHandler } from "../netlify/functions/screen.mts";
 import { createBuilder } from "../netlify/functions/build-index.mts";
+import refresh from "../netlify/functions/refresh.mts";
 import { encode, decode } from "../netlify/lib/snapshot.mts";
 
 const src = readFileSync(new URL("../public/sources.js", import.meta.url), "utf8");
@@ -114,4 +115,12 @@ test("a failed first load waits for the other index before another may start", a
   });
   for (let i = 0; i < 2; i++) assert.equal((await h(post({ names }))).status, 503);
   assert.equal(peak, 1);
+});
+test("the schedule starts the PEP build even if the sanctions one cannot start", async (t) => {
+  const urls = [];
+  globalThis.Netlify = { env: { get: () => "http://x" } };
+  t.after(() => { delete globalThis.Netlify; });
+  t.mock.method(globalThis, "fetch", async (u) => { urls.push(u); return new Response("", { status: u.endsWith("sanctions") ? 500 : 202 }); });
+  await assert.rejects(refresh(), /sanctions build: HTTP 500/);
+  assert.deepEqual(urls, ["http://x/api/build-index?kind=sanctions", "http://x/api/build-index?kind=pep"]);
 });

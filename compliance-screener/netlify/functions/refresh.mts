@@ -1,13 +1,15 @@
 // Every 3 hours, but build-index skips an index that is still recent: sanctions are
 // rebuilt about twice a day, PEPs once, and a failed build is retried 3 hours later.
-// A scheduled function may run for only 30
-// seconds, so it hands the work to the background function.
+// A scheduled function may run for only 30 seconds, so it hands the work to the
+// background function.
 export default async () => {
   const site = Netlify.env.get("URL");
-  for (const kind of ["sanctions", "pep"]) {
+  // both are started even if one fails
+  const done = await Promise.allSettled(["sanctions", "pep"].map(async (kind) => {
     const r = await fetch(`${site}/api/build-index?kind=${kind}`, { method: "POST" });
     if (!r.ok) throw new Error(`Could not start the ${kind} build: HTTP ${r.status}`);
-  }
+  }));
+  for (const d of done) if (d.status === "rejected") throw d.reason;
 };
 
 declare const Netlify: { env: { get(name: string): string | undefined } };
