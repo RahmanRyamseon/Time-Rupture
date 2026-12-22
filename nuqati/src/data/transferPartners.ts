@@ -116,13 +116,9 @@ export const TRANSFER_PARTNERS: TransferPartner[] = [
     ratioFromPerTo: 1.2,
     isActive: true,
   },
-  {
-    fromProgramId: "bbk-rewardz",
-    toProgramId: "gulf-air-falconflyer",
-    ratioLabel: "Estimated ≈2.2 pts : 1 mile — not independently verified",
-    ratioFromPerTo: 2.2,
-    isActive: true,
-  },
+  // BBK's own-branded cards were found (Dec 2026, TinyFish) to earn Thameen points, the same
+  // program as CrediMax — see thameen-loyalty above for its real transfer partners. The
+  // previously-modeled "bbk-rewardz" program and this estimated transfer row were removed.
 
   // ---------------- Cashback-only, no airline transfer ----------------
   { fromProgramId: "nbb-points", toProgramId: "gulf-air-falconflyer", ratioLabel: "No airline transfer offered — cashback, charity and Ministry raffle entries only (sourced)", isActive: false },

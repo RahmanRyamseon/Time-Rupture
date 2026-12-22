@@ -151,18 +151,6 @@ export const LOYALTY_PROGRAMS: LoyaltyProgram[] = [
     ],
   },
   {
-    id: "bbk-rewardz",
-    name: "BBK Loyalty Rewards",
-    currencyName: "Loyalty Bonus Points",
-    operator: "Bank of Bahrain and Kuwait",
-    expiryPolicy: "Points expire 36 months after being earned",
-    minRedemption: "Welcome bonus: 2,500 points on activation, +5,000 on salary/financing transfer (sourced)",
-    redemptionOptions: [
-      { type: "cashback", label: "Statement cashback", valuePerPointFils: 2, conditions: "Estimated — exact rate not published" },
-      { type: "merchandise", label: "Retail gifts / merchant vouchers", valuePerPointFils: 2.2, conditions: "Estimated" },
-    ],
-  },
-  {
     id: "kfh-bahrain-rewards",
     name: "KFH Pearl Points",
     currencyName: "Pearl Points",
