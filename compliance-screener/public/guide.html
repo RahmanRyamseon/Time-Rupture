@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Automated Screening Setup Guide</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="fonts.css" />
+<style>
+  :root {
+    --bg: #f5f6f8; --surface: #ffffff; --surface-2: #fafbfc;
+    --border: #e3e6eb; --border-strong: #d2d7df;
+    --text: #161a1f; --muted: #5b6571; --muted-2: #8a93a0;
+    --accent: #2f5d8a; --accent-soft: #eaf1f8; --accent-ink: #1d3f5e;
+    --low-ink: #176c43; --low-bg: #e9f7ef; --low-bd: #b9e3cc;
+    --med-ink: #9a5a0b; --med-bg: #fdf3e2; --med-bd: #f0d9b0;
+    --sans: "Schibsted Grotesk", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--text); font-size: 15.5px; line-height: 1.62; -webkit-font-smoothing: antialiased; }
+  .page { max-width: 820px; margin: 0 auto; background: var(--surface); }
+
+  /* hero */
+  .hero { padding: 56px 64px 40px; border-bottom: 1px solid var(--border); }
+  .eyebrow { font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  .hero h1 { font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -.022em; margin: 0 0 16px; text-wrap: balance; }
+  .hero .lede { font-size: 17px; color: var(--muted); margin: 0; max-width: 60ch; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; padding: 7px 13px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+  .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--low-ink); }
+
+  .body { padding: 12px 64px 72px; }
+
+  h2 { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 48px 0 0; padding-bottom: 10px; border-bottom: 2px solid var(--accent-soft); }
+  h3 { font-size: 21px; font-weight: 600; letter-spacing: -.01em; margin: 30px 0 4px; }
+  p { margin: 13px 0; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  strong { font-weight: 600; }
+  em { color: var(--muted); }
+
+  .note { display: flex; gap: 13px; background: var(--accent-soft); border: 1px solid #c7d9ec; border-radius: 11px; padding: 16px 18px; margin: 22px 0; font-size: 14.5px; }
+  .note.warn { background: var(--med-bg); border-color: var(--med-bd); }
+  .note .ni { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; font-family: var(--mono); margin-top: 1px; }
+  .note.warn .ni { background: var(--med-ink); }
+  .note p { margin: 0; }
+
+  /* step list */
+  ol.steps { list-style: none; counter-reset: s; margin: 18px 0; padding: 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 0 0 22px 50px; margin: 0; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: #fff; font-weight: 600; font-family: var(--mono); font-size: 15px; display: grid; place-items: center; }
+  ol.steps > li::after { content: ""; position: absolute; left: 15.5px; top: 34px; bottom: 2px; width: 1.5px; background: var(--border); }
+  ol.steps > li:last-child::after { display: none; }
+  ol.steps > li > .st { font-weight: 600; font-size: 16px; display: block; margin: 4px 0 4px; }
+  ol.steps p { margin: 8px 0; }
+
+  code { font-family: var(--mono); font-size: 12.5px; background: var(--surface-2); border: 1px solid var(--border); padding: 1.5px 6px; border-radius: 5px; word-break: break-word; }
+  pre { background: #1d2530; color: #e6edf3; border-radius: 10px; padding: 15px 17px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.65; margin: 14px 0; }
+  pre .k { color: #9ecbff; } pre .c { color: #8a93a0; }
+  .copyrow { position: relative; }
+  .field-map { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.5px; }
+  .field-map th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; padding: 9px 12px; background: var(--surface-2); border: 1px solid var(--border); }
+  .field-map td { padding: 9px 12px; border: 1px solid var(--border); vertical-align: top; }
+  .field-map td:first-child { font-weight: 600; white-space: nowrap; }
+  .field-map code { font-size: 12px; }
+
+  ul.plain { margin: 12px 0; padding-left: 20px; }
+  ul.plain li { margin: 6px 0; }
+
+  .module { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 12.5px; font-weight: 500; background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 6px; padding: 2px 8px; color: var(--accent-ink); }
+
+  .divider { height: 1px; background: var(--border); margin: 40px 0; border: none; }
+
+  .footer { padding: 30px 64px 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    .page { max-width: none; }
+    .hero, .body, .footer { padding-left: 0; padding-right: 0; }
+    pre { white-space: pre-wrap; }
+    ol.steps > li { break-inside: avoid; }
+    a { color: var(--text); }
+  }
+  @media (max-width: 720px) {
+    .field-map { display: block; overflow-x: auto; }
+    .hero { padding: 36px 24px 30px; } .body { padding: 8px 24px 56px; } .footer { padding: 26px 24px; }
+    .hero h1 { font-size: 27px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <p class="eyebrow">No-code setup guide</p>
+    <h1>Automated sanctions &amp; news screening on a schedule</h1>
+    <p class="lede">Build a hands-off workflow in Make.com: drop names into a Google Sheet, and they get screened against the official US sanctions lists and live news automatically — with an email alert on every hit. No coding.</p>
+    <div class="meta-row">
+      <span class="chip"><span class="dot"></span>~45 minutes to set up</span>
+      <span class="chip"><span class="dot"></span>Free tier is enough</span>
+      <span class="chip"><span class="dot"></span>Runs on autopilot</span>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <div class="note">
+      <span class="ni">i</span>
+      <p><strong>Do you even need this?</strong> The <em>Compliance Screener</em> tool already checks sanctions, PEP and adverse media live, on demand — with fuzzy/phonetic name matching, match-confidence scoring, an analyst disposition workflow, and a full audit log (reference ID + list version on every run). Use this Make.com automation only if you want screening to run <strong>by itself on a schedule</strong> — e.g. a shared sheet that staff add names to, screened overnight with email alerts. For one-off checks and documented case review, the tool is faster.</p>
+    </div>
+
+    <h2>What you'll build</h2>
+    <p>A Make.com "scenario" (their word for an automation) that, on a schedule you choose:</p>
+    <ul class="plain">
+      <li>Reads any <strong>new names</strong> from a Google Sheet,</li>
+      <li>Checks each one against the <strong>U.S. Consolidated Screening List</strong> (OFAC SDN + Consolidated, plus Commerce &amp; State Department lists) using the API's built-in <strong>fuzzy matching</strong>,</li>
+      <li>Searches <strong>live news (GDELT)</strong> for adverse coverage,</li>
+      <li>Writes <strong>Yes/No + details + a confidence score + a risk level</strong> back into the sheet,</li>
+      <li>Stamps each row with the <strong>list version (as-of date), a reference ID, and the time checked</strong> — so every result is auditable, and</li>
+      <li>Emails you whenever something is flagged for review.</li>
+    </ul>
+
+    <div class="note">
+      <span class="ni">i</span>
+      <p><strong>Why the extra columns matter.</strong> A screening result is only defensible in an audit if you can answer three questions: <em>which list version did you check, when, and who/what reviewed the hit.</em> The schema below captures all three automatically — mirroring the audit trail the Compliance Screener tool produces for manual runs.</p>
+    </div>
+
+    <h2>Before you start — 3 free accounts</h2>
+    <ol class="steps">
+      <li>
+        <span class="st">A Google account</span>
+        <p>For the Google Sheet that holds your names and results. You almost certainly already have one.</p>
+      </li>
+      <li>
+        <span class="st">A free Make.com account</span>
+        <p>Sign up at <a href="https://www.make.com/en/register" target="_blank" rel="noopener">make.com</a>. The free plan includes 1,000 "operations" per month — plenty for a few hundred names.</p>
+      </li>
+      <li>
+        <span class="st">A free trade.gov API key</span>
+        <p>This unlocks the official sanctions-search API. Register at the <a href="https://developer.trade.gov/" target="_blank" rel="noopener">trade.gov developer portal</a>, then subscribe to the <strong>Consolidated Screening List</strong> API to get your key (a long string of letters and numbers). Keep it somewhere safe — you'll paste it once.</p>
+      </li>
+    </ol>
+
+    <h2>Part A · Prepare the Google Sheet</h2>
+    <ol class="steps">
+      <li>
+        <span class="st">Create a new Google Sheet</span>
+        <p>Call it <em>Screening Queue</em>. In <strong>row 1</strong>, add these column headers exactly, left to right:</p>
+        <table class="field-map">
+          <tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th></tr>
+          <tr><td>Name</td><td>Status</td><td>Sanctions</td><td>Confidence</td><td>Sanctions Detail</td><td>Negative News</td><td>Risk</td><td>Disposition</td><td>List Version</td><td>Reference</td><td>Checked On</td></tr>
+        </table>
+        <p>You'll type names into column <strong>A</strong>. The automation fills B–K. Leave <strong>Status</strong> blank for new rows — that's how the automation knows what's unscreened. <strong>Disposition</strong> starts as <code>Pending</code> on any hit; a reviewer changes it to <em>Confirmed / False positive / Cleared</em> by hand once they've checked the official record.</p>
+      </li>
+      <li>
+        <span class="st">Add a few test names</span>
+        <p>Put these in column A to prove it works (the first two are real sanctioned entries, the third is clean):</p>
+        <pre>Vladimir Putin
+Crescent Shipping
+Jane Henderson</pre>
+      </li>
+    </ol>
+
+    <h2>Part B · Build the Make.com scenario</h2>
+    <p>In Make.com, click <strong>Create a new scenario</strong>. You'll add modules one by one — each is a step. Click the big <strong>+</strong> to add each module below, in order.</p>
+
+    <ol class="steps">
+      <li>
+        <span class="st">Trigger — <span class="module">Google Sheets › Search Rows</span></span>
+        <p>This pulls names that still need screening. Connect your Google account, pick the <em>Screening Queue</em> sheet, and set a filter: <code>Status</code> <strong>Is empty</strong>. Set "Maximum number of returned rows" to e.g. 25 so you stay within the free tier.</p>
+      </li>
+      <li>
+        <span class="st"><span class="module">HTTP › Make a request</span> — check sanctions</span>
+        <p>This calls the official screening list for the current name. The API does <strong>fuzzy matching</strong> automatically — it returns sound-alike and transliteration variants (Mohammed / Muhammad), not just exact strings. Configure:</p>
+        <ul class="plain">
+          <li><strong>URL:</strong> <code>https://data.trade.gov/consolidated_screening_list/v1/search?name={{1.Name}}&amp;fuzzy_name=true</code><br/><em>(<code>{{1.Name}}</code> inserts the name from the previous step — use the field picker rather than typing it. <code>fuzzy_name=true</code> turns on variant matching.)</em></li>
+          <li><strong>Method:</strong> GET</li>
+          <li><strong>Headers:</strong> add one — name <code>subscription-key</code>, value = your trade.gov API key.</li>
+          <li><strong>Parse response:</strong> Yes (so Make reads the JSON for you).</li>
+        </ul>
+        <p>The response includes <code>total</code> — the number of matches (<code>0</code> = no hit). Each result also carries a <code>score</code> (0–100, the match confidence) and the response header <code>Date</code> tells you the <strong>list version</strong> you screened against — you'll record both.</p>
+      </li>
+      <li>
+        <span class="st"><span class="module">HTTP › Make a request</span> — search news</span>
+        <p>This looks for adverse media via GDELT (no key needed). Configure:</p>
+        <ul class="plain">
+          <li><strong>URL:</strong><br/><code>https://api.gdeltproject.org/api/v2/doc/doc?query="{{1.Name}}" (fraud OR sanctions OR corruption OR laundering OR fraud OR bribery)&amp;mode=ArtList&amp;maxrecords=5&amp;format=json</code></li>
+          <li><strong>Method:</strong> GET · <strong>Parse response:</strong> Yes.</li>
+        </ul>
+        <p>If the returned <code>articles</code> list has items, there's adverse news to review.</p>
+      </li>
+      <li>
+        <span class="st"><span class="module">Tools › Set variable</span> — decide the risk level</span>
+        <p>Add a variable called <code>Risk</code> with this formula (Make's <code>if()</code> works just like a spreadsheet). It uses the match <code>score</code> to separate a confident hit from one that only needs review:</p>
+        <pre><span class="c">// High = confident sanctions match; Review = weak/fuzzy match or adverse news; else Low</span>
+if({{2.total}} &gt; 0 and {{2.results[].score}} &gt;= 92; "High";
+  if({{2.total}} &gt; 0; "Review";
+    if(length({{3.articles}}) &gt; 0; "Review"; "Low")))</pre>
+        <p><em>Numbers in <code>{{ }}</code> are module numbers — Make shows them on each step; adjust if yours differ. The 92 threshold mirrors the Compliance Screener's auto-confirm cut-off; 84–92 is a "possible" match a human should clear.</em></p>
+      </li>
+      <li>
+        <span class="st"><span class="module">Google Sheets › Update a Row</span> — write results back</span>
+        <p>Point it at the same sheet and the current row (<code>{{1.`Row number`}}</code>). Map the columns:</p>
+        <table class="field-map">
+          <tr><th>Column</th><th>Value to put in it</th></tr>
+          <tr><td>Status</td><td><code>Done</code></td></tr>
+          <tr><td>Sanctions</td><td><code>if({{2.total}} &gt; 0; "YES"; "No")</code></td></tr>
+          <tr><td>Confidence</td><td><code>if({{2.total}} &gt; 0; {{2.results[].score}} + "%"; "")</code></td></tr>
+          <tr><td>Sanctions Detail</td><td><code>{{2.results[].name}}</code> + <code>{{2.results[].programs}}</code></td></tr>
+          <tr><td>Negative News</td><td><code>if(length({{3.articles}}) &gt; 0; "Review"; "No")</code></td></tr>
+          <tr><td>Risk</td><td><code>{{4.Risk}}</code></td></tr>
+          <tr><td>Disposition</td><td><code>if({{4.Risk}} = "Low"; "No match"; "Pending")</code></td></tr>
+          <tr><td>List Version</td><td><code>{{2.headers.date}}</code> <em>(the API response Date — your as-of stamp)</em></td></tr>
+          <tr><td>Reference</td><td><code>"SCR-" + formatDate({{now}}; "YYYYMMDD-HHmm")</code></td></tr>
+          <tr><td>Checked On</td><td><code>{{now}}</code></td></tr>
+        </table>
+      </li>
+      <li>
+        <span class="st"><span class="module">Filter</span> + <span class="module">Email › Send an email</span> — alert on hits</span>
+        <p>Between the last two modules, click the connecting line and add a <strong>Filter</strong>: only continue if <code>Risk</code> <strong>is not equal to</strong> <code>Low</code>. Then add an Email module that sends to yourself with a subject like <code>Screening alert: {{1.Name}} — {{4.Risk}} risk</code>. Now you're only notified when something needs attention.</p>
+      </li>
+    </ol>
+
+    <h2>Part C · Schedule it</h2>
+    <ol class="steps">
+      <li>
+        <span class="st">Set the run schedule</span>
+        <p>At the bottom-left of the scenario editor, click the clock/schedule control on the trigger. Choose how often it runs — <strong>once a day</strong> is a sensible default. You can also pick "every 15 minutes" for near-real-time.</p>
+      </li>
+      <li>
+        <span class="st">Turn it ON</span>
+        <p>Toggle the scenario to <strong>ON</strong> (bottom-left). Done — from now on, any name you drop into column A gets screened and the row fills itself in. Hits land in your inbox.</p>
+      </li>
+    </ol>
+
+    <div class="note warn">
+      <span class="ni">!</span>
+      <p><strong>Always confirm a hit before acting.</strong> Even with fuzzy matching on, name screening catches different people who share a name (false positives) and can still miss heavily altered spellings (false negatives). A <code>High</code> or <code>Review</code> risk means <em>look closer</em> — open the official record, then set the row's <strong>Disposition</strong> to <em>Confirmed</em>, <em>False positive</em>, or <em>Cleared</em> so the decision and reviewer are on record. This automation is a screening aid, not a compliance decision, and not legal advice.</p>
+    </div>
+
+    <hr class="divider" />
+
+    <h2>Zapier instead?</h2>
+    <p>The same recipe works in <a href="https://zapier.com/" target="_blank" rel="noopener">Zapier</a> if you prefer it — the building blocks map across almost one-to-one:</p>
+    <table class="field-map">
+      <tr><th>Make.com</th><th>Zapier equivalent</th></tr>
+      <tr><td>Search Rows (trigger)</td><td>Google Sheets → <em>New or Updated Spreadsheet Row</em></td></tr>
+      <tr><td>HTTP › Make a request</td><td><em>Webhooks by Zapier</em> → GET (sanctions API + GDELT)</td></tr>
+      <tr><td>Set variable / Tools</td><td><em>Formatter by Zapier</em> → Utilities</td></tr>
+      <tr><td>Update a Row</td><td>Google Sheets → <em>Update Spreadsheet Row</em></td></tr>
+      <tr><td>Filter + Email</td><td><em>Filter by Zapier</em> → Email by Zapier</td></tr>
+    </table>
+    <p><em>Note: Zapier's free plan limits you to single-step Zaps and a low monthly task count, so multi-step screening usually needs a paid plan. Make.com's free tier handles the whole flow — which is why it's the recommended route here.</em></p>
+
+    <h2>The free data sources used</h2>
+    <ul class="plain">
+      <li><strong>Sanctions:</strong> U.S. Consolidated Screening List Search API — <a href="https://data.trade.gov/" target="_blank" rel="noopener">data.trade.gov</a> (aggregates OFAC SDN + Consolidated, BIS Entity List, State Department lists). Free with registration.</li>
+      <li><strong>Adverse media:</strong> The GDELT Project DOC API — <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">gdeltproject.org</a>. Free, no key.</li>
+      <li><strong>Also free for manual checks:</strong> <a href="https://sanctionssearch.ofac.treas.gov/" target="_blank" rel="noopener">OFAC Sanctions Search</a>, <a href="https://scsanctions.un.org/consolidated" target="_blank" rel="noopener">UN Consolidated List</a>, and (for PEP) <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>.</li>
+    </ul>
+    <p><em>OpenSanctions' hosted data and API are deliberately not used here — they require a paid licence for business use.</em></p>
+
+  </div>
+
+  <div class="footer">
+    Automated Screening Setup Guide · Companion to the Compliance Screener tool · For screening support only — not legal or compliance advice.
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# In Netlify, set the project's base directory to compliance-screener/
+[build]
+  publish = "public"
+
+[functions]
+  directory = "netlify/functions"
+
+# Fallback route to the same OpenSanctions files when a network blocks the CDN.
+[[redirects]]
+  from = "/lists/*"
+  to = "https://data.opensanctions.org/datasets/latest/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://data.opensanctions.org https://www.wikidata.org https://en.wikipedia.org https://api.gleif.org https://data.trade.gov https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
