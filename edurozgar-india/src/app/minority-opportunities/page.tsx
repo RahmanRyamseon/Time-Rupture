@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllOpportunities } from "@/lib/opportunities-data";
-import { formatDate, TYPE_LABEL } from "@/lib/helpers";
+import { closingDateLabel, formatDate, sortByRelevance, TYPE_LABEL } from "@/lib/helpers";
 import StatusBadge from "@/components/StatusBadge";
 
 export const metadata: Metadata = {
@@ -13,11 +13,11 @@ export const metadata: Metadata = {
 // Opportunity data changes via the daily Supabase source-check + admin
 // review queue, not via a new deployment — revalidate instead of
 // serving a frozen build-time snapshot indefinitely.
-export const revalidate = 86400;
+export const revalidate = 3600;
 
 export default async function MinorityOpportunitiesPage() {
   const opportunities = await getAllOpportunities();
-  const listings = opportunities.filter(
+  const listings = sortByRelevance(opportunities).filter(
     (o) => o.muslim_eligibility.flag === "explicitly_eligible" || o.minority_eligibility.flag === "explicitly_eligible"
   );
 
@@ -37,6 +37,20 @@ export default async function MinorityOpportunitiesPage() {
           any job or scholarship is reserved for Muslims. Income limits, domicile, merit, category and other
           conditions set out in the official document still apply.
         </div>
+        <p className="mt-3 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900">
+          <strong>Central minority scholarships are not taking new applications.</strong> The Ministry of Minority
+          Affairs has said its Pre-Matric, Post-Matric and Merit-cum-Means scholarships were not approved beyond
+          2021-22 (
+          <a
+            className="underline"
+            href="https://sansad.in/getFile/annex/271/AU2500_IiRorE.pdf?source=pqars"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Rajya Sabha reply, 10 August 2026
+          </a>
+          ). State schemes and institutions listed below have their own rules and dates.
+        </p>
       </header>
 
       <ul className="space-y-4">
@@ -69,7 +83,7 @@ export default async function MinorityOpportunitiesPage() {
             )}
 
             <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-500">
-              <span>Closing date: {formatDate(o.closing_date)}</span>
+              <span>Closing date: {closingDateLabel(o)}</span>
               <span>Last verified: {formatDate(o.last_verified_date)}</span>
               <Link href={`/opportunity/${o.id}`} className="font-semibold text-[var(--color-teal)] hover:underline">
                 View full details →

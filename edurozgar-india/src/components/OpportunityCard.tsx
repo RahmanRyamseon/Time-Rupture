@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Opportunity } from "@/lib/types";
-import { formatDate, TYPE_LABEL } from "@/lib/helpers";
+import { closingDateLabel, formatDate, TYPE_LABEL } from "@/lib/helpers";
 import StatusBadge from "./StatusBadge";
 import EligibilityBadges from "./EligibilityBadges";
 
@@ -32,7 +32,7 @@ export default function OpportunityCard({ opportunity }: { opportunity: Opportun
         </div>
         <div>
           <dt className="font-semibold">Closing date</dt>
-          <dd>{formatDate(opportunity.closing_date)}</dd>
+          <dd>{closingDateLabel(opportunity)}</dd>
         </div>
         <div>
           <dt className="font-semibold">Last verified</dt>

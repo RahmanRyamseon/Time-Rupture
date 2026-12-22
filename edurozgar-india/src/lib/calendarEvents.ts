@@ -12,9 +12,11 @@ const EVENT_FIELDS: { field: keyof Opportunity; eventType: CalendarEvent["eventT
 export function buildCalendarEvents(opportunities: Opportunity[]): CalendarEvent[] {
   const events: CalendarEvent[] = [];
   for (const o of opportunities) {
+    // Discontinued schemes only hold placeholder dates.
+    if (o.status === "discontinued") continue;
     for (const { field, eventType, suffix } of EVENT_FIELDS) {
       const value = o[field];
-      if (typeof value === "string" && value) {
+      if (typeof value === "string" && value && !value.startsWith("9999")) {
         events.push({
           opportunityId: o.id,
           title: `${o.title} — ${suffix}`,

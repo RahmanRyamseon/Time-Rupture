@@ -27,7 +27,8 @@ export type OpportunityStatus =
   | "closing_soon"
   | "closed"
   | "coming_soon"
-  | "result_disbursement_stage";
+  | "result_disbursement_stage"
+  | "discontinued";
 
 // Eligibility must always be traceable to an official notification.
 // "not_stated" is the default — absence of a field is never treated as exclusion or inclusion.
