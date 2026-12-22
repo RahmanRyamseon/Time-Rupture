@@ -151,18 +151,6 @@ export const LOYALTY_PROGRAMS: LoyaltyProgram[] = [
     ],
   },
   {
-    id: "bbk-rewardz",
-    name: "BBK Loyalty Rewards",
-    currencyName: "Loyalty Bonus Points",
-    operator: "Bank of Bahrain and Kuwait",
-    expiryPolicy: "Points expire 36 months after being earned",
-    minRedemption: "Welcome bonus: 2,500 points on activation, +5,000 on salary/financing transfer (sourced)",
-    redemptionOptions: [
-      { type: "cashback", label: "Statement cashback", valuePerPointFils: 2, conditions: "Estimated — exact rate not published" },
-      { type: "merchandise", label: "Retail gifts / merchant vouchers", valuePerPointFils: 2.2, conditions: "Estimated" },
-    ],
-  },
-  {
     id: "kfh-bahrain-rewards",
     name: "KFH Pearl Points",
     currencyName: "Pearl Points",
@@ -210,7 +198,7 @@ export const LOYALTY_PROGRAMS: LoyaltyProgram[] = [
     id: "thameen-loyalty",
     name: "Thameen Loyalty",
     currencyName: "Thameen Points",
-    operator: "CrediMax (BBK Group)",
+    operator: "CrediMax (BBK Group) — also the loyalty program BBK's own-branded Visa cards earn (sourced, re-verified Dec 2026: bbkonline.com/signature-credit-card, bbkonline.com/infinite-credit-card)",
     expiryPolicy: "Points expire 36 months from the transaction date (sourced: credimax.com.bh/thameen-loyalty)",
     minRedemption: "Cashback credited within 3 business days; gift vouchers within 5 business days (sourced)",
     redemptionOptions: [

@@ -10,7 +10,7 @@ database, with your wallet, spend logs, and points balances kept in `localStorag
 
 ## Features (Phase 1 MVP)
 
-- **My Wallet** (`/wallet`) — browse and add cards from a curated database of 31
+- **My Wallet** (`/wallet`) — browse and add cards from a curated database of 44
   active cards (plus 2 legacy/discontinued, shown behind a toggle) across 11 Bahrain
   issuing entities: NBB, BisB, BBK, CrediMax (BBK's card-issuing arm), KFH Bahrain
   (formerly Ahli United Bank), NBK Bahrain, HSBC, Standard Chartered, Al Salam Bank,
@@ -108,6 +108,37 @@ WebSearch couldn't surface a reliable current figure (full page fetches are bloc
 in this environment, so verification is bounded by what search result snippets
 reveal — see each card's `lastVerified` date for what was actually re-checked this
 pass versus what still reflects the original August 2026 research).
+
+A third pass (December 2026) used TinyFish, a real-browser web-automation agent,
+rather than WebSearch — it can actually load and read each bank's live card pages,
+which the earlier passes' tooling couldn't do. This surfaced far more than the
+previous passes could reach:
+
+- **NBB's real lineup is 7 tiers** (Titanium, Platinum, Signature, World, World
+  Elite, World Elite Exclusive, Infinite across Visa/Mastercard), not the 2 generic
+  cards previously modeled — the old "NBB Visa Platinum" (BHD 3,000 minimum salary,
+  sourced from an aggregator) doesn't match any real NBB product; it's been
+  replaced with the 7 real tiers, each sourced directly from nbbonline.com.
+- **BBK's own-branded cards actually earn Thameen points** — the same program as
+  CrediMax — not a separate "BBK Rewardz" program, which was always an estimated
+  placeholder. Real fees are also far lower than modeled (Signature: BHD 5.5, not
+  BHD 40; Infinite: BHD 55, not BHD 90).
+- **CrediMax's real Thameen lineup has 9 distinct tiers**, not 3 — Platinum,
+  Platinum Advance, Signature, Signature Premier, World, World Premier, Infinite,
+  World Elite, and JCB, each its own product page. The previously-modeled combined
+  "Infinite / World Elite" card was actually two separate products (Visa vs.
+  Mastercard) at BHD 82.5, not BHD 150. The Danat Card's real cashback is 2% at
+  LuLu Hypermarket plus 1% international, not a flat 4% at LuLu.
+- **KFH's Platinum card is Mastercard and Sharia-compliant**, not Visa and
+  conventional as previously modeled, with real earn rates (0.75 base / 1.5 Pearl
+  Points per BHD on groceries, dining, and foreign currency) replacing estimates.
+- **Standard Chartered's real fees are BHD 33–44** across all three cards (Rewards,
+  Journey, and a newly-found World Elite Mastercard), not BHD 20–150 as modeled.
+
+`DataDisclaimer`'s "last verified" line is now computed from the dataset itself
+(the most recent `lastVerified` across all cards) rather than a hand-maintained
+date, so it can't go stale the way the single hardcoded "1 Aug 2026" string had
+for two prior passes.
 
 ## Not yet built — and why
 
