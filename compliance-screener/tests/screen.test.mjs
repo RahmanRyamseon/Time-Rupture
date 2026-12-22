@@ -123,4 +123,6 @@ test("the schedule starts the PEP build even if the sanctions one cannot start",
   t.mock.method(globalThis, "fetch", async (u) => { urls.push(u); return new Response("", { status: u.endsWith("sanctions") ? 500 : 202 }); });
   await assert.rejects(refresh(), /sanctions build: HTTP 500/);
   assert.deepEqual(urls, ["http://x/api/build-index?kind=sanctions", "http://x/api/build-index?kind=pep"]);
+  t.mock.method(globalThis, "fetch", async () => new Response("", { status: 503 }));
+  await assert.rejects(refresh(), /sanctions build: HTTP 503.*pep build: HTTP 503/);
 });

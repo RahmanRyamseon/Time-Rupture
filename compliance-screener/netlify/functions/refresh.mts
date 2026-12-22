@@ -9,7 +9,8 @@ export default async () => {
     const r = await fetch(`${site}/api/build-index?kind=${kind}`, { method: "POST" });
     if (!r.ok) throw new Error(`Could not start the ${kind} build: HTTP ${r.status}`);
   }));
-  for (const d of done) if (d.status === "rejected") throw d.reason;
+  const failed = done.flatMap((d) => (d.status === "rejected" ? [String(d.reason)] : []));
+  if (failed.length) throw new Error(failed.join("; "));
 };
 
 declare const Netlify: { env: { get(name: string): string | undefined } };
