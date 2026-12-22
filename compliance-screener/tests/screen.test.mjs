@@ -74,7 +74,7 @@ test("the answer carries the age of both indexes", async () => {
   const j = await (await api({ sanctions: a.sanctions, pep: b.pep })(post({ names }))).json();
   assert.deepEqual([j.retrievedAt, j.pepRetrievedAt], [at, at - 5000]);
 });
-test("only one build of a kind runs at a time, and a failed one frees its lock", async () => {
+test("only one build of a kind runs at a time, and a failed one blocks the next until its lock expires", async () => {
   const held = new Set(); let builds = 0, built = 0, fail = true;
   const run = createBuilder({
     lock: async (k) => !held.has(k) && !!held.add(k), unlock: async (k) => void held.delete(k),
@@ -83,9 +83,35 @@ test("only one build of a kind runs at a time, and a failed one frees its lock",
   });
   const go = () => run(new Request("http://x/api/build-index?kind=sanctions", { method: "POST" }));
   await assert.rejects(go());
-  fail = false;
+  await go();
+  assert.equal(builds, 1);
+  fail = false; held.clear();
   await Promise.all([go(), go(), go()]);
   assert.equal(builds, 2);
   await go(); // recent now
   assert.equal(builds, 2);
+});
+test("a run rests on one index even if the server gets a newer one midway", async () => {
+  const at = Date.now(), old = api(snap(at - 60_000)), fresh = api(snap(at));
+  let posts = 0, stamps = [];
+  const S = page(async (u, o) => {
+    const h = o ? (++posts === 1 ? old : fresh) : (posts ? fresh : old);
+    const r = await h(new Request("http://x" + u, o));
+    if (o) stamps.push([JSON.parse(o.body).names.length, (await r.clone().json()).retrievedAt]);
+    return r;
+  }, {});
+  const r = await S.check(Array.from({ length: 60 }, (_, i) => "Nobody Here " + i));
+  assert.equal(r.length, 60);
+  assert.equal(S.sanctionsMeta().retrievedAt, at);
+  assert.deepEqual(stamps, [[50, at - 60_000], [10, at], [50, at]]); // only the first batch is redone
+});
+test("a failed first load waits for the other index before another may start", async () => {
+  const s = snap(); let active = 0, peak = 0;
+  const h = createHandler(async (kind) => {
+    if (kind === "sanctions") throw new Error("down");
+    peak = Math.max(peak, ++active); await new Promise((r) => setTimeout(r, 20)); active--;
+    return { data: s[kind] };
+  });
+  for (let i = 0; i < 2; i++) assert.equal((await h(post({ names }))).status, 503);
+  assert.equal(peak, 1);
 });

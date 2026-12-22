@@ -21,7 +21,8 @@ export function createHandler(read: typeof load) {
   let checkedAt = 0, job: Promise<void> | null = null;
 
   async function refresh() {
-    await Promise.all(kinds.map(async (kind) => {
+    // wait for both, so a later refresh never overlaps this one
+    const done = await Promise.allSettled(kinds.map(async (kind) => {
       try {
         const got = await read(kind, etag[kind]);
         if (!got) return;
@@ -33,6 +34,7 @@ export function createHandler(read: typeof load) {
         console.warn(`Keeping the loaded ${kind} index:`, (e as Error).message); // until MAX_AGE
       }
     }));
+    for (const d of done) if (d.status === "rejected") throw d.reason;
     checkedAt = Date.now();
   }
   async function ready() {

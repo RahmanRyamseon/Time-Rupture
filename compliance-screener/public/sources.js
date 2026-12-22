@@ -725,22 +725,28 @@
   async function flushQueue() {
     var jobs = queue; queue = [];
     var names = Array.from(new Set(jobs.map(function (j) { return j.name; })));
-    var next = 0, done = 0, failed = false, newer = false;
+    var todo = names, next = 0, done = 0, failed = false, stamps = new Map();
+    function stamp(s, p) { return s + "/" + p; }
     async function worker() {
-      while (next < names.length && !failed) {
-        var part = names.slice(next, next + CHUNK), got = null; next += CHUNK;
+      while (next < todo.length && !failed) {
+        var part = todo.slice(next, next + CHUNK), got = null; next += CHUNK;
         for (var t = 0; t < 2 && !got; t++) { try { got = await screenApi(part); } catch (e) { await sleep(800); } }
         if (!got || !got.results || got.results.length !== part.length) { failed = true; return; }
-        for (var k = 0; k < part.length; k++) checked.set(part[k], got.results[k]);
-        if (got.retrievedAt !== sMeta.retrievedAt || got.pepRetrievedAt !== pMeta.retrievedAt) newer = true;
+        for (var k = 0; k < part.length; k++) { checked.set(part[k], got.results[k]); stamps.set(part[k], stamp(got.retrievedAt, got.pepRetrievedAt)); }
         done += part.length;
-        if (names.length > CHUNK && window.Sources.onProgress) window.Sources.onProgress(done, names.length, "names");
+        if (todo.length > CHUNK && window.Sources.onProgress) window.Sources.onProgress(done, todo.length, "names");
       }
     }
-    if (remote) await Promise.all([worker(), worker(), worker()]);
+    // If the server moves to a newer index meanwhile, take its as-of dates and redo
+    // the names matched on another one, so a run and its log rest on one version.
+    for (var round = 0; remote && !failed && todo.length && round < 3; round++) {
+      if (round) { try { await loadRemote(); } catch (e) { break; } }
+      todo = names.filter(function (n) { return stamps.get(n) !== stamp(sMeta.retrievedAt, pMeta.retrievedAt); });
+      next = done = 0;
+      await Promise.all([worker(), worker(), worker()]);
+      todo = names.filter(function (n) { return stamps.get(n) !== stamp(sMeta.retrievedAt, pMeta.retrievedAt); });
+    }
     if (failed) await goLocal();
-    // the server moved to a newer index: keep the as-of dates we show and log in step
-    else if (newer) { try { await loadRemote(); } catch (e) {} }
     jobs.forEach(function (j) { j.done(remote ? checked.get(j.name) : matchLocal(j.name)); });
   }
   function matchLocal(name) { return { sanctions: sanctions(name), pep: pepLocalLookup(name) }; }
