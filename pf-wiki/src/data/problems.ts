@@ -669,9 +669,11 @@ export const PROBLEMS: ProblemEntry[] = [
       "Status flips backward — from \"processing\" or \"under process\" back to \"Claim Submitted at Portal\" — instead of moving forward",
       "A grievance about the delay gets a templated reply blaming \"migration\" or a bank's \"technical issue\" rather than a real update",
       "Two people who filed on the same day see wildly different outcomes — one gets paid in a day, another waits a month, with no visible pattern",
+      "After the portal came back, the passbook and the main UAN service-history page show two different pictures of the same account — e.g. the passbook lists only one past employer while the service-history page shows two (or vice versa), with years of history appearing or disappearing between the two views",
     ],
     likelyCauses: [
       "EPFO ran a large-scale system migration (\"EPFO 3.0\") starting around early July 2026, which is officially confirmed as having caused a period of \"Scheduled System Migration and Temporary Service Unavailability\"",
+      "EPFO's own July 2026 restoration notice confirmed the portal's underlying database consolidation was complete but that claims and service requests submitted during the outage would still be processed in a phased manner with additional verification \"over the next 2 weeks\" — the passbook-vs-service-history mismatch some members saw right after restoration is consistent with that phased catch-up, not a sign of lost data",
       "Post-migration processing appears to run in batches that are not strictly first-come-first-served, so filing date alone doesn't predict when a claim moves",
       "Some rejections during this period trace to new-system quirks specific to the migration — e.g. a \"PAN not verified\" flag appearing on claims where PAN was actually verified before the migration",
     ],
@@ -680,6 +682,7 @@ export const PROBLEMS: ProblemEntry[] = [
       "Check Track Claim Status for a specific rejection remark first — if one exists, treat it like [any other rejection](/problem/claim-rejected-generic/) rather than assuming it's purely a migration backlog.",
       "If it's been stuck for multiple weeks with no remark at all, file a grievance via EPFiGMS citing the exact claim ID and filing date, and separately via the DPG portal (dpg.gov.in) — several people report DPG grievances moving faster than EPFiGMS ones during this backlog.",
       "As a last resort if grievances go nowhere, some claimants report success publicly tagging @socialepfo, your regional EPFO handle, and the Ministry of Labour on X/Twitter with the claim ID and UAN (no other personal documents) — treat this as a genuine but unofficial escalation channel, not a first step.",
+      "If your passbook and service-history page disagree right after the migration, don't act on either one yet — wait a cycle or two and recheck, since EPFO itself flagged a verification backlog; if the mismatch is still there after a few weeks, raise it as its own EPFiGMS grievance (separate from any claim grievance) naming exactly which employer/years appear on one view but not the other.",
     ],
     communitySolutions: [
       "A r/epfoindia thread with 74 comments (\"EPFO 3.0 WITHDRAWL (Amount Received)\") captured the general mood well: multiple commenters independently described the post-migration processing as \"lottery\"/\"random batch\" rather than ordered by filing date — don't read your neighbor's faster approval as a sign something is specifically wrong with your claim.",
@@ -698,9 +701,10 @@ export const PROBLEMS: ProblemEntry[] = [
       { title: "My PF Withdrawal (Form 19) got finally settled AFTER I did these 2 things (r/EPFO)", url: "https://www.reddit.com/r/EPFO/comments/1we4r05/" },
       { title: "Whoever made EPFO 3.0 compliance & Governance, kindly resign immediately (r/EPFO)", url: "https://www.reddit.com/r/EPFO/comments/1wdovk0/" },
       { title: "Temporary [EPFO migration notice] (r/EPFO)", url: "https://www.reddit.com/r/EPFO/comments/1wdvfh1/" },
+      { title: "EPFO Portal Is Back Online (July 2026): New Features, Important Updates & e-Passbook Status (r/epfoindia)", url: "https://www.reddit.com/r/epfoindia/comments/1um90ev/epfo_portal_is_back_online_july_2026_new_features/" },
     ],
-    lastVerified: "2026-09-15",
-    tags: ["epfo 3.0", "migration", "claim stuck", "submitted at portal", "dpg", "2026"],
+    lastVerified: "2026-12-22",
+    tags: ["epfo 3.0", "migration", "claim stuck", "submitted at portal", "dpg", "2026", "service history mismatch"],
   },
   {
     slug: "delinking-request-stuck-pending",
@@ -718,6 +722,7 @@ export const PROBLEMS: ProblemEntry[] = [
       "The PF from that short-term employer was already transferred or merged into a later employer's account — per an EPFO circular cited by multiple commenters, a delinking request can never actually be approved once that transfer has happened, so it sits pending indefinitely instead of being resolved either way",
     ],
     fixSteps: [
+      "Before filing anything: check Online Services → Aadhaar Verified Services on the Member Portal for a direct \"Delink Member ID\" self-service option. EPFO rolled this out as a member-initiated path in 2026 for eligible cases — if it's available for your incorrect Member ID, you may clear it immediately without entering the manual approval queue at all. The steps below are for a request already stuck in that older, manual queue.",
       "Check whether the PF from the employer you're trying to delink was ever transferred/merged into a later account. If it was, an approval is not coming — the request needs to be rejected, not approved, to clear the block.",
       "File a grievance that explicitly asks EPFO to reject the pending delinking request (citing its request ID) rather than a generic \"please process my delinking\" grievance — this is the specific ask that reportedly gets it resolved.",
       "If the online grievance goes nowhere, try emailing your regional PF office (Regional Officer) directly with the request ID, and as a parallel channel, a grievance on the DPG portal (dpg.gov.in).",
@@ -739,9 +744,10 @@ export const PROBLEMS: ProblemEntry[] = [
       { title: "Unexpected EPFO employment entry from insurance advisor role — trying to understand how this could happen (r/epfoindia)", url: "https://www.reddit.com/r/epfoindia/comments/1uwbb0p/" },
       { title: "EPFO Enables De-Linking of Wrong Member IDs from UAN — Legality Simplified", url: "https://www.legalitysimplified.com/epfo-introduces-process-to-de-link-incorrect-member-ids-from-uan/" },
       { title: "EPFO Circular: How to De-Link a Wrong Member ID (MID) from UAN — SGCMS", url: "https://www.sgcms.com/regulatory-updates/epfo-circular-how-to-de-link-a-wrong-member-id-mid-from-your-uan/" },
+      { title: "Employee Provident Fund: How to delink wrong member ID linked to your UAN — The Economic Times", url: "https://m.economictimes.com/wealth/save/employee-provident-fund-how-to-delink-wrong-member-id-linked-to-your-uan/what-to-do-if-you-have-more-than-1-uans/slideshow/117948907.cms" },
     ],
-    lastVerified: "2026-11-07",
-    tags: ["delinking", "service history", "claim blocked", "grievance", "epfo 3.0"],
+    lastVerified: "2026-12-22",
+    tags: ["delinking", "service history", "claim blocked", "grievance", "epfo 3.0", "self-service"],
   },
   {
     slug: "form-10c-eps-withdrawal",
@@ -1881,6 +1887,45 @@ export const PROBLEMS: ProblemEntry[] = [
     ],
     lastVerified: "2026-11-11",
     tags: ["annexure-k", "transfer certificate", "form 13", "service history", "member portal"],
+  },
+  {
+    slug: "claim-settlement-3-day-rule-and-penalty",
+    category: "claims",
+    title: "EPFO's 3-day claim settlement rule — and the 12% penalty when officials miss it",
+    short:
+      "Since mid-2026, EPFO has set hard settlement windows — 3 working days for most full withdrawal claims, 20 days for EPS/EDLI claims — with a 12% annual penal-interest charge on the responsible official for unexplained delays. In practice many claims still take longer; here's what the rule actually covers and how to invoke it.",
+    symptoms: [
+      "You've heard EPFO must now settle claims \"within 3 days\" and want to know if that's real, and what to do if your claim is taking much longer than that",
+      "A claim has passed 3 working days (or 20 days for an EPS/EDLI claim) with no rejection remark and no explanation",
+      "Confusion over whether the 3-day window applies to your specific claim — a full/final settlement, an advance, or a pension withdrawal all get talked about together in the same news cycle",
+    ],
+    likelyCauses: [
+      "Under the EPF Scheme, 2026 reforms, EPFO introduced service-level settlement timelines: most full PF withdrawal claims are meant to be settled within 3 working days, and EPS (pension) / EDLI (insurance) claims within 20 days — with a 12% per annum penal-interest charge on the responsible official for delays without valid reason, recoverable from that official's own salary",
+      "This is separate from, and easy to confuse with, EPFO's older auto-settlement system for advance claims (illness, education, marriage, housing) — that system's auto-settlement ceiling was also raised, to ₹5 lakh, around the same time, and gets reported in the same news cycle as the newer 3-day/12%-penalty rule for full settlements",
+      "Because this is a service-level target enforced internally against officials rather than an automatic system guarantee paid to the member, a claim can still genuinely take longer — especially during a known backlog like the [EPFO 3.0 migration](/problem/epfo-3-0-migration-claims-stuck/) — without any compensation reaching the member unless a grievance specifically invokes the delay",
+    ],
+    fixSteps: [
+      "Don't treat 3 days as a guarantee that pays out automatically — treat it as a target you can cite by name in a grievance.",
+      "If your claim has no rejection remark and has passed 3 working days (full settlement) or 20 days (EPS/EDLI), file a grievance on epfigms.gov.in explicitly citing the claim ID, filing date, and the specific settlement-timeline rule under the EPF Scheme, 2026 that's been missed.",
+      "Ask explicitly in the grievance whether the 12% penal-interest provision applies to your case — this is not credited automatically, and claimants report it only gets looked at when specifically raised.",
+      "If the delay traces to a known systemic event (e.g. the EPFO 3.0 migration backlog) rather than your claim specifically, work the problem as [the migration-backlog entry](/problem/epfo-3-0-migration-claims-stuck/) describes instead — the 3-day clock effectively doesn't hold EPFO to account during an officially acknowledged system outage.",
+    ],
+    communitySolutions: [
+      "A highly-upvoted r/epfoindia post laid out the rule plainly: \"3-Day Settlement: PF withdrawal claims must now be settled within 3 working days. 20-Day Limit: Pension (EPS) and Insurance (EDLI) claims must be settled within 20 days... if an EPFO official delays your claim beyond the deadline without a valid reason, the EPFO will pay you a 12% per annum interest penalty for the delayed period. This amount can be recovered directly from the responsible official's salary.\"",
+      "A top comment on that same thread added a caveat worth not missing: \"3-Day Settlement is only for Full ones. Not for Advances.\" — don't assume the same 3-day window applies if what you filed was an advance (illness/education/marriage/housing) rather than a full withdrawal.",
+      "Another commenter was blunt about the gap between the rule and lived experience: \"I hate to say this, but dont see it settling within 3 working days at least for [claims filed during the post-migration backlog]\" — several people in the same thread reported early-July-2026 claims still pending weeks later, underlining that this is a target EPFO is held to on paper, not an automatic guarantee to members.",
+    ],
+    officialEscalation: [
+      "File a grievance at epfigms.gov.in citing your claim ID, filing date, claim type (full settlement vs. EPS/EDLI vs. advance), and the specific settlement deadline under the EPF Scheme, 2026 that has been missed.",
+      "Explicitly ask in the grievance whether the 12% penal-interest provision applies to your delay — it is not applied automatically.",
+    ],
+    sources: [
+      { title: "EPFO's new PF rules explained: 3-day settlement, 12% penalty for delays, says Sanjeev Sanyal — Business Today", url: "https://www.businesstoday.in/personal-finance/news/story/epfos-new-pf-rules-explained-3-day-settlement-12-penalty-for-delays-says-sanjeev-sanyal-541003-2026-07-04" },
+      { title: "EPFO New Rules for 2026 — A Complete Guide to PF, Wage Ceiling & Pension Changes — HDFC Bank", url: "https://www.hdfc.bank.in/blogs/banking-services/new-rules-for-epfo-2026" },
+      { title: "EPFO New Update- Faster Claim Settlements & Penalty on Delays (r/epfoindia)", url: "https://www.reddit.com/r/epfoindia/comments/1un5vfr/epfo_new_update_faster_claim_settlements_penalty/" },
+    ],
+    lastVerified: "2026-12-22",
+    tags: ["claim settlement", "3 day rule", "penalty", "epf scheme 2026", "epfigms", "sanjeev sanyal"],
   },
 ];
 
