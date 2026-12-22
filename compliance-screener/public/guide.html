@@ -123,7 +123,7 @@
 
     <div class="note">
       <span class="ni">i</span>
-      <p><strong>Why the extra columns matter.</strong> A screening result is only defensible in an audit if you can answer three questions: <em>which list did you check, when, and who/what reviewed the hit.</em> The schema below records them. It logs when the live list was queried, not the date the list itself was last updated; the Compliance Screener tool records that date for manual runs.</p>
+      <p><strong>Why the extra columns matter.</strong> A screening result is only defensible in an audit if you can answer three questions: <em>which list did you check, when, and who/what reviewed the hit.</em> The columns below record the time of the check and, once you fill in <strong>Reviewer</strong>, who decided. They log when the live list was queried, not the date the list itself was last updated. The Compliance Screener tool records that date and the reviewer for you on manual runs.</p>
     </div>
 
     <h2>Before you start — 3 free accounts</h2>
@@ -148,10 +148,10 @@
         <span class="st">Create a new Google Sheet</span>
         <p>Call it <em>Screening Queue</em>. In <strong>row 1</strong>, add these column headers exactly, left to right:</p>
         <table class="field-map">
-          <tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th></tr>
-          <tr><td>Name</td><td>Status</td><td>Sanctions</td><td>Confidence</td><td>Sanctions Detail</td><td>Negative News</td><td>Risk</td><td>Disposition</td><td>List Queried At</td><td>Reference</td><td>Checked On</td></tr>
+          <tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th><th>L</th></tr>
+          <tr><td>Name</td><td>Status</td><td>Sanctions</td><td>Confidence</td><td>Sanctions Detail</td><td>Negative News</td><td>Risk</td><td>Disposition</td><td>List Queried At</td><td>Reference</td><td>Checked On</td><td>Reviewer</td></tr>
         </table>
-        <p>You'll type names into column <strong>A</strong>. The automation fills B–K. Leave <strong>Status</strong> blank for new rows — that's how the automation knows what's unscreened. <strong>Disposition</strong> starts as <code>Pending</code> on any hit; a reviewer changes it to <em>Confirmed / False positive / Cleared</em> by hand once they've checked the official record.</p>
+        <p>You'll type names into column <strong>A</strong>. The automation fills B–K. Leave <strong>Status</strong> blank for new rows — that's how the automation knows what's unscreened. <strong>Disposition</strong> starts as <code>Pending</code> on any hit; a reviewer changes it to <em>Confirmed / False positive / Cleared</em> by hand once they've checked the official record, and enters their name and the date in <strong>Reviewer</strong> (column L).</p>
       </li>
       <li>
         <span class="st">Add a few test names</span>
