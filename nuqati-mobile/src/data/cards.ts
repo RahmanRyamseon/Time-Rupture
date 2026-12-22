@@ -367,7 +367,7 @@ export const BAHRAIN_CARDS: Card[] = [
       { category: "travel", rate: 4, currency: "points", capPerMonthBhd: 250, notes: "Estimated — not re-confirmed this pass" },
       { category: "dining", rate: 3, currency: "points", capPerMonthBhd: 150, notes: "Estimated — not re-confirmed this pass" },
     ],
-    welcomeBonus: "2,500 Loyalty Bonus Points on activation, +5,000 more on salary/financing transfer to BBK (sourced); 1,000 welcome Thameen points (sourced: bbkonline.com/infinite-credit-card)",
+    welcomeBonus: "1,000 welcome Thameen points (sourced: bbkonline.com/infinite-credit-card) — the previously modeled \"2,500 Loyalty Bonus Points\" bonus described the now-removed BBK Rewardz program and no longer applies",
     keyBenefits: [
       "Re-verified Dec 2026 (sourced: bbkonline.com/infinite-credit-card): actual fee BHD 55 (was modeled at BHD 90), minimum salary BHD 4,000 (was BHD 1,800), earns Thameen points at 1 point per BHD 0.500 (2 pts/BHD)",
       "1,000+ airport lounges via LoungeKey; USD 500,000 multi-trip travel insurance; 24-hour premium concierge; Equal Payment Plan up to 24 months",
@@ -399,8 +399,8 @@ export const BAHRAIN_CARDS: Card[] = [
       { category: "online", rate: 1.5, currency: "points", notes: "Approximated using the international spend rate" },
     ],
     keyBenefits: [
-      "Replaces the previously-modeled \"CrediMax Platinum / JCB\" — the real card is no annual fee (was modeled at BHD 35), issued on both Visa and Mastercard (sourced: credimax.com.bh/cards/personal-cards-en-en/platinum-card-2)",
-      "1.25 Thameen points/BHD local retail, 1.5 international; airport lounge access via Visa Airport Companion / Mastercard Travel Pass",
+      "Replaces the previously-modeled \"CrediMax Platinum / JCB\" — the real card is no annual fee (was modeled at BHD 35) (sourced: credimax.com.bh/cards/personal-cards-en-en/platinum-card-2); modeled here as Visa only — the World Card entry below covers the equivalent Mastercard tier",
+      "1.25 Thameen points/BHD local retail, 1.5 international; airport lounge access via Visa Airport Companion",
       "Minimum salary not published — kept at the prior estimate of BHD 400",
     ],
     lastVerified: "2026-12-22",
@@ -1050,7 +1050,7 @@ export const BAHRAIN_CARDS: Card[] = [
     earnRules: [],
     keyBenefits: [
       "Newly added — a real Standard Chartered product not previously tracked here, found via sc.com/bh/credit-cards/world-elite-mastercard (sourced)",
-      "Annual fee BHD 44, matching the Journey and Rewards cards' re-verified fees",
+      "Annual fee BHD 44, matching the Journey card's re-verified fee (the Rewards card's re-verified fee is lower, at BHD 33)",
       "Per-category earn rates and minimum salary not independently confirmed — kept as estimates matching the Infinite tier",
     ],
     lastVerified: "2026-12-22",

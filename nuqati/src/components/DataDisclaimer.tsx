@@ -2,7 +2,7 @@ import { BAHRAIN_CARDS, BANKS, activeCards } from "@/data/cards";
 
 function latestVerifiedDate(): string {
   const latest = BAHRAIN_CARDS.reduce((max, c) => (c.lastVerified > max ? c.lastVerified : max), BAHRAIN_CARDS[0].lastVerified);
-  return new Date(latest).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  return new Date(latest).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
 
 export function DataDisclaimer({ className = "" }: { className?: string }) {

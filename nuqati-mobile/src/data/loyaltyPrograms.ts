@@ -198,7 +198,7 @@ export const LOYALTY_PROGRAMS: LoyaltyProgram[] = [
     id: "thameen-loyalty",
     name: "Thameen Loyalty",
     currencyName: "Thameen Points",
-    operator: "CrediMax (BBK Group) — also the loyalty program BBK's own-branded Visa cards earn (sourced, re-verified Dec 2026: bbkonline.com/signature-credit-card, bbkonline.com/infinite-credit-card)",
+    operator: "CrediMax (BBK Group)",
     expiryPolicy: "Points expire 36 months from the transaction date (sourced: credimax.com.bh/thameen-loyalty)",
     minRedemption: "Cashback credited within 3 business days; gift vouchers within 5 business days (sourced)",
     redemptionOptions: [
