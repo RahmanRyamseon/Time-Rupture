@@ -74,7 +74,10 @@ export default async function OpportunityDetailPage({ params }: PageProps<"/oppo
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {/* No structured data for a discontinued scheme: it would read as a live listing to search engines. */}
+      {!discontinued && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      )}
 
       <nav className="mb-4 text-xs text-slate-500">
         <span>{TYPE_LABEL[o.opportunity_type]}</span> / <span>{o.state}</span>
@@ -107,8 +110,9 @@ export default async function OpportunityDetailPage({ params }: PageProps<"/oppo
       </div>
 
       <div className="mb-6 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
-        You are being redirected to an external website when you click Apply or View Notification. Verify the URL and
-        application details before submitting personal information or paying any fee.
+        {discontinued
+          ? "The source link opens an external website. Do not pay or share documents with anyone offering to register you for this scheme."
+          : "You are being redirected to an external website when you click Apply or View Notification. Verify the URL and application details before submitting personal information or paying any fee."}
       </div>
 
       {discontinued && (

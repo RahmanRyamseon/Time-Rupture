@@ -1243,7 +1243,7 @@ export const opportunities: Opportunity[] = [
     provider_name: "University Grants Commission (UGC)",
     provider_type: "central_government",
     description: "For students domiciled in the North Eastern states who are in the first year of a regular undergraduate course.",
-    state: "All India",
+    state: "North Eastern Region",
     location: "Students domiciled in the North Eastern states",
     education_level: ["Undergraduate"],
     qualification: "Domicile of a North Eastern state; first year of a regular UG course",

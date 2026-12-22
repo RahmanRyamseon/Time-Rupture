@@ -63,14 +63,15 @@ function visibleText(html: string): string {
     .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/<(script|style|noscript)\b[\s\S]*?<\/\1\s*>/gi, " ")
     .replace(/<[^>]*>/g, " ")
-    .replace(/(visitors?(\s+(count(er)?|no\.?|number))?\s*:?\s*)[\d,]+/gi, "$1")
+    // Collapse spaces first, so the counter pattern below never has long runs to backtrack over.
     .replace(/\s+/g, " ")
+    .replace(/(visitors?(?: (?:counter|count|number|no\.?))?(?: ?:)? ?)[\d,]+/gi, "$1")
     .trim();
 }
 
 async function hashResponse(res: Response): Promise<string> {
   const bytes = await res.arrayBuffer();
-  if (!(res.headers.get("content-type") ?? "").includes("text/html")) return hashBytes(bytes);
+  if (!/x?html/i.test(res.headers.get("content-type") ?? "")) return hashBytes(bytes);
   const text = visibleText(new TextDecoder().decode(bytes));
   return hashBytes(new TextEncoder().encode(text).buffer as ArrayBuffer);
 }

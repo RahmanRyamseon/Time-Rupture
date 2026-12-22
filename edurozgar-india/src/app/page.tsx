@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getAllOpportunities } from "@/lib/opportunities-data";
-import { stateNameToSlug } from "@/lib/data/states";
+import { NORTH_EAST_REGION, stateNameToSlug } from "@/lib/data/states";
 import { daysUntil, liveStatus, sortByRelevance, TYPE_LABEL } from "@/lib/helpers";
 import { Opportunity } from "@/lib/types";
 import OpportunityCard from "@/components/OpportunityCard";
@@ -29,7 +29,7 @@ export default async function Home() {
     .slice(0, 3);
 
   const stateGroups = Array.from(new Set(opportunities.map((o) => o.state)))
-    .filter((s) => s !== "All India")
+    .filter((s) => s !== "All India" && s !== NORTH_EAST_REGION)
     .slice(0, 8);
   const levelGroups = Array.from(new Set(opportunities.flatMap((o) => o.education_level))).slice(0, 8);
 

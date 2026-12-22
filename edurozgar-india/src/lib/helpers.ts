@@ -1,4 +1,5 @@
 import { Opportunity, OpportunityStatus, OpportunityType } from "./types";
+import { appliesToState } from "./data/states";
 
 export function formatDate(iso: string): string {
   const d = new Date(iso);
@@ -110,7 +111,7 @@ export function filterOpportunities(list: Opportunity[], filters: OpportunityFil
   const q = filters.query?.trim().toLowerCase();
   return list.filter((o) => {
     if (filters.opportunity_type && o.opportunity_type !== filters.opportunity_type) return false;
-    if (filters.state && filters.state !== "All India" && o.state !== filters.state && o.state !== "All India") return false;
+    if (filters.state && filters.state !== "All India" && !appliesToState(o.state, filters.state)) return false;
     if (filters.educationLevel && !o.education_level.includes(filters.educationLevel)) return false;
     if (filters.minorityOnly && o.minority_eligibility.flag !== "explicitly_eligible") return false;
     if (filters.muslimOnly && o.muslim_eligibility.flag !== "explicitly_eligible") return false;
