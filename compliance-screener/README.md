@@ -1,10 +1,11 @@
 # Compliance Screener
 
-Screens people and companies against official sanctions lists, PEP registers, corporate ownership records and adverse media, using free live public sources. Static page plus one Netlify Function. No API keys, no database, no npm dependencies.
+Screens people and companies against official sanctions lists, PEP registers, corporate ownership records and adverse media, using free live public sources. Static page plus Netlify Functions. No API keys, no database.
 
 ## Run it
 
 ```bash
+npm install
 npm start   # http://localhost:8888 (needs Node 22.18+)
 npm test
 ```
@@ -18,11 +19,14 @@ npm test
 | `public/data.js` | Sample upload |
 | `public/vendor/` | SheetJS 0.20.2 (Apache-2.0), self-hosted |
 | `netlify/functions/news.mts` | `POST /api/news`: Google News RSS, then GDELT |
+| `netlify/functions/screen.mts` | `/api/screen`: GET gives the list details, POST matches up to 50 names |
+| `netlify/functions/build-index.mts` | Background job that downloads the lists and packs the index. `refresh.mts` starts it twice a day |
+| `netlify/lib/` | Runs `public/sources.js` on the server, packs and reads the index, keeps it in Netlify Blobs |
 | `netlify.toml` | Security headers and the `/lists/*` fallback route |
 
 ## How fresh is the data
 
-Nothing is baked into the build. The browser reads the [OpenSanctions](https://www.opensanctions.org/datasets/) catalog on load, downloads every list in the consolidated sanctions collection and caches it for 6 hours. New lists appear on their own; retired ones are in `RETIRED_LISTS`. PEP, ownership and news are looked up live per name.
+Nothing is baked into the build. A job at 03:17 and 15:17 UTC reads the [OpenSanctions](https://www.opensanctions.org/datasets/) catalog and downloads every list in the consolidated sanctions collection (PEP registers once a day) into one index, so browsers download no lists. An index without the UN, OFAC SDN, EU and UK lists is never saved. If the index is missing or over 36 hours old (7 days for PEPs), or the function fails, the browser downloads the lists itself, caches them for 6 hours and matches locally. New lists appear on their own; retired ones are in `RETIRED_LISTS`. PEP, ownership and news are looked up live per name.
 
 ## Matching rules worth knowing
 
@@ -32,7 +36,9 @@ Nothing is baked into the build. The browser reads the [OpenSanctions](https://w
 
 ## Deploy (Netlify)
 
-Project: `compliance-screener`. To deploy from Git, set the base directory to `compliance-screener`; `netlify.toml` does the rest. By hand, from this folder: `npx netlify-cli deploy --prod`.
+Project: `compliance-screener`. After the very first deploy, build the index without waiting for the schedule: `curl -X POST "https://<site>/api/build-index?kind=sanctions"`, then the same with `kind=pep`.
+
+To deploy from Git, set the base directory to `compliance-screener`; `netlify.toml` does the rest. By hand, from this folder: `npx netlify-cli deploy --prod`.
 
 ## Licence of the data
 

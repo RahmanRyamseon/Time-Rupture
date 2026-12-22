@@ -4,9 +4,11 @@
    Sanctions -> every source list in the OpenSanctions consolidated
                 sanctions collection, discovered from its public
                 catalog, plus debarment / wanted watchlists.
-                Fetched direct from the CDN; if that is blocked, via
-                this site's own /lists/* rewrite (see netlify.toml).
-   PEP       -> national PEP registers via OpenSanctions + live
+                Names are matched by /api/screen, which runs THIS file
+                against an index rebuilt twice a day. If that is down,
+                the browser downloads the lists and matches here:
+                direct from the CDN, else via the /lists/* rewrite.
+   PEP       -> national PEP registers (same way) + live
                 Wikidata office-holder and relationship checks +
                 Wikipedia + news.
    Adverse   -> /api/news (our Netlify Function; Google News RSS,
@@ -48,12 +50,23 @@
      Token-level, order-independent, with a coverage rule that suppresses
      single-common-first-name false positives.
   */
+  var levRow = new Uint16Array(256);
   function lev(a, b) {
     var m = a.length, n = b.length; if (!m) return n; if (!n) return m;
-    var prev = [], cur = [], i, j;
-    for (j = 0; j <= n; j++) prev[j] = j;
-    for (i = 1; i <= m; i++) { cur[0] = i; for (j = 1; j <= n; j++) { var c = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1; cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + c); } var t = prev; prev = cur; cur = t; }
-    return prev[n];
+    if (n >= levRow.length) levRow = new Uint16Array(n * 2);
+    var row = levRow, i, j;                          // one reused row instead of two new arrays per call
+    for (j = 0; j <= n; j++) row[j] = j;
+    for (i = 1; i <= m; i++) {
+      var ch = a.charCodeAt(i - 1), diag = row[0], left = i;
+      row[0] = i;
+      for (j = 1; j <= n; j++) {
+        var up = row[j], best = ch === b.charCodeAt(j - 1) ? diag : diag + 1;
+        if (up + 1 < best) best = up + 1;
+        if (left + 1 < best) best = left + 1;
+        diag = up; row[j] = left = best;
+      }
+    }
+    return row[n];
   }
   function sim(a, b) { var mx = Math.max(a.length, b.length); return mx ? 1 - lev(a, b) / mx : 0; }
 
@@ -94,6 +107,8 @@
   function lenRatio(a, b) { var x = a.length, y = b.length; return Math.min(x, y) / Math.max(x, y || 1); }
   function pairScore(a, b) {            // a,b are tok() objects
     if (a.l === b.l) return 1;
+    // every route to the 0.8 a word needs asks for lengths within this ratio
+    if (lenRatio(a.l, b.l) < 0.6) return 0;
     var litt = sim(a.l, b.l);
     if (litt >= 0.84) return Math.max(litt, 0.9);   // literal near-match: typos / OCR noise
     var lenOk = lenRatio(a.l, b.l) >= 0.6;          // comparable length (not one inside another)
@@ -116,9 +131,16 @@
   }
 
   // Order-independent name score + the dominant match technique used.
+  // One query meets thousands of candidates that share most of their words, so
+  // its split words and each word-to-word score are worked out once.
+  var memoQ = null, memoT = [], memoP = [];
   function nameScoreEx(q, cand) {
     if (q === cand) return { score: 1, type: "exact" };
-    var qt = q.split(" ").filter(function (t) { return t.length > 1; }).map(tok);
+    if (q !== memoQ) {
+      memoQ = q; memoT = q.split(" ").filter(function (t) { return t.length > 1; }).map(tok);
+      memoP = memoT.map(function () { return new Map(); });
+    }
+    var qt = memoT;
     var ct = cand.split(" ").filter(function (t) { return t.length > 1; }).map(tok);
     if (!qt.length || !ct.length) { var s0 = sim(q, cand); return { score: s0, type: "fuzzy" }; }
     var used = [], matched = 0, mc = 0, viaPhon = 0, viaLit = 0;
@@ -126,7 +148,8 @@
       var bestJ = -1, bestS = 0;
       for (var j = 0; j < ct.length; j++) {
         if (used[j]) continue;
-        var s = pairScore(qt[i], ct[j]);
+        var s = memoP[i].get(ct[j].l);
+        if (s === undefined) { s = pairScore(qt[i], ct[j]); memoP[i].set(ct[j].l, s); }
         if (s > bestS) { bestS = s; bestJ = j; }
       }
       if (bestS >= 0.8 && bestJ > -1) {
@@ -146,7 +169,9 @@
     // query is the signature of a skeleton-collision false positive. Require a
     // literal anchor in that situation by damping the score below the review floor.
     if (viaLit === 0 && viaPhon > 0 && ct.length >= qt.length + 2) coverage *= 0.7;
-    var score = Math.max(coverage, sim(q, cand) * 0.9);
+    // Whole-string similarity can reach the 0.84 review floor only when the lengths
+    // are within 7% of each other; otherwise skip that costly comparison.
+    var score = lenRatio(q, cand) < 0.93 ? coverage : Math.max(coverage, sim(q, cand) * 0.9);
     var type = score >= 0.995 ? "exact" : (viaPhon > viaLit ? "phonetic" : (viaPhon ? "phonetic/fuzzy" : "fuzzy"));
     return { score: score, type: type };
   }
@@ -351,6 +376,7 @@
       return out.length >= 25 ? out : null;   // sanity floor before trusting discovery
     } catch (e) { return null; }
   }
+  var PARALLEL = typeof document === "undefined" ? 2 : 6;   // the server build has little memory
   // bounded-concurrency loader — 100+ lists must not all fire at once
   async function loadAllLists(lists) {
     var results = new Array(lists.length), next = 0;
@@ -358,12 +384,12 @@
     async function worker() {
       while (next < lists.length) {
         var i = next++;
-        try { results[i] = await loadList(lists[i]); }
+        try { results[i] = await loadList(lists[i]); if (!results[i].loaded) { await sleep(1500); results[i] = await loadList(lists[i]); } }
         catch (e) { results[i] = { code: lists[i].code, label: lists[i].label, authority: lists[i].authority, jurisdiction: lists[i].jurisdiction, loaded: false, count: 0, asOf: null }; }
         progTick();
       }
     }
-    var pool = []; for (var w = 0; w < 6; w++) pool.push(worker());
+    var pool = []; for (var w = 0; w < PARALLEL; w++) pool.push(worker());
     await Promise.all(pool);
     return results;
   }
@@ -382,6 +408,8 @@
      ============================================================ */
   var pepIdx = [], pepExact = new Map(), pepToken = new Map(), pepPhon = new Map();
   var pMeta = { loaded: false, tried: false, count: 0, lists: [] };
+  // What the matcher reads. The server swaps in a compact prebuilt one (_engine.mount).
+  var pepStore = { norm: function (i) { return pepIdx[i].n; }, get: function (i) { return pepIdx[i]; }, exact: pepExact, token: pepToken, phon: pepPhon };
   var PEP_FALLBACK = [
     { code: "us_cia_world_leaders", label: "CIA World Leaders", authority: "US CIA", jurisdiction: "Global" },
     { code: "everypolitician", label: "EveryPolitician", authority: "mySociety", jurisdiction: "Global" }
@@ -391,11 +419,11 @@
     if (pepExact.has(n)) {
       var ent = pepIdx[pepExact.get(n)];
       if (ent.lists.indexOf(list.label) < 0 && ent.lists.length < 6) ent.lists.push(list.label);
-      if (country && !ent.country) ent.country = country;
+      if (country && !ent.country) ent.country = shared(country);
       return;
     }
     var i = pepIdx.length;
-    pepIdx.push({ n: n, name: display, lists: [list.label], country: country || "" });
+    pepIdx.push({ n: n, name: shared(display), lists: [list.label], country: shared(country || "") });
     pepExact.set(n, i);
     var toks = n.split(" ");
     for (var k = 0; k < toks.length; k++) {
@@ -409,23 +437,24 @@
     var base = { code: list.code, label: list.label, loaded: false, count: 0 };
     var got = await fetchText(OS_BASE + list.code + "/targets.simple.csv");
     if (!got || !got.text) return base;
-    var rows = parseCSV(got.text); if (rows.length < 2) return base;
-    var h = rows[0].map(function (x) { return (x || "").toLowerCase().trim(); });
+    var h = null, iName, iAlias, iCountry, iSchema, count = 0;
     function col() { for (var k = 0; k < arguments.length; k++) { var j = h.indexOf(arguments[k]); if (j > -1) return j; } return -1; }
-    var iName = col("name", "caption"), iAlias = col("aliases", "alias"), iCountry = col("countries", "country"), iSchema = col("schema");
-    if (iName < 0) return base;
-    var count = 0;
-    for (var i = 1; i < rows.length; i++) {
-      var row = rows[i]; if (!row || iName >= row.length) continue;
-      if (iSchema > -1 && row[iSchema] && row[iSchema] !== "Person") continue;   // PEPs are natural persons
-      var nm = (row[iName] || "").trim(); if (!nm) continue;
+    eachRow(got.text, function (row) {
+      if (!h) {
+        h = row.map(function (x) { return (x || "").toLowerCase().trim(); });
+        iName = col("name", "caption"); iAlias = col("aliases", "alias"); iCountry = col("countries", "country"); iSchema = col("schema");
+        return;
+      }
+      if (iName < 0 || iName >= row.length) return;
+      if (iSchema > -1 && row[iSchema] && row[iSchema] !== "Person") return;   // PEPs are natural persons
+      var nm = (row[iName] || "").trim(); if (!nm) return;
       var country = iCountry > -1 ? (row[iCountry] || "").trim() : "";
       addPepEntry(nm, nm, list, country); count++;
       if (iAlias > -1 && row[iAlias]) {
         var als = row[iAlias].split(";");
         for (var z = 0; z < als.length; z++) { var al = als[z].trim(); if (al.length > 3) addPepEntry(al, nm, list, country); }
       }
-    }
+    });
     base.loaded = count > 0; base.count = count;
     return base;
   }
@@ -470,45 +499,49 @@
   function pepLocalLookup(name) {
     if (!pMeta.loaded) return null;
     var q = norm(name); if (!q) return null;
-    if (pepExact.has(q)) { var e0 = pepIdx[pepExact.get(q)]; return { score: 1, matched: e0.name, lists: e0.lists, country: e0.country }; }
+    if (pepStore.exact.has(q)) { var e0 = pepStore.get(pepStore.exact.get(q)); return { score: 1, matched: e0.name, lists: e0.lists, country: e0.country }; }
     var toks = q.split(" ").filter(function (t) { return t.length > 1; });
     if (toks.length < 2) return null;
     var cand = new Set();
     for (var i = 0; i < toks.length; i++) {
-      var a = pepToken.get(toks[i]); if (a) for (var k = 0; k < a.length; k++) cand.add(a[k]);
-      var sx = soundex(toks[i]); var b = sx ? pepPhon.get(sx) : null;
+      var a = pepStore.token.get(toks[i]); if (a) for (var k = 0; k < a.length; k++) cand.add(a[k]);
+      var sx = soundex(toks[i]); var b = sx ? pepStore.phon.get(sx) : null;
       if (b) for (var m = 0; m < b.length; m++) cand.add(b[m]);
     }
     var best = null;
-    cand.forEach(function (ix) { var sc = nameScore(q, pepIdx[ix].n); if (!best || sc > best.score) best = { score: sc, ix: ix }; });
+    cand.forEach(function (ix) { var sc = nameScore(q, pepStore.norm(ix)); if (!best || sc > best.score) best = { score: sc, ix: ix }; });
     if (!best || best.score < 0.92) return null;
-    var e = pepIdx[best.ix];
+    var e = pepStore.get(best.ix);
     return { score: best.score, matched: e.name, lists: e.lists, country: e.country };
   }
 
-  var index = [];                 // {n, name, source, lists[], listCodes[], authority, jurisdiction, programs, type, country}
+  var index = [];                 // {n, name, source, lists[], listCodes[], authority, jurisdiction, programs[], type, country}
   var exactMap = new Map();       // normalized name -> index position (also the dedup key)
   var tokenMap = new Map();       // exact token -> entry indices
   var phonMap = new Map();        // soundex token -> entry indices (phonetic recall)
+  var sancStore = { norm: function (i) { return index[i].n; }, get: function (i) { return index[i]; }, exact: exactMap, token: tokenMap, phon: phonMap };
   var sMeta = { loaded: false, count: 0, asOf: null, source: null, tried: false, loading: false, lists: [], retrievedAt: null };
 
   // Add a name (primary or alias) under a given list. Entries are DEDUPED by
   // normalized name: when the same name appears across lists, we keep one entry
   // and accumulate every list it appears on — so a match can show "also on EU,
   // UK, UN" instead of N near-duplicate rows.
+  // Every alias of an entity carries the same name and program text: keep one copy of each.
+  var texts = new Map();
+  function shared(t) { var v = texts.get(t); if (v === undefined) { v = own(t); texts.set(v, v); } return v; }
   function addEntry(rawName, display, list, program, schema, country) {
     var n = norm(rawName); if (!n || n.length < 2) return;
     if (exactMap.has(n)) {
       var ent = index[exactMap.get(n)];
-      if (isCraft(ent) && schema && schema !== ent.type) { ent.type = schema; ent.name = display; }   // a person or firm outranks a ship of the same name
+      if (isCraft(ent) && schema && schema !== ent.type) { ent.type = schema; ent.name = shared(display); }   // a person or firm outranks a ship of the same name
       if (ent.listCodes.indexOf(list.code) < 0) { ent.listCodes.push(list.code); ent.lists.push(list.label); }
-      if (program && ent.programs.indexOf(program) < 0) ent.programs = ent.programs ? (ent.programs + "; " + program) : program;
-      if (country && !ent.country) ent.country = country;
+      if (program && !ent.programs.some(function (p) { return p.indexOf(program) > -1; })) ent.programs.push(shared(program));
+      if (country && !ent.country) ent.country = shared(country);
       return;
     }
     var i = index.length;
-    index.push({ n: n, name: display, source: list.label, lists: [list.label], listCodes: [list.code],
-      authority: list.authority, jurisdiction: list.jurisdiction, programs: program || "", type: schema || "", country: country || "" });
+    index.push({ n: n, name: shared(display), source: list.label, lists: [list.label], listCodes: [list.code],
+      authority: list.authority, jurisdiction: list.jurisdiction, programs: program ? [shared(program)] : [], type: schema || "", country: shared(country || "") });
     exactMap.set(n, i);
     var toks = n.split(" ");
     for (var k = 0; k < toks.length; k++) {
@@ -521,24 +554,33 @@
 
   // RFC-4180-ish CSV parser: handles quoted fields, escaped "" quotes, and
   // embedded commas/newlines inside quotes (addresses often contain them).
-  function parseCSV(text) {
-    var rows = [], row = [], field = "", inQ = false, i = 0, n = text.length, c;
-    for (; i < n; i++) {
-      c = text[i];
-      if (inQ) {
-        if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else inQ = false; }
-        else field += c;
+  // Hands over one row at a time: some files are 30 MB, too big to hold as rows.
+  function eachRow(text, fn) {
+    var n = text.length, i = 0, row = [];
+    while (i < n) {
+      var field = "", start = i;
+      if (text[i] === '"') {
+        start = ++i;
+        for (;;) {
+          var q = text.indexOf('"', i); if (q < 0) q = n;
+          if (text[q + 1] === '"') { field += text.slice(start, q + 1); start = i = q + 2; continue; }
+          field += text.slice(start, q); i = q + 1; break;
+        }
       } else {
-        if (c === '"') inQ = true;
-        else if (c === ',') { row.push(field); field = ""; }
-        else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ""; }
-        else if (c === '\r') { /* ignore CR */ }
-        else field += c;
+        while (i < n && text[i] !== "," && text[i] !== "\n") i++;
+        field = text.slice(start, i);
+        if (text[i] !== "," && field[field.length - 1] === "\r") field = field.slice(0, -1);
       }
+      row.push(field);
+      if (text[i] === "\r") i++;
+      if (text[i] === ",") { i++; if (i >= n) row.push(""); else continue; }
+      else i++;
+      fn(row); row = [];
     }
-    if (field.length || row.length) { row.push(field); rows.push(row); }
-    return rows;
+    if (row.length) fn(row);
   }
+  // A slice keeps the whole file it came from in memory; this is a copy of its own.
+  function own(t) { return t.length < 13 ? t : JSON.parse(JSON.stringify(t)); }
 
   /* ---------- V2.3: local cache for downloaded lists (6h TTL) ----------
      The 90+ sanctions CSVs + 100+ PEP registers only change daily; caching
@@ -604,17 +646,17 @@
     var base = { code: list.code, label: list.label, authority: list.authority, jurisdiction: list.jurisdiction, loaded: false, count: 0, asOf: null };
     var got = await fetchText(OS_BASE + list.code + "/targets.simple.csv");
     if (!got || !got.text) return base;
-    var rows = parseCSV(got.text);
-    if (rows.length < 2) return base;
-    var h = rows[0].map(function (x) { return (x || "").toLowerCase().trim(); });
+    var h = null, ci, count = 0;
     function col() { for (var k = 0; k < arguments.length; k++) { var j = h.indexOf(arguments[k]); if (j > -1) return j; } return -1; }
-    var ci = { name: col("name", "caption"), alias: col("aliases", "alias"), schema: col("schema"),
-      prog: col("sanctions", "program_ids", "programs"), country: col("countries", "country") };
-    if (ci.name < 0) return base;
-    var count = 0;
-    for (var i = 1; i < rows.length; i++) {
-      var row = rows[i]; if (!row || ci.name >= row.length) continue;
-      var nm = (row[ci.name] || "").trim(); if (!nm) continue;
+    eachRow(got.text, function (row) {
+      if (!h) {
+        h = row.map(function (x) { return (x || "").toLowerCase().trim(); });
+        ci = { name: col("name", "caption"), alias: col("aliases", "alias"), schema: col("schema"),
+          prog: col("sanctions", "program_ids", "programs"), country: col("countries", "country") };
+        return;
+      }
+      if (ci.name < 0 || ci.name >= row.length) return;
+      var nm = (row[ci.name] || "").trim(); if (!nm) return;
       var prog = ci.prog > -1 ? (row[ci.prog] || "").trim() : "";
       var schema = ci.schema > -1 ? (row[ci.schema] || "").trim() : "";
       var country = ci.country > -1 ? (row[ci.country] || "").trim() : "";
@@ -623,7 +665,7 @@
         var als = row[ci.alias].split(";");
         for (var z = 0; z < als.length; z++) { var al = als[z].trim(); if (al && al.length > 1) addEntry(al, nm, list, prog, schema, country); }
       }
-    }
+    });
     base.loaded = count > 0; base.count = count;
     // asOf = when this list's file was published; lastChange = newest edit inside it.
     // A list can be fully current and still not have changed for years.
@@ -653,15 +695,75 @@
   // waits for them (it used to run at once against an empty index).
   var sanctionsJob = null;
   function ensureSanctions() {
-    if (!sanctionsJob) sanctionsJob = loadSanctions().then(function (m) {
+    if (!sanctionsJob) sanctionsJob = loadRemote().catch(loadSanctions).then(function (m) {
       if (!m.loaded) sanctionsJob = null;          // allow a retry on the next run
       return m;
     });
     return sanctionsJob;
   }
-  async function loadSanctions() {
+
+  /* ---------- matching on our own server (/api/screen) ----------
+     Saves the browser some 340 downloads (about 170 MB). Any failure there
+     switches this page to downloading the lists and matching locally. */
+  var remote = false, checked = new Map(), queue = [], CHUNK = 50;
+  async function screenApi(names) {
+    var r = await withTimeout(fetch("/api/screen", names ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ names: names }) } : undefined), 25000);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }
+  async function loadRemote() {
     sMeta.tried = true; sMeta.loading = true;
-    var pepJob = ensurePeps();                       // PEP registers load in parallel
+    var j = await screenApi();
+    sMeta = j.sanctions; pMeta = j.pep; remote = true;
+    return sMeta;
+  }
+  async function goLocal() {
+    if (remote) { remote = false; checked.clear(); sanctionsJob = loadSanctions(); }
+    await ensureSanctions();
+  }
+  async function flushQueue() {
+    var jobs = queue; queue = [];
+    var names = Array.from(new Set(jobs.map(function (j) { return j.name; })));
+    var next = 0, done = 0, failed = false, newer = false;
+    async function worker() {
+      while (next < names.length && !failed) {
+        var part = names.slice(next, next + CHUNK), got = null; next += CHUNK;
+        for (var t = 0; t < 2 && !got; t++) { try { got = await screenApi(part); } catch (e) { await sleep(800); } }
+        if (!got || got.results.length !== part.length) { failed = true; return; }
+        for (var k = 0; k < part.length; k++) checked.set(part[k], got.results[k]);
+        if (got.retrievedAt !== sMeta.retrievedAt) newer = true;
+        done += part.length;
+        if (names.length > CHUNK && window.Sources.onProgress) window.Sources.onProgress(done, names.length, "names");
+      }
+    }
+    if (remote) await Promise.all([worker(), worker(), worker()]);
+    if (failed) await goLocal();
+    // the server moved to a newer index: keep the as-of dates we show and log in step
+    else if (newer) { try { await loadRemote(); } catch (e) {} }
+    jobs.forEach(function (j) { j.done(remote ? checked.get(j.name) : matchLocal(j.name)); });
+  }
+  function matchLocal(name) { return { sanctions: sanctions(name), pep: pepLocalLookup(name) }; }
+  // names -> [{sanctions, pep}]. Calls made together share one request.
+  async function check(names, fresh) {
+    await ensureSanctions();
+    if (fresh) checked.clear();
+    return Promise.all(names.map(function (n) {
+      if (!remote) return matchLocal(n);
+      if (checked.has(n)) return checked.get(n);
+      return new Promise(function (done) {
+        if (!queue.length) setTimeout(flushQueue, 20);
+        queue.push({ name: n, done: done });
+      });
+    }));
+  }
+  async function checkSanctions(list) {               // for entities that may have no name
+    var res = await check(list.map(function (x) { return x || ""; }));
+    return res.map(function (r, i) { return list[i] ? r.sanctions : { status: "clear" }; });
+  }
+
+  async function loadSanctions(skipPeps) {
+    sMeta.tried = true; sMeta.loading = true;
+    var pepJob = skipPeps === true ? null : ensurePeps();   // PEP registers load in parallel
     var lists = null;
     try { lists = await discoverLists(); } catch (e) {}
     if (!lists || !lists.length) lists = SANCTION_LISTS;
@@ -712,22 +814,22 @@
     if (!sMeta.loaded) return { status: "unavailable", url: ofac };
     var q = norm(name);
     if (!q) return { status: "unavailable", url: ofac };
-    var e0 = exactMap.has(q) ? index[exactMap.get(q)] : null;
-    if (e0 && confirms(e0)) return applyTier({ status: "hit", list: e0.source, lists: e0.lists, authority: e0.authority, jurisdiction: e0.jurisdiction, program: e0.programs, score: 1, matchType: "exact", matched: e0.name, url: ofac, asOf: sMeta.asOf }, e0);
+    var e0 = sancStore.exact.has(q) ? sancStore.get(sancStore.exact.get(q)) : null;
+    if (e0 && confirms(e0)) return applyTier({ status: "hit", list: e0.source, lists: e0.lists, authority: e0.authority, jurisdiction: e0.jurisdiction, program: e0.programs.join("; "), score: 1, matchType: "exact", matched: e0.name, url: ofac, asOf: sMeta.asOf }, e0);
     // candidate recall: exact tokens + phonetic (soundex) tokens
     var cand = new Set(), toks = q.split(" ");
     for (var i = 0; i < toks.length; i++) {
-      var a = tokenMap.get(toks[i]); if (a) for (var k = 0; k < a.length; k++) cand.add(a[k]);
-      var sx = soundex(toks[i]); var b = sx ? phonMap.get(sx) : null;
+      var a = sancStore.token.get(toks[i]); if (a) for (var k = 0; k < a.length; k++) cand.add(a[k]);
+      var sx = soundex(toks[i]); var b = sx ? sancStore.phon.get(sx) : null;
       if (b) for (var m = 0; m < b.length; m++) cand.add(b[m]);
     }
     // Track the best sanctions-list entry on its own, so an exact hit on a debarment
     // list or a ship can never hide a slightly weaker hit on a real sanctions list.
-    var best = e0 ? { idx: exactMap.get(q), sc: 1, type: "exact" } : null, strong = null;
+    var best = e0 ? { idx: sancStore.exact.get(q), sc: 1, type: "exact" } : null, strong = null;
     cand.forEach(function (idx) {
-      var ex = nameScoreEx(q, index[idx].n), c = { idx: idx, sc: ex.score, type: ex.type };
+      var ex = nameScoreEx(q, sancStore.norm(idx)), c = { idx: idx, sc: ex.score, type: ex.type };
       if (!best || c.sc > best.sc) best = c;
-      if (c.sc >= 0.84 && (!strong || c.sc > strong.sc) && confirms(index[idx])) strong = c;
+      if (c.sc >= 0.84 && (!strong || c.sc > strong.sc) && confirms(sancStore.get(idx))) strong = c;
     });
     // GENERIC SINGLE-WORD GUARD (data-driven). When the query's only distinctive
     // word is one that appears across MANY sanctioned names (e.g. "global",
@@ -736,18 +838,18 @@
     // Star". A distinctive single word (e.g. "Rosneft", few index entries) is left
     // untouched, so genuine one-word entities still match.
     var qTok = q.split(" ").filter(function (t) { return t.length > 2; });
-    if (qTok.length === 1 && (tokenMap.get(qTok[0]) || []).length >= 30) {   // common word, not a full-name match
+    if (qTok.length === 1 && (sancStore.token.get(qTok[0]) || []).length >= 30) {   // common word, not a full-name match
       strong = null;                                     // an exact sanctions hit already returned above
-      if (best && index[best.idx].n !== q) best.sc *= 0.55;
+      if (best && sancStore.norm(best.idx) !== q) best.sc *= 0.55;
     }
     if (strong) best = strong;
     // threshold band: >=0.92 = match; 0.84–0.92 = possible (needs review)
     if (best && best.sc >= 0.84) {
-      var e = index[best.idx];
+      var e = sancStore.get(best.idx);
       return applyTier({
         status: best.sc >= 0.92 ? "hit" : "possible",
         list: e.source, lists: e.lists, authority: e.authority, jurisdiction: e.jurisdiction,
-        program: e.programs, score: best.sc, matchType: best.type,
+        program: e.programs.join("; "), score: best.sc, matchType: best.type,
         matched: e.name, matchedNorm: e.n, url: ofac, asOf: sMeta.asOf
       }, e);
     }
@@ -1057,9 +1159,8 @@
   //   4. Google News (political-office coverage — catch-net when 1–3 are clear)
   // Any single layer can flag; agreeing layers are shown as corroboration.
   async function pep(name) {
-    try { await ensurePeps(); } catch (e) {}
     var loc = null;
-    try { loc = pepLocalLookup(name); } catch (e) {}
+    try { loc = (await check([name]))[0].pep; } catch (e) {}
     var pair = await Promise.all([wikidataPep(name), wikipediaPep(name)]);
     var wd = pair[0], wiki = pair[1];
     var corr = [];
@@ -1079,7 +1180,7 @@
     }
     if (wiki && wiki.status === "hit") {
       return { status: "hit", position: wiki.position,
-        detail: "Source: Wikipedia \u2014 \u201c" + wiki.detail + "\u2026\u201d (not on downloaded PEP registers \u2014 confirm)",
+        detail: "Source: Wikipedia \u2014 \u201c" + wiki.detail + "\u2026\u201d (not on the PEP registers \u2014 confirm)",
         url: wiki.url };
     }
     if (wd && wd.status === "rca") return wd;
@@ -1162,19 +1263,20 @@
       if (!principals.length) return { status: "resolved", isCompany: true, officers: [], url: wdUrl, source: "Wikidata", count: 0 };
 
       var ents = await getEntities(principals.map(function (p) { return p.qid; }));
-      // sanctions (instant, local index) + light PEP (from claims) for every principal
+      // sanctions + light PEP (from claims) for every principal
       var officers = principals.map(function (p) {
         var e = ents[p.qid];
         var nm = labelOf(e) || "";
         var person = e ? isHuman(e) : true;
         return {
           name: nm, role: p.role, qid: p.qid, isPerson: person,
-          sanctions: nm ? sanctions(nm) : { status: "clear" },
+          sanctions: null,
           pep: person ? lightPep(e, "") : { status: "clear" },
           adverse: { status: "skip" },
           url: "https://www.wikidata.org/wiki/" + p.qid
         };
       }).filter(function (o) { return o.name; });
+      (await checkSanctions(officers.map(function (o) { return o.name; }))).forEach(function (s, i) { officers[i].sanctions = s; });
 
       // Adverse-media news for principals is NOT fetched here — it shares the
       // slow serialized news queue and would freeze the row. Principals are
@@ -1259,7 +1361,7 @@
       var rec = await gleifFind(name);
       if (!rec) return { status: "none" };
       var self = gleifEntity(rec);
-      self.sanctions = self.name ? sanctions(self.name) : { status: "clear" };
+      self.sanctions = (await checkSanctions([self.name]))[0];
       var dp = await gleifRelated(self.lei, "direct-parent");
       var up = await gleifRelated(self.lei, "ultimate-parent");
       var kids = await gleifRelated(self.lei, "direct-children");
@@ -1267,12 +1369,12 @@
       var related = [];
       function add(list, role) { list.forEach(function (x) { if (seen[x.lei]) return; seen[x.lei] = 1; if (related.length < 10) { x.relation = role; related.push(x); } }); }
       add(up, "Ultimate parent"); add(dp, "Direct parent"); add(kids, "Subsidiary");
-      // sanctions (instant, local index) for every related entity. Adverse-media
+      // sanctions for every related entity. Adverse-media
       // news is NOT fetched here — it is serialized + slow and would freeze the
       // whole row (e.g. CRISIL, which has real subsidiaries). Related entities
       // are marked "news not screened"; the entity's OWN adverse media still
       // streams in via the background enrichment in app.js.
-      related.forEach(function (x) { x.sanctions = x.name ? sanctions(x.name) : { status: "clear" }; x.adverse = { status: "skip" }; });
+      (await checkSanctions(related.map(function (x) { return x.name; }))).forEach(function (s, i) { related[i].sanctions = s; related[i].adverse = { status: "skip" }; });
       return { status: "resolved", self: self, related: related, url: "https://search.gleif.org/#/record/" + self.lei, source: "GLEIF / LEI" };
     } catch (err) {
       return { status: "unavailable", url: "https://search.gleif.org/#/search/simpleSearch?keyword=" + encodeURIComponent(name) };
@@ -1392,7 +1494,14 @@
     sanctionsMeta: function () { return sMeta; }, adverse: adverse, norm: norm,
     companyGraph: companyGraph, gleifGraph: gleifGraph, plannedLists: "90+",
     pepMeta: function () { return pMeta; }, ensurePeps: ensurePeps,
-    tierOf: tierOf, _test: { index: addEntry, setMeta: function (m) { sMeta = m; }, PEP_HINT: PEP_HINT, RISK_RE: RISK_RE, namesSubject: namesSubject },
+    tierOf: tierOf, _test: { index: addEntry, eachRow: eachRow, setMeta: function (m) { sMeta = m; }, PEP_HINT: PEP_HINT, RISK_RE: RISK_RE, namesSubject: namesSubject },
+    check: check,
+    // used by netlify/lib: build an index, and match against a prebuilt one
+    _engine: {
+      buildSanctions: function () { return loadSanctions(true); }, buildPeps: ensurePeps, match: matchLocal,
+      dump: function (kind) { return kind === "pep" ? { rows: pepIdx, token: pepToken, phon: pepPhon } : { rows: index, token: tokenMap, phon: phonMap }; },
+      mount: function (kind, store, meta) { if (kind === "pep") { pepStore = store; pMeta = meta; } else { sancStore = store; sMeta = meta; } }
+    },
     nameScoreEx: nameScoreEx, soundex: soundex, translit: translit
   };
 })();

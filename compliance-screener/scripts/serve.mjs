@@ -1,15 +1,30 @@
-// Local server: static files, /api/news and /lists/* behave as on Netlify,
-// with the same Content-Security-Policy. No dependencies. PORT=8888 by default.
+// Local server: static files, /api/* and /lists/* behave as on Netlify, with the
+// same Content-Security-Policy. PORT=8888 by default. The index is built on first
+// use (about a minute) and kept in .netlify/index; until then the page falls back.
 import http from "node:http";
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join, normalize, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import news from "../netlify/functions/news.mts";
+import { createHandler } from "../netlify/functions/screen.mts";
+import { build } from "../netlify/lib/snapshot.mts";
 
 const root = fileURLToPath(new URL("../public", import.meta.url));
 const toml = await readFile(new URL("../netlify.toml", import.meta.url), "utf8");
 const csp = toml.match(/Content-Security-Policy = "(.*)"/)[1];
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8" };
+const indexDir = fileURLToPath(new URL("../.netlify/index", import.meta.url));
+const building = {};
+const screen = createHandler(async (kind) => {
+  const file = join(indexDir, kind);
+  const age = Date.now() - (await stat(file).catch(() => ({ mtimeMs: 0 }))).mtimeMs;
+  if (age > 12 * 3600_000) {
+    building[kind] ??= (async () => { const b = await build(kind); await mkdir(indexDir, { recursive: true }); await writeFile(file, b); })()
+      .catch((e) => console.warn(e.message)).finally(() => { delete building[kind]; });
+    throw new Error(`building the ${kind} index`);
+  }
+  return { data: await readFile(file) };
+});
 const port = Number(process.env.PORT ?? 8888);
 
 http.createServer(async (req, res) => {
@@ -23,6 +38,10 @@ http.createServer(async (req, res) => {
       if (req.method !== "POST") { res.writeHead(405).end(); return; }
       const chunks = []; for await (const c of req) chunks.push(c);
       return await send(await news(new Request(url, { method: "POST", body: Buffer.concat(chunks) })));
+    }
+    if (url.pathname === "/api/screen") {
+      const chunks = []; for await (const c of req) chunks.push(c);
+      return await send(await screen(new Request(url, req.method === "POST" ? { method: "POST", body: Buffer.concat(chunks) } : {})));
     }
     if (url.pathname.startsWith("/lists/")) return await send(await fetch("https://data.opensanctions.org/datasets/latest/" + url.pathname.slice(7)));
     let file = join(root, normalize(decodeURIComponent(url.pathname)));

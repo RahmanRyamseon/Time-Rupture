@@ -198,10 +198,10 @@
     if (!r.reviewer) r.disposition = hasSignal(r) ? "pending" : "no_match";
   }
 
-  // Core screen: ONLY sanctions (local index, instant). PEP + ownership/GLEIF +
+  // Core screen: ONLY sanctions (answered in one batch). PEP + ownership/GLEIF +
   // adverse-media news all stream in the background so rows appear instantly.
   async function screenEntry(e) {
-    var sanc = window.Sources.sanctions(e.name);          // sync vs. loaded OFAC index (instant)
+    var sanc = (await window.Sources.check([e.name]))[0].sanctions;   // already fetched for the whole run
     var r = { name: e.name, type: e.type || "", pep: { status: "checking" }, sanctions: sanc, adverse: { status: "checking" }, company: null, gleif: null, running: true, id: Math.random().toString(36).slice(2) };
     r.reviewer = "";
     r.reviewedAt = null;
@@ -281,15 +281,15 @@
     var bar = document.querySelector("#progressBar > div");
     var txt = document.getElementById("progressText");
     bar.style.width = "4%";
-    txt.textContent = "Loading " + (window.Sources.plannedLists || 38) + " official sanctions lists & PEP registers (first run downloads them once; afterwards they load from the local cache in seconds)\u2026";
-    // live download progress → progress bar
-    window.Sources.onProgress = function (done, total) {
+    txt.textContent = "Checking against the official sanctions lists & PEP registers\u2026";
+    // names checked, or lists downloaded when the server index is unavailable
+    window.Sources.onProgress = function (done, total, what) {
       if (!total) return;
       bar.style.width = Math.max(4, Math.round(done / total * 92)) + "%";
-      txt.textContent = "Downloading official watchlists \u2014 " + done + " of " + total + " lists loaded\u2026";
+      txt.textContent = what === "names" ? "Checked " + done + " of " + total + " names\u2026" : "Downloading official watchlists \u2014 " + done + " of " + total + " lists loaded\u2026";
     };
 
-    await window.Sources.ensureSanctions();
+    await window.Sources.check(entries.map(function (e) { return e.name; }), true);
     window.Sources.onProgress = null;
     bar.style.width = "96%";
     refreshSourceUI();
