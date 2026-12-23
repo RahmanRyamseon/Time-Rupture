@@ -1,4 +1,4 @@
-// Rebuilds one index in the background (up to 15 minutes). Sanctions and PEPs run
+// Rebuilds one index in the background (up to 15 minutes). The three kinds run
 // as separate calls to fit in memory. The URL is public but harmless: a call does
 // nothing while the current index is recent, another build of it is running, or
 // one failed in the last 15 minutes.
@@ -6,7 +6,7 @@ import type { Kind } from "../lib/engine.mts";
 import { build } from "../lib/snapshot.mts";
 import { builtAt, lock, save, unlock } from "../lib/store.mts";
 
-const MIN_AGE_HOURS: Record<Kind, number> = { sanctions: 10, pep: 22 };
+const MIN_AGE_HOURS: Record<Kind, number> = { sanctions: 10, watch: 22, pep: 22 };
 
 export const createBuilder = (deps: { build: typeof build; builtAt: typeof builtAt; lock: typeof lock; save: typeof save; unlock: typeof unlock }) => async (req: Request) => {
   const kind = new URL(req.url).searchParams.get("kind") as Kind;

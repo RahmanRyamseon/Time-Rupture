@@ -14,3 +14,10 @@ window.SAMPLE_ROWS = [
   ["Greenfield Orchard Consulting", "Company"],
   ["Tessaly Quennerworth", "Person"]
 ];
+// FATF lists after the October 2026 plenary. They change in February, June and October:
+// https://www.fatf-gafi.org/en/countries/black-and-grey-lists.html
+window.FATF = {
+  asOf: "October 2026",
+  black: ["kp", "ir", "mm"],
+  grey: ["ao", "bo", "ba", "cm", "ht", "iq", "ke", "kw", "la", "lb", "np", "pg", "ss", "sy", "ve", "vn", "ye", "vg"]
+};

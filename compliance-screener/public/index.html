@@ -3,287 +3,206 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Compliance Screener: sanctions, PEP and adverse-media checks</title>
-<meta name="description" content="Screen people and companies against official sanctions lists, PEP registers, corporate ownership records and adverse media, using free live public sources." />
+<title>Compliance Screener: sanctions, PEP and watchlist search</title>
+<meta name="description" content="Search sanctions, politically exposed person, wanted, debarment and regulator lists by one word, or run a full check on a person or company. Free, no sign-in." />
 <meta property="og:title" content="Compliance Screener" />
-<meta property="og:description" content="Sanctions, PEP, ownership and adverse-media screening from free live public sources." />
-<meta name="theme-color" content="#1c2a3a" />
+<meta property="og:description" content="Search sanctions, PEP, wanted, debarment and regulator lists by one word. Free, no sign-in." />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="fonts.css" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="topbar">
-  <div class="brand">
-    <span class="mark"></span>
-    <div>
-      <h1>Compliance Screener <span style="font-family:var(--mono,monospace);font-size:11px;font-weight:600;letter-spacing:.06em;padding:2px 7px;border:1px solid currentColor;border-radius:999px;vertical-align:2px;opacity:.85">V2</span></h1>
-      <div class="sub">Sanctions · PEP · Adverse media · UBO — expanded coverage</div>
-    </div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#search"><span class="mark" aria-hidden="true"></span>Compliance Screener</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#search" data-nav="search">Search</a>
+      <a href="#check" data-nav="check">Full check</a>
+      <a href="#upload" data-nav="upload">Upload</a>
+      <a href="#history" data-nav="history">History</a>
+      <a href="#sources" data-nav="sources">Sources</a>
+    </nav>
+    <a class="live" id="livePill" href="#sources"><span class="dot"></span><span class="txt">Connecting…</span></a>
   </div>
-  <div class="spacer"></div>
-  <span class="live-pill" id="livePill"><span class="dot"></span><span class="txt">Free live sources</span></span>
-  <button class="icon-btn analyst-btn unset" id="analystBtn" title="The analyst on record for screenings">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-    <span id="analystLabel">Set analyst</span>
-  </button>
-  <button class="icon-btn" id="logBtn">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="16" y2="17"></line></svg>
-    Screening log
-  </button>
-  <button class="icon-btn" id="settingsBtn">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-    Data sources &amp; method
-  </button>
 </header>
 
-<div class="wrap">
+<main id="main" class="wrap" tabindex="-1">
 
-  <!-- ============ UPLOAD VIEW ============ -->
-  <section id="uploadView">
-    <div class="hero">
-      <h2>Screen names against sanctions, PEP &amp; adverse-media lists</h2>
-      <p>Upload a spreadsheet of people or companies. Get a clear risk table back — no setup, no coding.</p>
+  <!-- ============ SEARCH ============ -->
+  <section id="searchView" class="view">
+    <div class="intro" id="searchIntro">
+      <h1>Is this name on a list?</h1>
+      <p>One word is enough: a surname, part of a company name, a ship, or an ID number.</p>
     </div>
+    <form class="finder" id="findForm" role="search" autocomplete="off">
+      <div class="finder-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+        <input type="text" id="findInput" maxlength="100" placeholder="Try Rosneft" aria-label="Name, part of a name, or ID number" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" spellcheck="false" enterkeyhint="search" />
+        <button type="button" class="clear" id="findClear" aria-label="Clear search" hidden>&times;</button>
+        <button type="submit" class="btn">Search</button>
+      </div>
+      <ul class="suggest" id="suggest" role="listbox" aria-label="Suggestions" hidden></ul>
+      <fieldset class="modes">
+        <legend class="vh">How to match</legend>
+        <label><input type="radio" name="mode" value="smart" checked /><span>Any part, any spelling</span></label>
+        <label><input type="radio" name="mode" value="starts" /><span>Words starting with</span></label>
+        <label><input type="radio" name="mode" value="exact" /><span>Exact name</span></label>
+      </fieldset>
+    </form>
 
-    <div class="single-check">
-      <div class="single-label">Check one name instantly</div>
-      <div class="single-row">
-        <input type="text" id="singleName" placeholder="Type a person or company name…" aria-label="Person or company name" autocomplete="off" />
-        <button class="btn-primary" id="singleBtn">Screen</button>
+    <div id="searchHome">
+      <div class="recent" id="recentBox" hidden></div>
+      <h2 class="h-sec">What gets searched</h2>
+      <div class="cover" id="cover"></div>
+      <div class="ways">
+        <a href="#check"><strong>Full check on one name</strong><span>Lists, political links, company owners and news together, with a record you can export.</span></a>
+        <a href="#upload"><strong>Check a whole spreadsheet</strong><span>Upload Excel or CSV and get a sorted risk table back.</span></a>
       </div>
     </div>
 
-    <div class="or-divider"><span>or screen a whole list</span></div>
-
-    <div class="dropzone" id="dropzone">
-      <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display:none" />
-      <div class="up-ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+    <div id="searchResults" class="found" hidden>
+      <aside class="facets" id="facets" aria-label="Filters"></aside>
+      <div class="found-main">
+        <div class="found-head"><p id="foundCount" role="status"></p><button class="btn ghost" id="fullCheckBtn" type="button"></button></div>
+        <ol class="recs" id="recs"></ol>
+        <button class="btn ghost wide" id="moreBtn" type="button" hidden>Show more</button>
+        <p class="fine">A search shows what is on the lists. It does not clear anyone: run a full check before you decide.</p>
       </div>
-      <h3>Drop a file of names here</h3>
-      <p>Excel (.xlsx) or CSV — one column of people or company names to verify</p>
-      <div class="dz-row">
-        <button class="btn-primary" id="browseBtn">Choose file</button>
-        <span style="color:var(--muted-2);font-size:13px">or</span>
-        <button class="link-btn" id="sampleBtn">Download a sample file to test</button>
-      </div>
-      <div class="dz-hint">Names are screened live against free sources — <strong>90+ official sanctions &amp; watch lists</strong> (every list in the OpenSanctions consolidated sanctions collection: UN, EU &amp; member states, US, UK, the Gulf, Asia-Pacific, Africa, the Americas &amp; more, plus multilateral debarment lists), <strong>200+ PEP registers</strong> plus Wikidata, Wikipedia &amp; Google News (PEP), and adverse-media news. For companies, the owners, directors &amp; officers are pulled and screened too. Names are matched by this site's own server function, and PEP, ownership and news checks send them to the sources listed in our <a href="privacy.html">privacy notice</a>. The names you screen are not stored on a server.</div>
-    </div>
-
-    <div class="steps">
-      <div class="step"><div class="n">STEP 1</div><h4>Type or upload names</h4><p>One name, or a whole spreadsheet — that's all you provide.</p></div>
-      <div class="step"><div class="n">STEP 2</div><h4>Automatic live check</h4><p>The tool queries free sources itself: sanctions, PEP and adverse media.</p></div>
-      <div class="step"><div class="n">STEP 3</div><h4>Review &amp; export</h4><p>See a risk table, open any row for detail and sources, download results.</p></div>
-    </div>
-
-    <div class="disclaimer">
-      <strong>Please read:</strong> This is a screening aid that supports a human decision — not legal advice or an automated compliance verdict. Sanctions are screened against <strong>90+ live, timestamped official lists</strong> — every source list in the OpenSanctions consolidated sanctions collection (UN, EU &amp; member states, US, UK, Canada, Australia, Switzerland, the Gulf, Asia-Pacific, Africa, the Americas and more), plus multilateral debarment and wanted lists where published. PEP status is screened against 200+ PEP registers (via OpenSanctions), live Wikidata (including the RCA family/associate graph), Wikipedia profiles and Google News political coverage — news-only signals are always marked "verify". For company names, the owners, shareholders, directors and officers are retrieved from open data (Wikidata) and the parent/subsidiary chain from GLEIF (LEI), and each is screened in their own right, so the company inherits the risk of who controls it. Name matching is fuzzy/phonetic and produces both false positives (different people, same name) and false negatives — every "Possible" and "Match" must be confirmed by an analyst against the official record. PEP and ownership data come from open sources and may be incomplete. Each run is logged with a reference ID and the list versions screened; record a disposition for every alert before acting.
     </div>
   </section>
 
-  <!-- ============ PROGRESS VIEW ============ -->
-  <section id="progressView" style="display:none">
-    <div class="progress-wrap">
-      <h3>Screening your list…</h3>
-      <p id="progressText" role="status">Preparing…</p>
-      <div class="bar" id="progressBar"><div></div></div>
+  <!-- ============ FULL CHECK ============ -->
+  <section id="checkView" class="view" hidden>
+    <div class="intro"><h1>Full check</h1><p>Only the name is needed. A birth date or country helps rule out people who share it.</p></div>
+    <form class="panel form" id="checkForm" autocomplete="off">
+      <div class="field grow"><label for="ckName">Name</label><input type="text" id="ckName" maxlength="200" required placeholder="Person or company" /></div>
+      <div class="row3">
+        <div class="field"><label for="ckType">Type</label>
+          <select id="ckType"><option value="">Not sure</option><option value="Person">Person</option><option value="Company">Company</option></select></div>
+        <div class="field"><label for="ckDob">Birth date or year</label><input type="text" id="ckDob" inputmode="numeric" maxlength="10" placeholder="1975 or 1975-03-21" /></div>
+        <div class="field"><label for="ckCountry">Country</label><select id="ckCountry"><option value="">Any</option></select></div>
+      </div>
+      <div id="optHome1"></div>
+      <button class="btn big" type="submit">Run full check</button>
+    </form>
+  </section>
+
+  <!-- ============ UPLOAD ============ -->
+  <section id="uploadView" class="view" hidden>
+    <div class="intro"><h1>Check a list of names</h1><p>One column of names is enough. Columns called type, birth date and country are used if present.</p></div>
+    <div class="panel">
+      <div class="drop" id="dropzone">
+        <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden />
+        <strong>Drop an Excel or CSV file here</strong>
+        <div><button class="btn" id="browseBtn" type="button">Choose file</button></div>
+        <button class="link" id="sampleBtn" type="button">Download a sample file</button>
+      </div>
+      <div class="field"><label for="pasteBox">Or paste names, one per line</label><textarea id="pasteBox" rows="5" placeholder="Rosneft&#10;Viktor Bout&#10;Siemens AG"></textarea></div>
+      <div id="optHome2"></div>
+      <button class="btn big" id="pasteBtn" type="button">Check pasted names</button>
     </div>
   </section>
 
-  <!-- ============ RESULTS VIEW ============ -->
-  <section id="resultsView" style="display:none">
-    <div id="sourceBanner" class="src-banner"></div>
-    <div class="results-head">
-      <div>
-        <h2>Screening results</h2>
-        <div class="run-meta" id="runMeta"></div>
-        <div class="file-name">Source: <span id="fileNameLabel"></span></div>
-      </div>
-      <div class="head-actions">
-        <button class="icon-btn" id="exportCsvBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          CSV
-        </button>
-        <button class="icon-btn" id="exportXlsxBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          Audit record (Excel)
-        </button>
-        <button class="icon-btn" id="newBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-          New screening
-        </button>
+  <!-- ============ PROGRESS ============ -->
+  <section id="progressView" class="view" hidden>
+    <div class="panel progress"><h1>Checking the lists</h1><p id="progressText" role="status">Preparing…</p><div class="bar" id="progressBar"><div></div></div></div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section id="resultsView" class="view" hidden>
+    <div class="res-head">
+      <div><h1>Results</h1><p class="run-meta" id="runMeta"></p></div>
+      <div class="acts">
+        <button class="btn ghost" id="exportCsvBtn" type="button">CSV</button>
+        <button class="btn ghost" id="exportXlsxBtn" type="button">Excel record</button>
+        <button class="btn" id="newBtn" type="button">New check</button>
       </div>
     </div>
-
-    <div class="cards">
-      <div class="card clickable active" id="cardTotal"><div class="label">Total screened</div><div class="num" id="statTotal">0</div></div>
-      <div class="card clickable high" id="cardHigh"><div class="label"><span class="swatch" style="background:var(--high-ink)"></span>High risk</div><div class="num" id="statHigh">0</div></div>
-      <div class="card clickable med" id="cardMed"><div class="label"><span class="swatch" style="background:var(--med-ink)"></span>Medium risk</div><div class="num" id="statMed">0</div></div>
-      <div class="card clickable" id="cardReview"><div class="label"><span class="swatch" style="background:var(--accent)"></span>Needs review</div><div class="num" id="statReview">0</div></div>
-      <div class="card clickable low" id="cardLow"><div class="label"><span class="swatch" style="background:var(--low-ink)"></span>Low risk</div><div class="num" id="statLow">0</div></div>
+    <div id="sourceBanner" class="notice" hidden></div>
+    <div class="tally" id="tally" role="group" aria-label="Filter by risk">
+      <button type="button" data-risk="all"><b id="statTotal">0</b>All</button>
+      <button type="button" data-risk="High" class="high"><b id="statHigh">0</b>High risk</button>
+      <button type="button" data-risk="Review" class="review"><b id="statReview">0</b>Needs review</button>
+      <button type="button" data-risk="Medium" class="med"><b id="statMed">0</b>Medium</button>
+      <button type="button" data-risk="Low" class="low"><b id="statLow">0</b>Low</button>
     </div>
-
-    <div class="toolbar">
-      <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="text" id="searchInput" placeholder="Search names…" aria-label="Search names" />
-      </div>
-      <select class="filter" id="riskFilter" aria-label="Filter by risk">
-        <option value="all">All risk levels</option>
-        <option value="High">High risk only</option>
-        <option value="Medium">Medium risk only</option>
-        <option value="Review">Needs review only</option>
-        <option value="Low">Low risk only</option>
-      </select>
-      <span style="font-size:13px;color:var(--muted);font-family:var(--mono)" id="resultCount"></span>
-    </div>
-
+    <div class="tools"><input type="text" id="searchInput" placeholder="Filter these results" aria-label="Filter these results" /><span id="resultCount" class="fine"></span></div>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th class="col-type">Type</th>
-            <th>Sanctions</th>
-            <th>PEP</th>
-            <th>Adverse media</th>
-            <th class="col-conf">Confidence</th>
-            <th>Overall risk</th>
-            <th class="col-disp">Disposition</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Name</th><th>Overall</th><th>Sanctions</th><th>Watchlists</th><th>PEP</th><th>News</th><th>Best match</th><th>Decision</th></tr></thead>
         <tbody id="resultsBody"></tbody>
       </table>
     </div>
-
-    <p style="text-align:center;margin-top:18px">
-      <button class="link-btn" id="sampleBtn2">Download the sample test file</button>
-    </p>
   </section>
 
-</div>
+  <!-- ============ HISTORY ============ -->
+  <section id="historyView" class="view" hidden>
+    <div class="res-head">
+      <div><h1>History</h1><p>Every full check run in this browser. <span id="logCount"></span></p></div>
+      <div class="acts"><button class="btn ghost danger" id="clearLogBtn" type="button">Clear</button><button class="btn" id="exportLogBtn" type="button">Download all (Excel)</button></div>
+    </div>
+    <div id="logBody"></div>
+  </section>
 
-<!-- ============ FOOTER ============ -->
-<footer class="site-footer">
-  <span class="foot-note">Screens live against free public sources · supports a human decision, not a compliance verdict</span>
-  <span class="foot-links"><a href="guide.html">Automation guide</a> · <a href="privacy.html">Privacy</a></span>
-  <span class="visitor-pill" id="visitorPill" title="Total visits to this site">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-    <span class="vp-num" id="visitorCount">—</span>
-    <span class="vp-label">visits</span>
-  </span>
+  <!-- ============ SOURCES ============ -->
+  <section id="sourcesView" class="view" hidden>
+    <div class="intro"><h1>Sources</h1><p id="srcSummary">Loading the lists…</p></div>
+    <div class="tools"><input type="text" id="srcFilter" placeholder="Filter by list, authority or country" aria-label="Filter lists" /><select id="srcGroup" aria-label="Kind of list"></select><span class="fine" id="srcCount"></span></div>
+    <div class="table-wrap"><table class="src-table"><thead><tr><th>List</th><th>Kind</th><th>Published by</th><th class="num">Records</th></tr></thead><tbody id="srcBody"></tbody></table></div>
+
+    <div class="prose">
+      <h2>Checked live in a full check</h2>
+      <ul>
+        <li><strong>Political links:</strong> <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> offices held, family and associates up to two steps away, then <a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a> and news.</li>
+        <li><strong>Company owners and officers:</strong> Wikidata and the <a href="https://www.gleif.org/" target="_blank" rel="noopener">GLEIF</a> company register (LEI). Each owner, officer, parent and subsidiary found is checked too.</li>
+        <li id="recordSources"><strong>News:</strong> Google News, or GDELT if it does not answer.</li>
+      </ul>
+      <h2>How a name is matched</h2>
+      <p>Spelling differences, sound-alikes, word order and non-Latin scripts are all compared. 92% and above is a match. 84 to 92% is "possible" and needs a person to look. You can move that lower limit in the check options.</p>
+      <p>Names found only on counter-sanctions, wanted, debarment or regulator lists are always "possible", because those lists hold many common names. A birth date that differs from the listed one lowers a match to "possible"; it never clears it.</p>
+      <p>If the UN, US OFAC, EU or UK list is missing, no name is marked clear.</p>
+      <h2>Limits</h2>
+      <p>This tool supports a human decision and is not legal advice. Open data misses many private-company owners and family links, so "nothing found" is not a guarantee. The list data comes from <a href="https://www.opensanctions.org/" target="_blank" rel="noopener">OpenSanctions</a> and is free for non-commercial use; commercial use needs <a href="https://www.opensanctions.org/licensing/" target="_blank" rel="noopener">their licence</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Supports a human decision. Not legal advice.</span>
+  <span><a href="guide.html">Automation guide</a> <a href="privacy.html">Privacy</a> <span class="visitor-pill" id="visitorPill"><span id="visitorCount"></span> visits</span></span>
 </footer>
 
-<!-- ============ DRAWER ============ -->
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
-<aside class="drawer" id="drawer">
-  <div class="drawer-head">
-    <div>
-      <h3 id="drawerName">—</h3>
-      <div class="meta" id="drawerMeta"></div>
+<!-- shared by the full check and upload forms -->
+<template id="optTpl">
+  <details class="opts">
+    <summary>Options</summary>
+    <div class="opts-in">
+      <div class="field"><label>How close must a name be?
+        <select data-opt="min"><option value="0.92">Close matches only (92% and up)</option><option value="0.84" selected>Normal (84% and up)</option><option value="0.7">Wide, more false alarms (70% and up)</option></select></label></div>
+      <fieldset><legend>Also check</legend>
+        <label class="tick"><input type="checkbox" data-opt="pep" checked /> Political links (Wikidata, Wikipedia)</label>
+        <label class="tick"><input type="checkbox" data-opt="own" checked /> Company owners and officers</label>
+        <label class="tick"><input type="checkbox" data-opt="news" checked /> Negative news</label>
+      </fieldset>
+      <p class="fine">Sanctions, watchlists and PEP registers are always checked.</p>
     </div>
-    <button class="x-btn" id="drawerClose" aria-label="Close details">&times;</button>
-  </div>
+  </details>
+</template>
+
+<div class="backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerName" inert>
+  <div class="drawer-head"><div><h2 id="drawerName"></h2><p id="drawerMeta"></p></div><button class="x" id="drawerClose" type="button" aria-label="Close details">&times;</button></div>
   <div class="drawer-body" id="drawerBody"></div>
 </aside>
 
-<!-- ============ INFO MODAL ============ -->
-<div class="modal-backdrop" id="settingsModal">
-  <div class="modal" style="width:600px">
-    <div class="modal-head">
-      <h3>Data sources &amp; method</h3>
-      <p>You provide names — the tool checks authoritative, free public sources live, by itself, and records the list version it screened against.</p>
-    </div>
-    <div class="modal-body">
-      <div class="src-block">
-        <div class="src-h">Sanctions <span class="src-count">90+ lists · live · timestamped</span></div>
-        <p class="src-links">The tool reads the public <a href="https://www.opensanctions.org/datasets/" target="_blank" rel="noopener">OpenSanctions data catalog</a> twice a day and screens against <strong>every name-based source list in the Consolidated Sanctions collection — 90+ official lists</strong> — each pulled free (no key) as a daily-updated feed from the OpenSanctions data CDN. Coverage spans the <strong>UN Security Council</strong>; the <strong>EU</strong> and its member states; the <strong>UK</strong> (OFSI/FCDO); the <strong>US</strong> across OFAC, BIS, State, DHS and DoD; <strong>Canada, Australia, New Zealand, Switzerland, Japan</strong>; the <strong>Gulf &amp; Middle East</strong>; <strong>Asia-Pacific, Africa, Latin America</strong> and more — plus multilateral <strong>debarment and wanted lists</strong> (e.g. World Bank, regional development banks) where published. New lists added by OpenSanctions are picked up automatically. Every match keeps its provenance — which list(s) and authority designated it — and each list's own publication date is captured as its <strong>as-of</strong> stamp and recorded on every screening reference. Lists that fail to download are reported, never silently dropped; a curated set is the built-in fallback if the catalog is unreachable. If the UN, OFAC, EU or UK list is missing, no name is marked clear.</p>
-        <p class="src-links"><strong>Not every list is equal.</strong> A name found only on <em>counter-sanctions</em> lists (such as China or Iran) or on <em>debarment, trading-suspension and wanted</em> lists is flagged "Possible" for review, never as a confirmed sanctions match. Retired lists, such as the UK's former OFSI list (closed 28 January 2026, now the single UK Sanctions List), are excluded.</p>
-      </div>
-      <div class="src-block">
-        <div class="src-h">Corporate ownership &amp; control — UBO <span class="src-count">live · 2 sources</span></div>
-        <p class="src-links">When a <strong>company</strong> is screened, the tool maps who owns and controls it from two free, open sources and screens every party found:</p>
-        <p class="src-links"><strong>1. Natural-person owners &amp; officers — <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>:</strong> owners / shareholders, parent organisation, founders, CEO/COO, chairperson, board members and directors. Each person is screened for sanctions, PEP status and adverse media.</p>
-        <p class="src-links"><strong>2. Corporate ownership chain — <a href="https://www.gleif.org/" target="_blank" rel="noopener">GLEIF / LEI</a>:</strong> the official Legal Entity Identifier record resolves the company’s <strong>direct parent, ultimate parent and subsidiaries</strong> (legal entities), each screened for sanctions and adverse media. GLEIF is free, open and keyless.</p>
-        <p class="src-links">The company inherits the highest risk found among its principals, so a clean company with a <em>sanctioned owner</em>, a <em>PEP director</em> or a <em>sanctioned parent</em> is escalated and flagged. <strong>Coverage limit:</strong> Wikidata is incomplete for private firms and GLEIF carries corporate ownership only (not natural-person beneficial owners) — for a legally reliable UBO check, pair this with a corporate registry or a licensed KYB/UBO source.</p>
-      </div>
-      <div class="src-block">
-        <div class="src-h">Name matching <span class="src-count">fuzzy</span></div>
-        <p class="src-links">Not exact string match. A layered matcher handles real-world name variation: <strong>Levenshtein edit-distance</strong> for typos/OCR noise, a <strong>transliteration fold</strong> for romanisation variants (Mohammed / Muhammad / Mohamad), and <strong>Soundex phonetic</strong> codes for sound-alikes (Rahman / Rehman). Names in Arabic, Cyrillic, Chinese and other scripts are matched against the original-script names on the lists. Scoring is token-based and order-independent. A score of <strong>≥ 92% auto-confirms a match</strong>; <strong>84–92% is flagged "Possible"</strong> for human review; below that is cleared. Every match shows its confidence score and the method used.</p>
-      </div>
-      <div class="src-block">
-        <div class="src-h">PEP &amp; RCA <span class="src-count">4 sources · live</span></div>
-        <p class="src-links">PEP status is screened against <strong>four free sources, layered</strong> — any one can flag a name, and agreeing sources are shown as corroboration:</p>
-        <p class="src-links"><strong>1. National PEP registers:</strong> 200+ PEP lists — parliament &amp; government registers, CIA World Leaders and more — are refreshed daily from the free <a href="https://www.opensanctions.org/datasets/peps/" target="_blank" rel="noopener">OpenSanctions PEP collection</a> and indexed with the same fuzzy matcher used for sanctions.</p>
-        <p class="src-links"><strong>2. Live <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>:</strong> checks whether the name holds or held political office, and shows the position. It also screens for <strong>RCAs (Relatives &amp; Close Associates)</strong>: it walks the family/associate graph <strong>two relationship steps deep</strong> (spouse, parent, child, sibling, grandparent, grandchild, aunt/uncle, niece/nephew, in-laws, business associates) and flags the person <em>"PEP-linked"</em> when a relation holds office. Under FATF guidance, RCAs warrant the same enhanced due diligence as the PEP.</p>
-        <p class="src-links"><strong>3. Live <a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a>:</strong> the person's profile description and lead paragraph are scanned for public-office language (minister, senator, ambassador, head of state…) — catching office-holders whose registers or Wikidata records are incomplete. The <strong>full article body</strong> (lead + early-life / personal-life / family sections) is also scanned for <strong>RCA ties stated in prose</strong> — e.g. "her grandfather, a former Chief Minister" — catching family links to PEPs that Wikidata's structured graph doesn't record. Prose-derived ties are always marked "per Wikipedia — verify".</p>
-        <p class="src-links"><strong>4. Live <a href="https://news.google.com/" target="_blank" rel="noopener">Google News</a>:</strong> when sources 1–3 are all clear, recent news coverage is scanned for political-office context as a catch-net. News alone is <em>indicative, not an identity match</em> — it requires 2+ corroborating headlines and is always flagged as "Possible PEP — verify". <strong>Coverage limit:</strong> open data is incomplete for many people and family ties, so a "no match" is not a guarantee — a licensed PEP database is needed for full RCA assurance.</p>
-      </div>
-      <div class="src-block">
-        <div class="src-h">Adverse / negative media <span class="src-count">live</span></div>
-        <p class="src-links">Live <a href="https://news.google.com/" target="_blank" rel="noopener">Google News</a> — recent headlines are scanned for adverse terms (allegations, arrests, fraud, lawsuits, sanctions, jail). A headline counts only if it also names the subject; the rest are shown for review. GDELT is the fallback. Requests go through this site's own server function, not a public relay. Every name also gets a 1-click pre-filtered news search.</p>
-      </div>
-      <div class="src-block">
-        <div class="src-h">Audit trail <span class="src-count">recorded</span></div>
-        <p class="src-links">Every screening run is recorded with a <strong>reference ID</strong>, the analyst who ran it, start/finish timestamps, the sanctions list version, the result and confidence per name, and the analyst's <strong>disposition</strong> (confirm / escalate / false positive / clear). Open <em>Screening log</em> to review and export the full record as a defensible audit file.</p>
-      </div>
-      <p class="src-links" style="margin:4px 2px 0"><em>Uses OpenSanctions free bulk data, which is available without a key for non-commercial use; commercial deployments require an OpenSanctions data licence.</em></p>
-    </div>
-    <div class="modal-foot">
-      <button class="btn-primary" id="settingsClose">Done</button>
-    </div>
-  </div>
-</div>
-
-<!-- ============ ANALYST IDENTITY MODAL ============ -->
-<div class="modal-backdrop" id="identityModal">
-  <div class="modal" style="width:440px">
-    <div class="modal-head">
-      <h3>Analyst on record</h3>
-      <p>AML screening must be attributable. Enter the name (or ID) of the analyst running these checks — it is written to every screening reference and disposition.</p>
-    </div>
-    <div class="modal-body">
-      <div class="field">
-        <label for="analystInput">Analyst name or ID</label>
-        <input type="text" id="analystInput" placeholder="e.g. J. Okafor · Compliance Ops" autocomplete="off" />
-        <div class="help">Stored only in this browser. Used to attribute screenings and review decisions in the audit log.</div>
-      </div>
-    </div>
-    <div class="modal-foot">
-      <button class="link-btn" id="identityCancel">Cancel</button>
-      <button class="btn-primary" id="identitySave">Save</button>
-    </div>
-  </div>
-</div>
-
-<!-- ============ SCREENING LOG MODAL ============ -->
-<div class="modal-backdrop" id="logModal">
-  <div class="modal log-modal" style="width:680px">
-    <div class="modal-head">
-      <div class="log-head-row">
-        <div>
-          <h3>Screening log</h3>
-          <p>Every run, with reference ID, analyst, list version and disposition status. <span id="logCount"></span></p>
-        </div>
-        <button class="x-btn" id="logClose" aria-label="Close log">&times;</button>
-      </div>
-    </div>
-    <div class="modal-body log-body-wrap">
-      <div id="logBody"></div>
-    </div>
-    <div class="modal-foot log-foot">
-      <button class="link-btn danger" id="clearLogBtn">Clear log</button>
-      <button class="btn-primary" id="exportLogBtn">Download full audit log (Excel)</button>
-    </div>
-  </div>
-</div>
-
-<script src="vendor/xlsx.full.min.js"></script>
-<script src="data.js"></script>
-<script src="sources.js"></script>
-<script src="app.js"></script>
-<script src="visitors.js"></script>
+<script src="vendor/xlsx.full.min.js" defer></script>
+<script src="data.js" defer></script>
+<script src="sources.js" defer></script>
+<script src="app.js" defer></script>
+<script src="visitors.js" defer></script>
 </body>
 </html>

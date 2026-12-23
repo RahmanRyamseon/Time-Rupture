@@ -39,7 +39,7 @@ http.createServer(async (req, res) => {
       const chunks = []; for await (const c of req) chunks.push(c);
       return await send(await news(new Request(url, { method: "POST", body: Buffer.concat(chunks) })));
     }
-    if (url.pathname === "/api/screen") {
+    if (url.pathname === "/api/screen" || url.pathname === "/api/search") {
       const chunks = []; for await (const c of req) chunks.push(c);
       return await send(await screen(new Request(url, req.method === "POST" ? { method: "POST", body: Buffer.concat(chunks) } : {})));
     }

@@ -11,8 +11,9 @@ Lives in `compliance-screener/`; read its README first. `npm start` serves it on
 ## Screening in chat
 1. Take the lists from `https://data.opensanctions.org/datasets/latest/<code>/targets.simple.csv`. Codes and authorities are in `SANCTION_LISTS` in `compliance-screener/public/sources.js`. Always include `un_sc_sanctions`, `us_ofac_sdn`, `eu_fsf` and `gb_fcdo_sanctions`.
 2. Compare name and aliases (keep the original script), then date of birth, nationality and entity type.
-3. PEP: Wikidata position held (P39). Ownership: GLEIF `https://api.gleif.org/api/v1/lei-records?filter[fulltext]=<name>`; screen parents and subsidiaries too.
-4. Adverse media: news search for the quoted name with fraud, laundering, bribery, corruption, sanctions.
+3. Wanted, debarment, regulator and ship lists: `POST /api/search` with `{"q":"<one word or name>"}` on the running app covers them all.
+4. PEP: Wikidata position held (P39). Ownership: GLEIF `https://api.gleif.org/api/v1/lei-records?filter[fulltext]=<name>`; screen parents and subsidiaries too.
+5. Adverse media: news search for the quoted name with fraud, laundering, bribery, corruption, sanctions.
 
 Report per name: risk (High = sanctions match; Review = possible match; Medium = PEP or adverse media; Low = clear), lists with authority, matched alias, links, time of screening.
 

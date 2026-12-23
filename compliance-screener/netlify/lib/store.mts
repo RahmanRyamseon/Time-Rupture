@@ -1,12 +1,16 @@
 import type { Kind } from "./engine.mts";
+import { FORMAT } from "./snapshot.mts";
 
 // Site-wide, so the index outlives a deploy.
 const store = async () => (await import("@netlify/blobs")).getStore("screening-index");
 
 export const save = async (kind: Kind, data: Buffer) =>
-  void (await (await store()).set(kind, new Blob([new Uint8Array(data)]), { metadata: { builtAt: Date.now() } }));
-export const builtAt = async (kind: Kind): Promise<number> =>
-  Number((await (await store()).getMetadata(kind))?.metadata.builtAt ?? 0);
+  void (await (await store()).set(kind, new Blob([new Uint8Array(data)]), { metadata: { builtAt: Date.now(), format: FORMAT } }));
+// 0 when there is none, or when it was packed by an older version of this code
+export const builtAt = async (kind: Kind): Promise<number> => {
+  const meta = (await (await store()).getMetadata(kind))?.metadata;
+  return meta?.format === FORMAT ? Number(meta.builtAt) : 0;
+};
 // One build of a kind at a time. A build that failed or was killed keeps its lock
 // for 15 minutes, the longest a background function may run.
 export async function lock(kind: Kind): Promise<boolean> {

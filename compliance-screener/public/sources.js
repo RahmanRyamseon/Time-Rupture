@@ -26,7 +26,10 @@
       .replace(/\b(ltd|llc|inc|co|corp|corporation|company|limited|plc|gmbh|sa|ag|jsc|oao|fze|dmcc|pjsc|the|and)\b/g, "")
       .replace(/[^\p{L}\p{N} ]/gu, " ").replace(/\s+/g, " ").trim();
   }
-  function withTimeout(p, ms) { return Promise.race([p, new Promise(function (_, r) { setTimeout(function () { r(new Error("timeout")); }, ms); })]); }
+  function withTimeout(p, ms) {
+    var t, late = new Promise(function (_, r) { t = setTimeout(function () { r(new Error("timeout")); }, ms); });
+    return Promise.race([p, late]).finally(function () { clearTimeout(t); });
+  }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
   // fetch JSON with retry + backoff (resilient to rate-limited bursts)
@@ -164,6 +167,8 @@
     // 3-word person — is a weak, ambiguous overlap, not an identity match. One word in
     // common with a name carrying two-plus other distinct words can't reach the band.
     if (mc <= 1 && (ct.length - mc) >= 2) coverage *= 0.5;
+    // One word against a longer name, alike only by sound: "Siemens" is not "Alan Simmons".
+    if (qt.length === 1 && ct.length > 1 && viaLit === 0) coverage *= 0.9;
     // Defence-in-depth: a match carried ENTIRELY by phonetic/fuzzy tokens (no
     // single literally-anchored token) against a candidate far longer than the
     // query is the signature of a skeleton-collision false positive. Require a
@@ -332,6 +337,41 @@
   var curatedByCode = {};
   SANCTION_LISTS.forEach(function (l) { curatedByCode[l.code] = l; });
 
+  // What kind of list it is, for grouping and filtering. Collections come from the catalog.
+  var GROUP_ORDER = ["wanted", "debarment", "maritime", "regulatory", "enforcement", "crime", "special_interest"];
+  function groupOf(code, byName) {
+    if (COUNTER_LISTS.indexOf(code) > -1) return "counter";
+    if (tierOf(code) === "sanctions" && members(byName, "sanctions").indexOf(code) > -1) return "sanctions";
+    for (var i = 0; i < GROUP_ORDER.length; i++) if (members(byName, GROUP_ORDER[i]).indexOf(code) > -1) return GROUP_ORDER[i] === "enforcement" ? "regulatory" : GROUP_ORDER[i];
+    return tierOf(code) === "sanctions" ? "sanctions" : "special_interest";
+  }
+  function members(byName, name) { var c = byName[name]; return (c && (c.datasets || c.scopes || c.children)) || []; }
+  // Every other risk list in the catalog: wanted, debarment, regulators, maritime...
+  // Left out: US state health exclusions (the federal HHS list carries them) and lists of
+  // crypto wallets, which hold no names.
+  var WATCH_SKIP = /^us_[a-z]{2}_med_exclusions$|^ransomwhere$|_crypto$/;
+  function discoverWatch(byName) {
+    var seen = {}, out = [];
+    members(byName, "sanctions").concat(members(byName, "peps"), EXTRA_WATCHLISTS, RETIRED_LISTS).forEach(function (n) { seen[n] = 1; });
+    GROUP_ORDER.forEach(function (g) {
+      members(byName, g).forEach(function (n) {
+        var d = byName[n];
+        if (seen[n] || !d || d.type === "collection" || WATCH_SKIP.test(n) || !d.target_count || !dsCsvSize(d) || dsCsvSize(d) > MAX_CSV_BYTES) return;
+        seen[n] = 1; out.push(defFromCatalog(n, d, byName));
+      });
+    });
+    return out;
+  }
+  async function buildWatch() {
+    var cat = await fetchCatalog(); if (!cat) throw new Error("The list catalog did not load");
+    var lists = discoverWatch(catalogByName(cat)), res = await loadAllLists(lists, watchIndex);
+    var ok = res.filter(function (r) { return r.loaded; });
+    wMeta = { loaded: ok.length > 0, count: watchIndex.rows.length, designations: ok.reduce(function (n, r) { return n + r.count; }, 0),
+      lists: ok.map(function (r) { return { code: r.code, label: r.label, authority: r.authority, jurisdiction: r.jurisdiction, group: r.group, count: r.count, asOf: r.asOf }; }).sort(function (a, b) { return b.count - a.count; }),
+      failed: res.filter(function (r) { return !r.loaded; }).map(function (r) { return r.label; }), retrievedAt: Date.now() };
+    return wMeta;
+  }
+
   var catalogCache = null;
   async function fetchCatalog() {
     if (catalogCache) return catalogCache;
@@ -341,10 +381,10 @@
     return null;
   }
   function catalogByName(cat) { var m = {}; (cat.datasets || []).forEach(function (d) { if (d && d.name) m[d.name] = d; }); return m; }
-  function defFromCatalog(name, d) {
+  function defFromCatalog(name, d, byName) {
     var cur = curatedByCode[name];
     return {
-      code: name,
+      code: name, group: groupOf(name, byName || {}),
       updatedAt: d ? Date.parse(d.updated_at || d.last_export || "") || null : null,
       lastChange: d ? Date.parse(d.last_change || "") || null : null,
       label: (cur && cur.label) || (d && d.title) || name,
@@ -371,20 +411,20 @@
         if (/_isin|securit|crypto/.test(n)) return;                 // securities/crypto IDs, not names
         if (dsCount(d) > MAX_LIST_TARGETS) return;
         if (dsCsvSize(d) > MAX_CSV_BYTES) return;
-        out.push(defFromCatalog(n, d));
+        out.push(defFromCatalog(n, d, byName));
       });
       return out.length >= 25 ? out : null;   // sanity floor before trusting discovery
     } catch (e) { return null; }
   }
-  var PARALLEL = typeof document === "undefined" ? 2 : 6;   // the server build has little memory
+  var PARALLEL = typeof document === "undefined" ? 3 : 6;   // the server build has little memory
   // bounded-concurrency loader — 100+ lists must not all fire at once
-  async function loadAllLists(lists) {
+  async function loadAllLists(lists, into) {
     var results = new Array(lists.length), next = 0;
     progAdd(lists.length);
     async function worker() {
       while (next < lists.length) {
         var i = next++;
-        try { results[i] = await loadList(lists[i]); if (!results[i].loaded) { await sleep(1500); results[i] = await loadList(lists[i]); } }
+        try { results[i] = await loadList(lists[i], into); if (!results[i].loaded) { await sleep(1500); results[i] = await loadList(lists[i], into); } }
         catch (e) { results[i] = { code: lists[i].code, label: lists[i].label, authority: lists[i].authority, jurisdiction: lists[i].jurisdiction, loaded: false, count: 0, asOf: null }; }
         progTick();
       }
@@ -392,6 +432,66 @@
     var pool = []; for (var w = 0; w < PARALLEL; w++) pool.push(worker());
     await Promise.all(pool);
     return results;
+  }
+
+  /* ---------- one index per kind: sanctions, watch (other risk lists), pep ----------
+     Rows are names and aliases, deduped by normalized name. `eid`, `dob` and `country`
+     hold every distinct value seen for that name, joined by ";". `undated` marks a name
+     that at least one record carries without a birth date. */
+  var SERVER = typeof document === "undefined";
+  // Postings per word. A capped word loses candidates, so the server keeps far more.
+  var TOKEN_CAP = SERVER ? 8000 : 1200, PHON_CAP = SERVER ? 4000 : 1000;
+  function makeIndex() {
+    var rows = [], exact = new Map(), token = new Map(), phon = new Map();
+    return { rows: rows, exact: exact, token: token, phon: phon,
+      norm: function (i) { return rows[i].n; }, get: function (i) { return rows[i]; },
+      // positions of names containing `word`; `start` = only where a word begins with it
+      scan: function (word, start, max) {
+        var out = [];
+        for (var i = 0; i < rows.length && out.length < max; i++) {
+          var n = rows[i].n, at = n.indexOf(word);
+          while (start && at > 0 && n[at - 1] !== " ") at = n.indexOf(word, at + 1);
+          if (at > -1) out.push(i);
+        }
+        return out;
+      },
+      scanIds: function (id, max) {
+        var out = [];
+        for (var i = 0; i < rows.length && out.length < max; i++) if (rows[i].ids && rows[i].ids.toUpperCase().indexOf(id) > -1) out.push(i);
+        return out;
+      } };
+  }
+  function addWord(ix, n, i) {
+    var toks = n.split(" ");
+    for (var k = 0; k < toks.length; k++) {
+      var t = toks[k]; if (t.length < 3) continue;
+      var a = ix.token.get(t); if (!a) { a = []; ix.token.set(own(t), a); }
+      if (a.length < TOKEN_CAP && a[a.length - 1] !== i) a.push(i);
+      var sx = soundex(t); if (sx) { var b = ix.phon.get(sx); if (!b) { b = []; ix.phon.set(sx, b); } if (b.length < PHON_CAP && b[b.length - 1] !== i) b.push(i); }
+    }
+  }
+  function union(have, more, max) {                    // ";"-joined sets
+    if (!more || have === more) return have;
+    var set = have ? have.split(";") : [];
+    more.split(";").forEach(function (v) { v = v.trim(); if (v && set.indexOf(v) < 0 && set.length < max) set.push(v); });
+    return shared(set.join(";"));
+  }
+  function addFacts(ent, x) {
+    if (!x) return;
+    ent.eid = union(ent.eid || "", x.id, 6);
+    ent.dob = union(ent.dob || "", x.dob, 12);
+    if (!x.dob) ent.undated = 1;
+    if (x.ids) ent.ids = union(ent.ids || "", x.ids, 12);
+    if (x.addr && !ent.addr) ent.addr = own(x.addr.slice(0, 160));
+  }
+  function candidates(store, toks) {
+    var cand = new Set();
+    for (var i = 0; i < toks.length; i++) {
+      var a = store.token.get(toks[i]); if (a) for (var k = 0; k < a.length; k++) cand.add(a[k]);
+      var sx = soundex(toks[i]); var b = sx ? store.phon.get(sx) : null;
+      if (b) for (var m = 0; m < b.length; m++) cand.add(b[m]);
+    }
+    return cand;
   }
 
   /* ============================================================
@@ -406,53 +506,47 @@
      excluded — it is the Wikidata-derived bulk file, too large to
      download; we query Wikidata live instead.
      ============================================================ */
-  var pepIdx = [], pepExact = new Map(), pepToken = new Map(), pepPhon = new Map();
+  var pepIndex = makeIndex(), pepIdx = pepIndex.rows, pepExact = pepIndex.exact;
   var pMeta = { loaded: false, tried: false, count: 0, lists: [] };
   // What the matcher reads. The server swaps in a compact prebuilt one (_engine.mount).
-  var pepStore = { norm: function (i) { return pepIdx[i].n; }, get: function (i) { return pepIdx[i]; }, exact: pepExact, token: pepToken, phon: pepPhon };
+  var pepStore = pepIndex;
   var PEP_FALLBACK = [
     { code: "us_cia_world_leaders", label: "CIA World Leaders", authority: "US CIA", jurisdiction: "Global" },
     { code: "everypolitician", label: "EveryPolitician", authority: "mySociety", jurisdiction: "Global" }
   ];
-  function addPepEntry(rawName, display, list, country) {
+  function addPepEntry(rawName, display, list, country, facts) {
     var n = norm(rawName); if (!n || (n.length < 4 && /^[a-z0-9 ]+$/.test(n))) return;
     if (pepExact.has(n)) {
       var ent = pepIdx[pepExact.get(n)];
       if (ent.lists.indexOf(list.label) < 0 && ent.lists.length < 6) ent.lists.push(list.label);
-      if (country && !ent.country) ent.country = shared(country);
+      ent.country = union(ent.country, country, 8); addFacts(ent, facts);
       return;
     }
-    var i = pepIdx.length;
-    pepIdx.push({ n: n, name: shared(display), lists: [list.label], country: shared(country || "") });
-    pepExact.set(n, i);
-    var toks = n.split(" ");
-    for (var k = 0; k < toks.length; k++) {
-      var t = toks[k]; if (t.length < 3) continue;
-      var a = pepToken.get(t); if (!a) { a = []; pepToken.set(t, a); }
-      if (a.length < 900) a.push(i);
-      var sx = soundex(t); if (sx) { var b = pepPhon.get(sx); if (!b) { b = []; pepPhon.set(sx, b); } if (b.length < 700) b.push(i); }
-    }
+    var i = pepIdx.length, row = { n: n, name: shared(display), lists: [list.label], country: shared(country || "") };
+    addFacts(row, facts); pepIdx.push(row);
+    pepExact.set(n, i); addWord(pepIndex, n, i);
   }
   async function loadPepList(list) {
-    var base = { code: list.code, label: list.label, loaded: false, count: 0 };
+    var base = { code: list.code, label: list.label, authority: list.authority, jurisdiction: list.jurisdiction, loaded: false, count: 0 };
     var got = await fetchText(OS_BASE + list.code + "/targets.simple.csv");
     if (!got || !got.text) return base;
-    var h = null, iName, iAlias, iCountry, iSchema, count = 0;
+    var h = null, iName, iAlias, iCountry, iSchema, iId, iDob, count = 0;
     function col() { for (var k = 0; k < arguments.length; k++) { var j = h.indexOf(arguments[k]); if (j > -1) return j; } return -1; }
     eachRow(got.text, function (row) {
       if (!h) {
         h = row.map(function (x) { return (x || "").toLowerCase().trim(); });
-        iName = col("name", "caption"); iAlias = col("aliases", "alias"); iCountry = col("countries", "country"); iSchema = col("schema");
+        iName = col("name", "caption"); iAlias = col("aliases", "alias"); iCountry = col("countries", "country"); iSchema = col("schema"); iId = col("id"); iDob = col("birth_date");
         return;
       }
       if (iName < 0 || iName >= row.length) return;
       if (iSchema > -1 && row[iSchema] && row[iSchema] !== "Person") return;   // PEPs are natural persons
       var nm = (row[iName] || "").trim(); if (!nm) return;
       var country = iCountry > -1 ? (row[iCountry] || "").trim() : "";
-      addPepEntry(nm, nm, list, country); count++;
+      var facts = { id: iId > -1 ? row[iId] : "", dob: iDob > -1 ? row[iDob] : "" };
+      addPepEntry(nm, nm, list, country, facts); count++;
       if (iAlias > -1 && row[iAlias]) {
         var als = row[iAlias].split(";");
-        for (var z = 0; z < als.length; z++) { var al = als[z].trim(); if (al.length > 3) addPepEntry(al, nm, list, country); }
+        for (var z = 0; z < als.length; z++) { var al = als[z].trim(); if (al.length > 3) addPepEntry(al, nm, list, country, facts); }
       }
     });
     base.loaded = count > 0; base.count = count;
@@ -470,7 +564,7 @@
         if (n === "wd_peps") return;                        // bulk Wikidata PEPs — queried live instead
         if (dsCount(d) > 60000) return;
         if (dsCsvSize(d) > 15 * 1024 * 1024) return;
-        out.push({ code: n, label: (d.title || n), authority: (d.publisher && d.publisher.name) || "", jurisdiction: (d.publisher && (d.publisher.country_label || d.publisher.country)) || "" });
+        out.push({ code: n, group: "pep", label: (d.title || n), authority: (d.publisher && d.publisher.name) || "", jurisdiction: (d.publisher && (d.publisher.country_label || d.publisher.country)) || "" });
       });
       return out.length >= 3 ? out : null;
     } catch (e) { return null; }
@@ -488,7 +582,7 @@
       try { await Promise.all([w(), w(), w(), w()]); } catch (e) {}
       var ok = (res || []).filter(function (r) { return r && r.loaded; });
       pMeta = { loaded: pepIdx.length > 0, tried: true, count: pepIdx.length,
-        lists: ok.map(function (r) { return { code: r.code, label: r.label, count: r.count }; }).sort(function (a, b) { return b.count - a.count; }) };
+        lists: ok.map(function (r) { return { code: r.code, label: r.label, authority: r.authority, jurisdiction: r.jurisdiction, group: "pep", count: r.count }; }).sort(function (a, b) { return b.count - a.count; }) };
       return pMeta;
     })();
     return pepJobPromise;
@@ -496,31 +590,24 @@
   // Local PEP-list lookup — same layered fuzzy matcher as sanctions. Strict:
   // person names are noisy, so single-word queries only match exactly and the
   // fuzzy floor is the auto-confirm band (>= 0.92).
-  function pepLocalLookup(name) {
+  function pepLocalLookup(name, min) {
     if (!pMeta.loaded) return null;
     var q = norm(name); if (!q) return null;
-    if (pepStore.exact.has(q)) { var e0 = pepStore.get(pepStore.exact.get(q)); return { score: 1, matched: e0.name, lists: e0.lists, country: e0.country }; }
+    if (pepStore.exact.has(q)) { var e0 = pepStore.get(pepStore.exact.get(q)); return { score: 1, matched: e0.name, lists: e0.lists, country: e0.country, dob: e0.dob || "", undated: !!e0.undated, eid: e0.eid || "" }; }
     var toks = q.split(" ").filter(function (t) { return t.length > 1; });
     if (toks.length < 2) return null;
-    var cand = new Set();
-    for (var i = 0; i < toks.length; i++) {
-      var a = pepStore.token.get(toks[i]); if (a) for (var k = 0; k < a.length; k++) cand.add(a[k]);
-      var sx = soundex(toks[i]); var b = sx ? pepStore.phon.get(sx) : null;
-      if (b) for (var m = 0; m < b.length; m++) cand.add(b[m]);
-    }
+    var cand = candidates(pepStore, toks);
     var best = null;
     cand.forEach(function (ix) { var sc = nameScore(q, pepStore.norm(ix)); if (!best || sc > best.score) best = { score: sc, ix: ix }; });
-    if (!best || best.score < 0.92) return null;
+    if (!best || best.score < Math.max(0.92, min || 0)) return null;
     var e = pepStore.get(best.ix);
-    return { score: best.score, matched: e.name, lists: e.lists, country: e.country };
+    return { score: best.score, matched: e.name, lists: e.lists, country: e.country, dob: e.dob || "", undated: !!e.undated, eid: e.eid || "" };
   }
 
-  var index = [];                 // {n, name, source, lists[], listCodes[], authority, jurisdiction, programs[], type, country}
-  var exactMap = new Map();       // normalized name -> index position (also the dedup key)
-  var tokenMap = new Map();       // exact token -> entry indices
-  var phonMap = new Map();        // soundex token -> entry indices (phonetic recall)
-  var sancStore = { norm: function (i) { return index[i].n; }, get: function (i) { return index[i]; }, exact: exactMap, token: tokenMap, phon: phonMap };
+  var sancIndex = makeIndex(), watchIndex = makeIndex();   // rows: {n, name, source, lists[], listCodes[], authority, jurisdiction, programs[], type, country, eid, dob, undated, ids, addr}
+  var sancStore = sancIndex, watchStore = watchIndex;
   var sMeta = { loaded: false, count: 0, asOf: null, source: null, tried: false, loading: false, lists: [], retrievedAt: null };
+  var wMeta = { loaded: false, count: 0, lists: [], retrievedAt: null };
 
   // Add a name (primary or alias) under a given list. Entries are DEDUPED by
   // normalized name: when the same name appears across lists, we keep one entry
@@ -529,27 +616,21 @@
   // Every alias of an entity carries the same name and program text: keep one copy of each.
   var texts = new Map();
   function shared(t) { var v = texts.get(t); if (v === undefined) { v = own(t); texts.set(v, v); } return v; }
-  function addEntry(rawName, display, list, program, schema, country) {
+  function addEntry(rawName, display, list, program, schema, country, facts, into) {
+    var ix = into || sancIndex, index = ix.rows, exactMap = ix.exact;
     var n = norm(rawName); if (!n || n.length < 2) return;
     if (exactMap.has(n)) {
       var ent = index[exactMap.get(n)];
       if (isCraft(ent) && schema && schema !== ent.type) { ent.type = schema; ent.name = shared(display); }   // a person or firm outranks a ship of the same name
       if (ent.listCodes.indexOf(list.code) < 0) { ent.listCodes.push(list.code); ent.lists.push(list.label); }
       if (program && !ent.programs.some(function (p) { return p.indexOf(program) > -1; })) ent.programs.push(shared(program));
-      if (country && !ent.country) ent.country = shared(country);
+      ent.country = union(ent.country, country, 8); addFacts(ent, facts);
       return;
     }
-    var i = index.length;
-    index.push({ n: n, name: shared(display), source: list.label, lists: [list.label], listCodes: [list.code],
-      authority: list.authority, jurisdiction: list.jurisdiction, programs: program ? [shared(program)] : [], type: schema || "", country: shared(country || "") });
-    exactMap.set(n, i);
-    var toks = n.split(" ");
-    for (var k = 0; k < toks.length; k++) {
-      var t = toks[k]; if (t.length < 3) continue;
-      var a = tokenMap.get(t); if (!a) { a = []; tokenMap.set(t, a); }
-      if (a.length < 1200) a.push(i);
-      var sx = soundex(t); if (sx) { var b = phonMap.get(sx); if (!b) { b = []; phonMap.set(sx, b); } if (b.length < 1000) b.push(i); }
-    }
+    var i = index.length, row = { n: n, name: shared(display), source: list.label, lists: [list.label], listCodes: [list.code],
+      authority: list.authority, jurisdiction: list.jurisdiction, programs: program ? [shared(program)] : [], type: schema || "", country: shared(country || "") };
+    addFacts(row, facts); index.push(row);
+    exactMap.set(n, i); addWord(ix, n, i);
   }
 
   // RFC-4180-ish CSV parser: handles quoted fields, escaped "" quotes, and
@@ -642,8 +723,8 @@
   }
 
   // Download + parse one list's simplified CSV into the shared index.
-  async function loadList(list) {
-    var base = { code: list.code, label: list.label, authority: list.authority, jurisdiction: list.jurisdiction, loaded: false, count: 0, asOf: null };
+  async function loadList(list, into) {
+    var base = { code: list.code, label: list.label, authority: list.authority, jurisdiction: list.jurisdiction, group: list.group, loaded: false, count: 0, asOf: null };
     var got = await fetchText(OS_BASE + list.code + "/targets.simple.csv");
     if (!got || !got.text) return base;
     var h = null, ci, count = 0;
@@ -652,7 +733,7 @@
       if (!h) {
         h = row.map(function (x) { return (x || "").toLowerCase().trim(); });
         ci = { name: col("name", "caption"), alias: col("aliases", "alias"), schema: col("schema"),
-          prog: col("sanctions", "program_ids", "programs"), country: col("countries", "country") };
+          prog: col("sanctions", "program_ids", "programs"), country: col("countries", "country"), id: col("id"), dob: col("birth_date"), ids: col("identifiers"), addr: col("addresses") };
         return;
       }
       if (ci.name < 0 || ci.name >= row.length) return;
@@ -660,10 +741,13 @@
       var prog = ci.prog > -1 ? (row[ci.prog] || "").trim() : "";
       var schema = ci.schema > -1 ? (row[ci.schema] || "").trim() : "";
       var country = ci.country > -1 ? (row[ci.country] || "").trim() : "";
-      addEntry(nm, nm, list, prog, schema, country); count++;
+      var get = function (c) { return c > -1 ? (row[c] || "").trim() : ""; };
+      var facts = { id: get(ci.id), dob: get(ci.dob) };
+      // identifiers and address sit on the main name only; an alias finds them there
+      addEntry(nm, nm, list, prog, schema, country, { id: facts.id, dob: facts.dob, ids: get(ci.ids), addr: get(ci.addr) }, into); count++;
       if (ci.alias > -1 && row[ci.alias]) {
         var als = row[ci.alias].split(";");
-        for (var z = 0; z < als.length; z++) { var al = als[z].trim(); if (al && al.length > 1) addEntry(al, nm, list, prog, schema, country); }
+        for (var z = 0; z < als.length; z++) { var al = als[z].trim(); if (al && al.length > 1) addEntry(al, nm, list, prog, schema, country, facts, into); }
       }
     });
     base.loaded = count > 0; base.count = count;
@@ -705,9 +789,9 @@
   /* ---------- matching on our own server (/api/screen) ----------
      Saves the browser some 340 downloads (about 170 MB). Any failure there
      switches this page to downloading the lists and matching locally. */
-  var remote = false, checked = new Map(), queue = [], CHUNK = 50;
-  async function screenApi(names) {
-    var r = await withTimeout(fetch("/api/screen", names ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ names: names }) } : undefined), 25000);
+  var remote = false, checked = new Map(), queue = [], CHUNK = 20;
+  async function screenApi(names, min) {
+    var r = await withTimeout(fetch("/api/screen", names ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ names: names, min: min }) } : undefined), 25000);
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
   }
@@ -715,24 +799,27 @@
     sMeta.tried = true; sMeta.loading = true;
     var j = await screenApi();
     if (!j.sanctions || !j.pep) throw new Error("Unexpected answer");
-    sMeta = j.sanctions; pMeta = j.pep; remote = true;
+    sMeta = j.sanctions; pMeta = j.pep; if (j.watch) wMeta = j.watch; remote = true;
     return sMeta;
   }
   async function goLocal() {
     if (remote) { remote = false; checked.clear(); sanctionsJob = loadSanctions(); }
     await ensureSanctions();
   }
+  // The whole queue is one run, so it has one strictness; a lookup with another waits its turn.
   async function flushQueue() {
-    var jobs = queue; queue = [];
+    var min = queue[0].min, jobs = queue.filter(function (j) { return j.min === min; });
+    queue = queue.filter(function (j) { return j.min !== min; });
+    if (queue.length) setTimeout(flushQueue, 20);
     var names = Array.from(new Set(jobs.map(function (j) { return j.name; })));
     var todo = names, next = 0, done = 0, failed = false, stamps = new Map();
     function stamp(s, p) { return s + "/" + p; }
     async function worker() {
       while (next < todo.length && !failed) {
         var part = todo.slice(next, next + CHUNK), got = null; next += CHUNK;
-        for (var t = 0; t < 2 && !got; t++) { try { got = await screenApi(part); } catch (e) { await sleep(800); } }
+        for (var t = 0; t < 2 && !got; t++) { try { got = await screenApi(part, min); } catch (e) { await sleep(800); } }
         if (!got || !got.results || got.results.length !== part.length) { failed = true; return; }
-        for (var k = 0; k < part.length; k++) { checked.set(part[k], got.results[k]); stamps.set(part[k], stamp(got.retrievedAt, got.pepRetrievedAt)); }
+        for (var k = 0; k < part.length; k++) { checked.set(min + "|" + part[k], got.results[k]); stamps.set(part[k], stamp(got.retrievedAt, got.pepRetrievedAt)); }
         done += part.length;
         if (todo.length > CHUNK && window.Sources.onProgress) window.Sources.onProgress(done, todo.length, "names");
       }
@@ -747,19 +834,19 @@
       todo = names.filter(function (n) { return stamps.get(n) !== stamp(sMeta.retrievedAt, pMeta.retrievedAt); });
     }
     if (failed) await goLocal();
-    jobs.forEach(function (j) { j.done(remote ? checked.get(j.name) : matchLocal(j.name)); });
+    jobs.forEach(function (j) { j.done(remote ? checked.get(j.min + "|" + j.name) : matchLocal(j.name, j.min)); });
   }
-  function matchLocal(name) { return { sanctions: sanctions(name), pep: pepLocalLookup(name) }; }
-  // names -> [{sanctions, pep}]. Calls made together share one request.
-  async function check(names, fresh) {
+  function matchLocal(name, min) { return { sanctions: sanctions(name, min), watch: watch(name, min), pep: pepLocalLookup(name, min) }; }
+  // names -> [{sanctions, watch, pep}]. Calls made together share one request.
+  async function check(names, fresh, min) {
     await ensureSanctions();
     if (fresh) checked.clear();
     return Promise.all(names.map(function (n) {
-      if (!remote) return matchLocal(n);
-      if (checked.has(n)) return checked.get(n);
+      if (!remote) return matchLocal(n, min);
+      if (checked.has(min + "|" + n)) return checked.get(min + "|" + n);
       return new Promise(function (done) {
         if (!queue.length) setTimeout(flushQueue, 20);
-        queue.push({ name: n, done: done });
+        queue.push({ name: n, min: min, done: done });
       });
     }));
   }
@@ -786,12 +873,12 @@
     var maxAsOf = 0, totalDesig = 0;
     ok.forEach(function (r) { totalDesig += r.count; if (r.asOf && r.asOf > maxAsOf) maxAsOf = r.asOf; });
     var loadedLists = ok.map(function (r) {
-      return { lastChange: r.lastChange || null, label: r.label, code: r.code, authority: r.authority, jurisdiction: r.jurisdiction, count: r.count, asOf: r.asOf };
+      return { lastChange: r.lastChange || null, label: r.label, code: r.code, authority: r.authority, jurisdiction: r.jurisdiction, group: r.group, count: r.count, asOf: r.asOf };
     }).sort(function (a, b) { return b.count - a.count; });
     var failed = (results || []).filter(function (r) { return r && !r.loaded; }).map(function (r) { return r.label; });
     sMeta = {
-      loaded: index.length > 0,
-      count: index.length,               // unique names+aliases indexed
+      loaded: sancIndex.rows.length > 0,
+      count: sancIndex.rows.length,               // unique names+aliases indexed
       designations: totalDesig,          // distinct list designations loaded
       asOf: maxAsOf || null,
       source: "OpenSanctions \u00b7 " + loadedLists.length + " official list" + (loadedLists.length === 1 ? "" : "s"),
@@ -808,6 +895,7 @@
   // Downgrade a hit found only on counter-sanctions / debarment lists to "possible".
   function applyTier(res, e) {
     var tiers = e.listCodes.map(tierOf);
+    res.listCodes = e.listCodes; Object.assign(res, factsOf(e));
     res.tier = tiers.indexOf("sanctions") > -1 ? "sanctions" : (tiers.indexOf("counter") > -1 ? "counter" : "watch");
     if (isCraft(e)) res.tier = "craft";
     if (res.tier !== "sanctions") res.status = "possible";
@@ -816,27 +904,26 @@
   // Ships and aircraft carry everyday names ("APPLE"), so sharing one is not an identity match.
   function isCraft(e) { return e.type === "Vessel" || e.type === "Airplane"; }
   function confirms(e) { return !isCraft(e) && e.listCodes.some(function (c) { return tierOf(c) === "sanctions"; }); }
-  function sanctions(name) {
+  // `min` moves the review floor (0.84 by default). 0.92 and above is always a match.
+  function sanctions(name, min) {
+    var floor = min || 0.84;
     var ofac = "https://www.opensanctions.org/search/?q=" + encodeURIComponent(name);
     if (!sMeta.loaded) return { status: "unavailable", url: ofac };
     var q = norm(name);
     if (!q) return { status: "unavailable", url: ofac };
     var e0 = sancStore.exact.has(q) ? sancStore.get(sancStore.exact.get(q)) : null;
-    if (e0 && confirms(e0)) return applyTier({ status: "hit", list: e0.source, lists: e0.lists, authority: e0.authority, jurisdiction: e0.jurisdiction, program: e0.programs.join("; "), score: 1, matchType: "exact", matched: e0.name, url: ofac, asOf: sMeta.asOf }, e0);
+    if (e0 && confirms(e0)) return applyTier({ status: "hit", list: e0.source, lists: e0.lists, authority: e0.authority, jurisdiction: e0.jurisdiction, program: e0.programs.join("; "), score: 1, matchType: "exact", matched: e0.name, url: ofac, asOf: sMeta.asOf, others: others(sancStore, near(sancStore, q, floor), e0) }, e0);
     // candidate recall: exact tokens + phonetic (soundex) tokens
-    var cand = new Set(), toks = q.split(" ");
-    for (var i = 0; i < toks.length; i++) {
-      var a = sancStore.token.get(toks[i]); if (a) for (var k = 0; k < a.length; k++) cand.add(a[k]);
-      var sx = soundex(toks[i]); var b = sx ? sancStore.phon.get(sx) : null;
-      if (b) for (var m = 0; m < b.length; m++) cand.add(b[m]);
-    }
+    var cand = candidates(sancStore, q.split(" "));
     // Track the best sanctions-list entry on its own, so an exact hit on a debarment
     // list or a ship can never hide a slightly weaker hit on a real sanctions list.
+    var close = [];
     var best = e0 ? { idx: sancStore.exact.get(q), sc: 1, type: "exact" } : null, strong = null;
     cand.forEach(function (idx) {
       var ex = nameScoreEx(q, sancStore.norm(idx)), c = { idx: idx, sc: ex.score, type: ex.type };
+      if (c.sc >= floor) close.push([c.sc, idx]);
       if (!best || c.sc > best.sc) best = c;
-      if (c.sc >= 0.84 && (!strong || c.sc > strong.sc) && confirms(sancStore.get(idx))) strong = c;
+      if (c.sc >= floor && (!strong || c.sc > strong.sc) && confirms(sancStore.get(idx))) strong = c;
     });
     // GENERIC SINGLE-WORD GUARD (data-driven). When the query's only distinctive
     // word is one that appears across MANY sanctioned names (e.g. "global",
@@ -850,19 +937,163 @@
       if (best && sancStore.norm(best.idx) !== q) best.sc *= 0.55;
     }
     if (strong) best = strong;
-    // threshold band: >=0.92 = match; 0.84–0.92 = possible (needs review)
-    if (best && best.sc >= 0.84) {
+    // threshold band: >=0.92 = match; floor–0.92 = possible (needs review)
+    if (best && best.sc >= floor) {
       var e = sancStore.get(best.idx);
       return applyTier({
         status: best.sc >= 0.92 ? "hit" : "possible",
         list: e.source, lists: e.lists, authority: e.authority, jurisdiction: e.jurisdiction,
         program: e.programs.join("; "), score: best.sc, matchType: best.type,
-        matched: e.name, matchedNorm: e.n, url: ofac, asOf: sMeta.asOf
+        matched: e.name, matchedNorm: e.n, url: ofac, asOf: sMeta.asOf, others: qTok.length > 1 ? others(sancStore, close, e) : []
       }, e);
     }
     // Fail closed: without the UN, OFAC, EU and UK lists a miss proves nothing.
     if (sMeta.coreMissing && sMeta.coreMissing.length) return { status: "unavailable", url: ofac, asOf: sMeta.asOf, missing: sMeta.coreMissing };
     return { status: "clear", url: ofac, asOf: sMeta.asOf };
+  }
+
+  function factsOf(e) { return { type: e.type || "", country: e.country || "", dob: e.dob || "", undated: !!e.undated, eid: e.eid || "" }; }
+  // Other records whose name also reaches the floor: the best score alone can be a namesake.
+  function near(store, q, floor) {
+    var toks = q.split(" "), out = [];
+    if (toks.length > 1) candidates(store, toks).forEach(function (ix) { var sc = nameScore(q, store.norm(ix)); if (sc >= floor) out.push([sc, ix]); });
+    return out;
+  }
+  function others(store, out, chosen) {
+    var seen = {}; seen[chosen.name] = 1;
+    out.sort(function (a, b) { return b[0] - a[0]; });
+    var res = [];
+    for (var i = 0; i < out.length && i < 60 && res.length < 8; i++) {
+      var e = store.get(out[i][1]); if (seen[e.name]) continue; seen[e.name] = 1;
+      res.push(Object.assign({ name: e.name, score: out[i][0], lists: e.lists }, factsOf(e)));
+    }
+    return res;
+  }
+  // Other risk lists: wanted, debarment, regulators... Mostly common personal names, so
+  // like PEPs one word must match exactly and the floor is 92%. Never more than "possible".
+  function watch(name, min) {
+    if (!wMeta.loaded) return { status: "unavailable" };
+    var q = norm(name); if (!q) return { status: "unavailable" };
+    var floor = Math.max(0.92, min || 0), toks = q.split(" ").filter(function (t) { return t.length > 1; });
+    var ix = watchStore.exact.get(q), best = ix === undefined ? null : { sc: 1, ix: ix, type: "exact" }, close = [];
+    if (toks.length > 1) candidates(watchStore, toks).forEach(function (i) {
+      var ex = nameScoreEx(q, watchStore.norm(i)); if (ex.score < floor) return;
+      close.push([ex.score, i]);
+      if (!best || ex.score > best.sc) best = { sc: ex.score, ix: i, type: ex.type };
+    });
+    if (!best) return { status: "clear", asOf: wMeta.retrievedAt };
+    var e = watchStore.get(best.ix);
+    return Object.assign({ status: "possible", tier: isCraft(e) ? "craft" : "watch", list: e.source, lists: e.lists, listCodes: e.listCodes, authority: e.authority, jurisdiction: e.jurisdiction,
+      program: e.programs.join("; "), score: best.sc, matchType: best.type, matched: e.name, asOf: wMeta.retrievedAt, others: others(watchStore, close, e) }, factsOf(e));
+  }
+
+  /* ---------- search: browse the lists by one word, part of a name or an ID ----------
+     A search shows what is on the lists; it is not a screening decision.
+     mode: "smart" (words, parts of words and similar spellings), "starts", "exact". */
+  var MAX_ROWS = 6000;
+  function typeBucket(t) {
+    if (t === "Person") return "person";
+    if (t === "Vessel" || t === "Airplane") return "craft";
+    return /^(Company|Organization|LegalEntity|PublicBody)$/.test(t) ? "company" : "other";
+  }
+  function groupMap() {
+    var m = {};
+    [sMeta, wMeta].forEach(function (x) { (x.lists || []).forEach(function (l) { m[l.code] = l.group || (tierOf(l.code) === "watch" ? "special_interest" : tierOf(l.code)); }); });
+    return m;
+  }
+  function rankRow(words, q, n, mode) {
+    if (n === q) return [100, "exact"];
+    var toks = n.split(" "), whole = 0, start = 0;
+    for (var i = 0; i < words.length; i++) {
+      if (toks.indexOf(words[i]) > -1) { whole++; start++; }
+      else if (toks.some(function (t) { return t.indexOf(words[i]) === 0; })) start++;
+      else if (mode === "starts" || n.indexOf(words[i]) < 0) return null;
+    }
+    if (mode === "exact") return whole === words.length && toks.length === words.length ? [98, "exact"] : null;
+    var extra = Math.min(6, Math.max(0, toks.length - words.length - 2));
+    if (whole === words.length) return [92 - extra, "word"];
+    return start === words.length ? [80 - extra, "start"] : [55 - extra, "part"];
+  }
+  function similarRow(qt, n) {                        // every word of the search has a near spelling
+    var toks = n.split(" ").filter(function (t) { return t.length > 1; }).map(tok), sum = 0;
+    for (var i = 0; i < qt.length; i++) {
+      var b = 0, near = 0;
+      for (var j = 0; j < toks.length; j++) { var p = pairScore(qt[i], toks[j]); if (p >= 0.8) { b = Math.max(b, p); near = Math.max(near, sim(qt[i].l, toks[j].l)); } }
+      if (b < 0.8) return 0;
+      sum += b * 0.7 + near * 0.3;                   // sound decides if it counts, spelling decides the order
+    }
+    return sum / qt.length;
+  }
+  function search(o) {
+    if (!sMeta.loaded) throw new Error("The lists are not loaded");
+    var raw = (o.q || "").toString().trim(), q = norm(raw), mode = o.mode || "smart", words = q.split(" ").filter(Boolean);
+    var idq = /\d/.test(raw) && /^[\p{L}\p{N}\-\/. ]{5,40}$/u.test(raw) ? raw.toUpperCase() : "";
+    var found = new Map(), groups = groupMap(), capped = false;
+    if (q.length < 2 && !/[^\x00-\x7f]/.test(q) && !idq) return { total: 0, capped: false, facets: {}, results: [], tooShort: true };
+    var qt = words.map(tok), anchor = words.slice().sort(function (a, b) { return b.length - a.length; })[0] || "";
+    [["sanctions", sancStore], ["watch", watchStore], ["pep", pepStore]].forEach(function (s) {
+      if (s[0] === "watch" && !wMeta.loaded || s[0] === "pep" && !pMeta.loaded) return;
+      var store = s[1], hits = [], seen = new Set(), merged = new Set();
+      function add(i, r) { if (r && !seen.has(i)) { seen.add(i); hits.push([i, r]); } }
+      if (idq) store.scanIds(idq, 200).forEach(function (i) { add(i, [99, "id"]); });
+      if (anchor) {
+        // two or three letters inside a word say nothing; they count only at its start
+        var ids = store.scan(anchor, mode !== "smart" || anchor.length < 4 && /^[\x00-\x7f]*$/.test(anchor), 40000);
+        if (ids.length >= 40000) capped = true;
+        ids.forEach(function (i) { add(i, rankRow(words, q, store.norm(i), mode)); });
+        if (mode === "smart" && anchor.length > 2) candidates(store, [anchor]).forEach(function (i) {
+          if (seen.has(i)) return;
+          var sc = similarRow(qt, store.norm(i)); if (sc) add(i, [Math.round(sc * 70), "similar"]);
+        });
+      }
+      hits.sort(function (a, b) { return b[1][0] - a[1][0]; });
+      if (hits.length > MAX_ROWS) { capped = true; hits.length = MAX_ROWS; }
+      hits.forEach(function (h) {
+        // An alias can be shared by several people, so everything shown comes from the row of the main name.
+        var hit = store.get(h[0]), n = norm(hit.name), top = store.exact.get(n);
+        var at = top === undefined ? h[0] : top, e = at === h[0] ? hit : store.get(at);
+        var type = s[0] === "pep" ? "Person" : e.type, key = (e.eid || "").split(";")[0] || n + "|" + typeBucket(type), r = found.get(key);
+        if (!r) found.set(key, r = { name: e.name, matched: "", type: typeBucket(type), schema: type, lists: [], groups: [], programs: [], country: "", dob: "", eid: e.eid || "", ids: "", addr: "", rank: 0 });
+        if (h[1][0] > r.rank) { r.rank = h[1][0]; r.how = h[1][1]; r.matched = hit.n === n ? "" : hit.n; }
+        if (merged.has(at)) return;                    // this record already gave its facts
+        merged.add(at);
+        e.lists.forEach(function (l, k) {
+          if (r.lists.indexOf(l) < 0) r.lists.push(l);
+          var g = s[0] === "pep" ? "pep" : groups[e.listCodes[k]] || "special_interest"; if (r.groups.indexOf(g) < 0) r.groups.push(g);
+        });
+        (e.programs || []).forEach(function (p) { if (r.programs.length < 6 && r.programs.indexOf(p) < 0) r.programs.push(p); });
+        r.country = union(r.country, e.country, 12); r.dob = union(r.dob, e.dob, 12); r.ids = union(r.ids, e.ids, 12); r.addr = r.addr || e.addr || "";
+      });
+    });
+    var tests = {
+      group: function (r) { return !o.group || r.groups.indexOf(o.group) > -1; },
+      type: function (r) { return !o.type || r.type === o.type; },
+      country: function (r) { return !o.country || r.country.split(";").indexOf(o.country) > -1; },
+      born: function (r) { return !o.born || r.dob.split(";").some(function (d) { return d.slice(0, 4) === String(o.born); }); }
+    }, facets = { group: {}, type: {}, country: {} }, keep = [];
+    found.forEach(function (r) {
+      var miss = Object.keys(tests).filter(function (k) { return !tests[k](r); });
+      if (!miss.length) keep.push(r);
+      function count(f, vals) { if (!miss.length || miss.length === 1 && miss[0] === f) vals.forEach(function (v) { if (v) facets[f][v] = (facets[f][v] || 0) + 1; }); }
+      count("group", r.groups); count("type", [r.type]); count("country", r.country.split(";"));
+    });
+    // best match first, then sanctions before other lists
+    keep.sort(function (a, b) { return b.rank - a.rank || (b.groups.indexOf("sanctions") > -1) - (a.groups.indexOf("sanctions") > -1) || b.lists.length - a.lists.length || (a.name < b.name ? -1 : 1); });
+    var from = o.offset || 0;
+    return { total: keep.length, capped: capped, facets: facets, results: keep.slice(from, from + (o.limit || 25)), missing: wMeta.loaded ? [] : ["watch"] };
+  }
+  async function searchNames(o) {
+    if (sanctionsJob === null) ensureSanctions();
+    // the server can answer before this page has the list details
+    if (remote || !sMeta.loaded) {
+      try {
+        var r = await withTimeout(fetch("/api/search", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) }), 25000);
+        if (r.ok) return await r.json();
+        if (r.status === 429) throw new Error("busy");
+      } catch (e) { if (e.message === "busy") throw e; }
+    }
+    if (remote) await goLocal(); else await ensureSanctions();
+    return search(o);
   }
 
   /* ---------- PEP: Wikidata (direct office-holder + RCA) ----------
@@ -1501,13 +1732,17 @@
     sanctionsMeta: function () { return sMeta; }, adverse: adverse, norm: norm,
     companyGraph: companyGraph, gleifGraph: gleifGraph, plannedLists: "90+",
     pepMeta: function () { return pMeta; }, ensurePeps: ensurePeps,
-    tierOf: tierOf, _test: { index: addEntry, eachRow: eachRow, setMeta: function (m) { sMeta = m; }, PEP_HINT: PEP_HINT, RISK_RE: RISK_RE, namesSubject: namesSubject },
+    tierOf: tierOf, watchMeta: function () { return wMeta; }, watch: watch, search: searchNames, _test: { index: addEntry, search: search, watchIndex: watchIndex, setWatchMeta: function (m) { wMeta = m; }, eachRow: eachRow, setMeta: function (m) { sMeta = m; }, PEP_HINT: PEP_HINT, RISK_RE: RISK_RE, namesSubject: namesSubject },
     check: check,
     // used by netlify/lib: build an index, and match against a prebuilt one
     _engine: {
-      buildSanctions: function () { return loadSanctions(true); }, buildPeps: ensurePeps, match: matchLocal,
-      dump: function (kind) { return kind === "pep" ? { rows: pepIdx, token: pepToken, phon: pepPhon } : { rows: index, token: tokenMap, phon: phonMap }; },
-      mount: function (kind, store, meta) { if (kind === "pep") { pepStore = store; pMeta = meta; } else { sancStore = store; sMeta = meta; } }
+      buildSanctions: function () { return loadSanctions(true); }, buildPeps: ensurePeps, buildWatch: buildWatch, match: matchLocal, search: search,
+      dump: function (kind) { return { sanctions: sancIndex, watch: watchIndex, pep: pepIndex }[kind]; },
+      mount: function (kind, store, meta) {
+        if (kind === "pep") { pepStore = store; pMeta = meta; }
+        else if (kind === "watch") { watchStore = store; wMeta = meta; }
+        else { sancStore = store; sMeta = meta; }
+      }
     },
     nameScoreEx: nameScoreEx, soundex: soundex, translit: translit
   };

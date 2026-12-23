@@ -15,11 +15,13 @@ function read(): string {
   throw new Error(`${FILE} is missing from the bundle`);
 }
 
-export type Kind = "sanctions" | "pep";
-export type Store = { norm(i: number): string; get(i: number): any; exact: any; token: any; phon: any };
+export type Kind = "sanctions" | "watch" | "pep";
+export const KINDS: Kind[] = ["sanctions", "watch", "pep"];
+export type Store = { norm(i: number): string; get(i: number): any; exact: any; token: any; phon: any; scan(word: string, start: boolean, max: number): number[]; scanIds(id: string, max: number): number[] };
 export type Engine = {
-  buildSanctions(): Promise<any>; buildPeps(): Promise<any>;
-  match(name: string): { sanctions: any; pep: any };
+  buildSanctions(): Promise<any>; buildPeps(): Promise<any>; buildWatch(): Promise<any>;
+  match(name: string, min?: number): { sanctions: any; watch: any; pep: any };
+  search(o: any): any;
   dump(kind: Kind): { rows: any[]; token: Map<string, number[]>; phon: Map<string, number[]> };
   mount(kind: Kind, store: Store, meta: any): void;
 };
