@@ -5,7 +5,7 @@ import Link from "next/link";
 import { getAllOpportunities } from "@/lib/opportunities-data";
 import { Opportunity } from "@/lib/types";
 import { getSavedIds, toggleSaved } from "@/lib/savedOpportunities";
-import { daysUntil, formatDate } from "@/lib/helpers";
+import { daysUntil, closingDateLabel, hasNoFixedLastDate } from "@/lib/helpers";
 import OpportunityCard from "@/components/OpportunityCard";
 
 interface Prefs {
@@ -113,7 +113,7 @@ export default function DashboardPage() {
       "",
       ...saved.flatMap((o) => [
         `${o.title} (${o.provider_name})`,
-        `  Last date: ${formatDate(o.closing_date)}`,
+        `  Last date: ${closingDateLabel(o)}`,
         `  Documents: ${o.required_documents.join(", ") || "See official notification"}`,
         `  Official application: ${o.official_application_url}`,
         "",
@@ -236,9 +236,13 @@ export default function DashboardPage() {
                   <Link href={`/opportunity/${o.id}`} className="font-medium hover:underline">
                     {o.title}
                   </Link>
-                  <span className={days < 0 ? "text-slate-400" : days <= 7 ? "font-semibold text-red-600" : "text-slate-500"}>
-                    {days < 0 ? "Closed" : days === 0 ? "Closes today" : `${days} day${days === 1 ? "" : "s"} left`}
-                  </span>
+                  {o.status === "discontinued" || hasNoFixedLastDate(o) ? (
+                    <span className="text-slate-500">{closingDateLabel(o)}</span>
+                  ) : (
+                    <span className={days < 0 ? "text-slate-400" : days <= 7 ? "font-semibold text-red-600" : "text-slate-500"}>
+                      {days < 0 ? "Closed" : days === 0 ? "Closes today" : `${days} day${days === 1 ? "" : "s"} left`}
+                    </span>
+                  )}
                 </li>
               );
             })}

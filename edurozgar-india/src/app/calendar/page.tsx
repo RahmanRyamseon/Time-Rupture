@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 // Opportunity data changes via the daily Supabase source-check + admin
 // review queue, not via a new deployment — revalidate instead of
 // serving a frozen build-time snapshot indefinitely.
-export const revalidate = 86400;
+export const revalidate = 3600;
 
 export default async function CalendarPage() {
   const opportunities = await getAllOpportunities();

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { INDIAN_STATES, slugToStateName } from "@/lib/data/states";
+import { INDIAN_STATES, slugToStateName, appliesToState } from "@/lib/data/states";
 import { getAllOpportunities } from "@/lib/opportunities-data";
 import OpportunityListing from "@/components/OpportunityListing";
 
@@ -29,7 +29,7 @@ export default async function StateDetailPage({ params }: PageProps<"/states/[st
   if (!info) notFound();
 
   const opportunities = await getAllOpportunities();
-  const listings = opportunities.filter((o) => o.state === info.name || o.state === "All India");
+  const listings = opportunities.filter((o) => appliesToState(o.state, info.name));
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10">

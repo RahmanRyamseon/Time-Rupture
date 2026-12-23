@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getAllOpportunities } from "@/lib/opportunities-data";
-import { stateNameToSlug } from "@/lib/data/states";
-import { daysUntil, liveStatus, TYPE_LABEL } from "@/lib/helpers";
+import { NORTH_EAST_REGION, stateNameToSlug } from "@/lib/data/states";
+import { daysUntil, liveStatus, sortByRelevance, TYPE_LABEL } from "@/lib/helpers";
 import { Opportunity } from "@/lib/types";
 import OpportunityCard from "@/components/OpportunityCard";
 import HomeSearchBar from "@/components/HomeSearchBar";
@@ -10,7 +10,7 @@ import HeroCopy, { HeroCtas } from "@/components/HeroCopy";
 // Opportunity data changes via the daily Supabase source-check + admin
 // review queue, not via a new deployment — revalidate instead of
 // serving a frozen build-time snapshot indefinitely.
-export const revalidate = 86400;
+export const revalidate = 3600;
 
 export default async function Home() {
   const opportunities = await getAllOpportunities();
@@ -24,12 +24,12 @@ export default async function Home() {
     .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
     .slice(0, 3);
 
-  const minority = opportunities
+  const minority = sortByRelevance(opportunities)
     .filter((o) => o.muslim_eligibility.flag === "explicitly_eligible" || o.minority_eligibility.flag === "explicitly_eligible")
     .slice(0, 3);
 
   const stateGroups = Array.from(new Set(opportunities.map((o) => o.state)))
-    .filter((s) => s !== "All India")
+    .filter((s) => s !== "All India" && s !== NORTH_EAST_REGION)
     .slice(0, 8);
   const levelGroups = Array.from(new Set(opportunities.flatMap((o) => o.education_level))).slice(0, 8);
 

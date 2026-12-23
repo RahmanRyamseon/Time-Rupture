@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Opportunity, OpportunityStatus } from "@/lib/types";
-import { OpportunityFilters, filterOpportunities } from "@/lib/helpers";
+import { OpportunityFilters, filterOpportunities, sortByRelevance } from "@/lib/helpers";
 import { INDIAN_STATES } from "@/lib/data/states";
 import OpportunityCard from "./OpportunityCard";
 
@@ -24,6 +24,7 @@ const STATUS_OPTIONS: { value: OpportunityStatus; label: string }[] = [
   { value: "coming_soon", label: "Coming Soon" },
   { value: "closed", label: "Closed" },
   { value: "result_disbursement_stage", label: "Result / Disbursement" },
+  { value: "discontinued", label: "Discontinued" },
 ];
 
 interface Props {
@@ -41,7 +42,10 @@ export default function OpportunityListing({
 }: Props) {
   const [filters, setFilters] = useState<OpportunityFilters>(initialFilters ?? {});
 
-  const results = useMemo(() => filterOpportunities(opportunities, filters), [opportunities, filters]);
+  const results = useMemo(
+    () => sortByRelevance(filterOpportunities(opportunities, filters)),
+    [opportunities, filters]
+  );
 
   function update<K extends keyof OpportunityFilters>(key: K, value: OpportunityFilters[K]) {
     setFilters((f) => ({ ...f, [key]: value }));

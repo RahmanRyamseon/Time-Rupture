@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { CalendarEvent, OpportunityType } from "@/lib/types";
 import { TYPE_LABEL } from "@/lib/helpers";
-import { INDIAN_STATES } from "@/lib/data/states";
+import { INDIAN_STATES, appliesToState } from "@/lib/data/states";
 
 const EVENT_TYPE_LABEL: Record<CalendarEvent["eventType"], string> = {
   opening_date: "Opening",
@@ -39,7 +39,7 @@ export default function MonthlyCalendar({ events }: { events: CalendarEvent[] })
     () =>
       events.filter((e) => {
         if (typeFilter && e.opportunity_type !== typeFilter) return false;
-        if (stateFilter && e.state !== stateFilter && e.state !== "All India") return false;
+        if (stateFilter && !appliesToState(e.state, stateFilter)) return false;
         return true;
       }),
     [events, typeFilter, stateFilter]

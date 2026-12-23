@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllOpportunities, getOpportunityById } from "@/lib/opportunities-data";
-import { formatDate, TYPE_LABEL, liveStatus, STATUS_LABEL } from "@/lib/helpers";
+import { closingDateLabel, formatDate, hasNoFixedLastDate, TYPE_LABEL, liveStatus, STATUS_LABEL } from "@/lib/helpers";
 import StatusBadge from "@/components/StatusBadge";
 import EligibilityBadges from "@/components/EligibilityBadges";
 import ExternalLinkButton from "@/components/ExternalLinkButton";
 import SaveOpportunityButton from "@/components/SaveOpportunityButton";
 import FeedbackDialog from "@/components/FeedbackDialog";
+import { SITE_URL } from "@/lib/site";
 
 export async function generateStaticParams() {
   const opportunities = await getAllOpportunities();
@@ -23,8 +24,8 @@ export async function generateMetadata({ params }: PageProps<"/opportunity/[id]"
   if (!o) return {};
   return {
     title: o.title,
-    description: `${o.title} by ${o.provider_name}. ${TYPE_LABEL[o.opportunity_type]} for ${o.state}. Last date: ${formatDate(
-      o.closing_date
+    description: `${o.title} by ${o.provider_name}. ${TYPE_LABEL[o.opportunity_type]} for ${o.state}. Last date: ${closingDateLabel(
+      o
     )}. Last verified ${formatDate(o.last_verified_date)}.`,
     alternates: { canonical: `/opportunity/${o.id}` },
   };
@@ -45,12 +46,17 @@ export default async function OpportunityDetailPage({ params }: PageProps<"/oppo
   const o = await getOpportunityById(id);
   if (!o) notFound();
 
+  const discontinued = o.status === "discontinued";
+  const hasLastDate = !discontinued && !hasNoFixedLastDate(o);
+
   const checklist = [
     "Read the full official notification/prospectus linked below before you begin.",
     "Confirm you meet the qualification, age, income and domicile conditions stated in the notification.",
     ...o.required_documents.map((doc) => `Keep ready: ${doc}`),
     o.application_fee ? `Keep payment ready for the application fee: ${o.application_fee}` : "Check whether an application fee applies.",
-    `Apply only through the official application link before ${formatDate(o.closing_date)}.`,
+    hasLastDate
+      ? `Apply only through the official application link before ${formatDate(o.closing_date)}.`
+      : "Apply only through the official application link.",
     "Save your application/registration number and download a copy of your submitted form.",
     o.correction_deadline ? `Use the correction window (until ${formatDate(o.correction_deadline)}) only to fix genuine errors.` : undefined,
   ].filter(Boolean) as string[];
@@ -62,13 +68,16 @@ export default async function OpportunityDetailPage({ params }: PageProps<"/oppo
     description: o.description,
     provider: { "@type": "Organization", name: o.provider_name },
     datePosted: o.created_at,
-    validThrough: o.closing_date,
-    url: `https://edurozgar.example.in/opportunity/${o.id}`,
+    ...(hasLastDate ? { validThrough: o.closing_date } : {}),
+    url: `${SITE_URL}/opportunity/${o.id}`,
   };
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {/* No structured data for a discontinued scheme: it would read as a live listing to search engines. */}
+      {!discontinued && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      )}
 
       <nav className="mb-4 text-xs text-slate-500">
         <span>{TYPE_LABEL[o.opportunity_type]}</span> / <span>{o.state}</span>
@@ -89,15 +98,29 @@ export default async function OpportunityDetailPage({ params }: PageProps<"/oppo
       </header>
 
       <div className="mb-6 flex flex-wrap gap-3">
-        <ExternalLinkButton href={o.official_application_url} label="Apply on Official Website" variant="primary" trackId={o.id} />
-        <ExternalLinkButton href={o.official_notification_url} label="View Official Notification" variant="secondary" />
+        {!discontinued && (
+          <ExternalLinkButton href={o.official_application_url} label="Apply on Official Website" variant="primary" trackId={o.id} />
+        )}
+        <ExternalLinkButton
+          href={o.official_notification_url}
+          label={discontinued ? "View Official Source" : "View Official Notification"}
+          variant="secondary"
+        />
         <SaveOpportunityButton id={o.id} />
       </div>
 
       <div className="mb-6 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
-        You are being redirected to an external website when you click Apply or View Notification. Verify the URL and
-        application details before submitting personal information or paying any fee.
+        {discontinued
+          ? "The source link opens an external website. Do not pay or share documents with anyone offering to register you for this scheme."
+          : "You are being redirected to an external website when you click Apply or View Notification. Verify the URL and application details before submitting personal information or paying any fee."}
       </div>
+
+      {discontinued && (
+        <div role="alert" className="mb-6 rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-900">
+          <strong>This scheme is not accepting new applications.</strong> The details below describe the old scheme and
+          are kept for reference only.
+        </div>
+      )}
 
       <section className="mb-8">
         <h2 className="mb-2 text-lg font-bold">About this opportunity</h2>
@@ -150,26 +173,30 @@ export default async function OpportunityDetailPage({ params }: PageProps<"/oppo
         </dl>
       </section>
 
-      <section className="mb-8">
-        <h2 className="mb-3 text-lg font-bold">Important dates</h2>
-        <dl className="grid gap-x-6 sm:grid-cols-2">
-          <Field label="Opening date" value={formatDate(o.opening_date)} />
-          <Field label="Closing date" value={formatDate(o.closing_date)} />
-          <Field label="Correction deadline" value={o.correction_deadline ? formatDate(o.correction_deadline) : undefined} />
-          <Field label="Examination date" value={o.exam_date ? formatDate(o.exam_date) : undefined} />
-          <Field label="Admit card date" value={o.admit_card_date ? formatDate(o.admit_card_date) : undefined} />
-          <Field label="Result date" value={o.result_date ? formatDate(o.result_date) : undefined} />
-        </dl>
-      </section>
+      {!discontinued && (
+        <>
+        <section className="mb-8">
+          <h2 className="mb-3 text-lg font-bold">Important dates</h2>
+          <dl className="grid gap-x-6 sm:grid-cols-2">
+            <Field label="Opening date" value={formatDate(o.opening_date)} />
+            <Field label="Closing date" value={closingDateLabel(o)} />
+            <Field label="Correction deadline" value={o.correction_deadline ? formatDate(o.correction_deadline) : undefined} />
+            <Field label="Examination date" value={o.exam_date ? formatDate(o.exam_date) : undefined} />
+            <Field label="Admit card date" value={o.admit_card_date ? formatDate(o.admit_card_date) : undefined} />
+            <Field label="Result date" value={o.result_date ? formatDate(o.result_date) : undefined} />
+          </dl>
+        </section>
 
-      <section className="mb-8">
-        <h2 className="mb-3 text-lg font-bold">Application checklist</h2>
-        <ol className="list-decimal space-y-2 pl-5 text-sm text-slate-700 dark:text-slate-300">
-          {checklist.map((step, i) => (
-            <li key={i}>{step}</li>
-          ))}
-        </ol>
-      </section>
+        <section className="mb-8">
+          <h2 className="mb-3 text-lg font-bold">Application checklist</h2>
+          <ol className="list-decimal space-y-2 pl-5 text-sm text-slate-700 dark:text-slate-300">
+            {checklist.map((step, i) => (
+              <li key={i}>{step}</li>
+            ))}
+          </ol>
+        </section>
+        </>
+      )}
 
       <section className="mb-8 rounded-lg border border-[var(--color-border)] p-4 text-xs text-slate-500">
         <p>

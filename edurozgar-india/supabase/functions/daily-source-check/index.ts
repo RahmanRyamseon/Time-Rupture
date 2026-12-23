@@ -1,8 +1,10 @@
 // Daily source-check job for EduRozgar India.
 //
 // What this does (and does NOT do):
-// - Fetches every watched official URL (source_checks), hashes the response body,
-//   and compares it to the hash from the last run.
+// - Fetches every watched official URL (source_checks), hashes what a reader would
+//   see (visible text for HTML, raw bytes for PDFs and other files), and compares it
+//   to the hash from the last run. Bare portal homepages are only checked for being
+//   reachable: their banners and news tickers change daily and flagged nothing real.
 // - If the content changed, a link broke, or an opportunity's next_verification_date
 //   has arrived, it writes a row to review_queue.
 // - It NEVER edits `opportunities` directly. A content hash changing tells you a
@@ -44,6 +46,34 @@ async function hashBytes(bytes: ArrayBuffer): Promise<string> {
   return Array.from(new Uint8Array(digest))
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
+}
+
+/** A site's front page, e.g. https://scholarships.gov.in — reachability only. */
+function isPortalHomepage(url: string): boolean {
+  const u = new URL(url);
+  return u.pathname === "/" && u.search === "";
+}
+
+/**
+ * Drops markup, scripts and visitor counters so that rotating tokens, ASP.NET
+ * view state and hit counts don't look like a change to the notice itself.
+ */
+function visibleText(html: string): string {
+  return html
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<(script|style|noscript)\b[\s\S]*?<\/\1\s*>/gi, " ")
+    .replace(/<[^>]*>/g, " ")
+    // Collapse spaces first, so the counter pattern below never has long runs to backtrack over.
+    .replace(/\s+/g, " ")
+    .replace(/(visitors?(?: (?:counter|count|number|no\.?))?(?: ?:)? ?)[\d,]+/gi, "$1")
+    .trim();
+}
+
+async function hashResponse(res: Response): Promise<string> {
+  const bytes = await res.arrayBuffer();
+  if (!/x?html/i.test(res.headers.get("content-type") ?? "")) return hashBytes(bytes);
+  const text = visibleText(new TextDecoder().decode(bytes));
+  return hashBytes(new TextEncoder().encode(text).buffer as ArrayBuffer);
 }
 
 async function fetchWithTimeout(url: string): Promise<Response> {
@@ -94,12 +124,20 @@ Deno.serve(async (req) => {
 
     try {
       const res = await fetchWithTimeout(row.url);
-      const bytes = await res.arrayBuffer();
-      const hash = await hashBytes(bytes);
       const isBroken = res.status >= 400;
+      // An error page says nothing about the notice, so keep the last good hash.
+      let hash = row.content_hash;
+      if (isPortalHomepage(row.url)) {
+        hash = null;
+        await res.body?.cancel();
+      } else if (isBroken) {
+        await res.body?.cancel();
+      } else {
+        hash = await hashResponse(res);
+      }
 
       const previousHash = row.content_hash;
-      const contentChanged = previousHash !== null && previousHash !== hash;
+      const contentChanged = previousHash !== null && hash !== null && previousHash !== hash;
 
       await supabase
         .from("source_checks")

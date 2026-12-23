@@ -4,6 +4,16 @@ export interface StateInfo {
   officialPortal: string;
 }
 
+/** Used as an opportunity's `state` when it is limited to North Eastern domiciles. */
+export const NORTH_EAST_REGION = "North Eastern Region";
+const NORTH_EAST_STATES = ["Arunachal Pradesh", "Assam", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Sikkim", "Tripura"];
+
+/** Whether a listing tagged `opportunityState` applies to someone from `stateName`. */
+export function appliesToState(opportunityState: string, stateName: string): boolean {
+  if (opportunityState === stateName || opportunityState === "All India") return true;
+  return opportunityState === NORTH_EAST_REGION && NORTH_EAST_STATES.includes(stateName);
+}
+
 export const INDIAN_STATES: StateInfo[] = [
   { name: "Andhra Pradesh", slug: "andhra-pradesh", officialPortal: "https://ap.gov.in" },
   { name: "Arunachal Pradesh", slug: "arunachal-pradesh", officialPortal: "https://arunachalpradesh.gov.in" },

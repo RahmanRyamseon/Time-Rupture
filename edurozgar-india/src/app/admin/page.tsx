@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { getAllOpportunities } from "@/lib/opportunities-data";
 import { Opportunity } from "@/lib/types";
-import { daysSince, formatDate, liveStatus, STATUS_LABEL, TYPE_LABEL } from "@/lib/helpers";
+import { closingDateLabel, daysSince, formatDate, liveStatus, STATUS_LABEL, TYPE_LABEL } from "@/lib/helpers";
 import {
   AuditLogEntry,
   SubmissionRecord,
@@ -149,7 +149,7 @@ export default function AdminPage() {
                       <td className="px-3 py-2 font-medium">{o.title}</td>
                       <td className="px-3 py-2">{TYPE_LABEL[o.opportunity_type]}</td>
                       <td className="px-3 py-2">{STATUS_LABEL[liveStatus(o)]}</td>
-                      <td className="px-3 py-2">{formatDate(o.closing_date)}</td>
+                      <td className="px-3 py-2">{closingDateLabel(o)}</td>
                       <td className="px-3 py-2">{formatDate(overrides[o.id] ?? o.last_verified_date)}</td>
                       <td className="px-3 py-2">{clicks[o.id] ?? 0}</td>
                       <td className="px-3 py-2">{isArchived ? "Yes" : "No"}</td>
