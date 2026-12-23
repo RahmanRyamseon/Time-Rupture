@@ -1651,6 +1651,14 @@
     return t.indexOf(" " + toks[toks.length - 1] + " ") > -1 || t.indexOf(" " + toks[0] + " " + toks[1] + " ") > -1;
   }
 
+  // Offshore leaks, US filings, French and Norwegian registers. null = could not be checked.
+  async function records(name) {
+    try {
+      var r = await withTimeout(fetch("/api/records", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name.slice(0, 200) }) }), 15000);
+      return r.ok ? await r.json() : null;
+    } catch (e) { return null; }
+  }
+
   // News goes through /api/news on this site. Requests are serialized so a batch
   // does not trip upstream or per-visitor limits. null = could not be checked.
   var newsQueue = Promise.resolve();
@@ -1733,7 +1741,7 @@
     companyGraph: companyGraph, gleifGraph: gleifGraph, plannedLists: "90+",
     pepMeta: function () { return pMeta; }, ensurePeps: ensurePeps,
     tierOf: tierOf, watchMeta: function () { return wMeta; }, watch: watch, search: searchNames, _test: { index: addEntry, search: search, watchIndex: watchIndex, setWatchMeta: function (m) { wMeta = m; }, eachRow: eachRow, setMeta: function (m) { sMeta = m; }, PEP_HINT: PEP_HINT, RISK_RE: RISK_RE, namesSubject: namesSubject },
-    check: check,
+    check: check, records: records,
     // used by netlify/lib: build an index, and match against a prebuilt one
     _engine: {
       buildSanctions: function () { return loadSanctions(true); }, buildPeps: ensurePeps, buildWatch: buildWatch, match: matchLocal, search: search,

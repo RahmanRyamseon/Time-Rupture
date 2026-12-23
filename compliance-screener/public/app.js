@@ -494,7 +494,7 @@
       if (run.watchLoaded === false) bad.push("The wanted, debarment and regulator lists did not load for this run.");
       if ((run.listsFailed || []).length) bad.push("Not loaded: " + run.listsFailed.join("; ") + ".");
       if (run.options) {
-        var off = [["pep", "live political links"], ["own", "company owners"], ["news", "news"]].filter(function (o) { return !run.options[o[0]]; }).map(function (o) { return o[1]; });
+        var off = [["pep", "live political links"], ["own", "company owners"], ["news", "news"], ["rec", "background records"]].filter(function (o) { return run.options[o[0]] === false; }).map(function (o) { return o[1]; });
         if (off.length) bad.push("Turned off for this run: " + off.join(", ") + ".");
       }
       $("sourceBanner").textContent = bad.join(" "); $("sourceBanner").hidden = !bad.length;
@@ -668,6 +668,7 @@
 
   var drawerFrom = null;
   function openDrawer(r) {
+    loadRecords(r);
     fillDrawer(r);
     var d = $("drawer");
     if (d.classList.contains("open")) return;
@@ -705,6 +706,31 @@
     } else if (w.status === "unavailable") html += '<div class="fbody">These lists did not load, so this was not checked.</div>';
     else html += '<div class="fbody">No record with this name.</div>';
     return html + (entityLink(w) ? '<div class="news-links">' + entityLink(w).trim() + "</div>" : "") + "</div>";
+  }
+  // Looked up when a row is opened, so a long upload does not send hundreds of requests.
+  var REC = { offshore: ["Offshore leaks (ICIJ)", "Being listed is not proof of wrongdoing."], sec: ["US SEC filings that mention this name", ""], france: ["French company register", ""], norway: ["Norwegian company register", ""] };
+  function loadRecords(r) {
+    if (r.records !== undefined || !state.run || !state.run.options || state.run.options.rec === false) return;
+    var run = state.run;
+    r.records = "wait";
+    window.Sources.records(r.name).then(function (got) {
+      r.records = got || {};
+      if (run.finishedAt) upsertRun(run);
+      scheduleResultsRender();
+    });
+  }
+  function recordsBlock(r) {
+    if (!r.records) return "";
+    var head = '<div class="finding"><div class="ftop"><span class="ftitle">Background records</span>';
+    if (r.records === "wait") return head + '<span class="news-checking">checking\u2026</span></div></div>';
+    return head + '</div><div class="fbody">Context only. These do not change the risk level, and may be about someone else with this name.</div>' + Object.keys(REC).map(function (k) {
+      var x = r.records[k];
+      if (!x) return '<p class="fbody"><strong>' + REC[k][0] + ":</strong> not checked, the source did not answer.</p>";
+      if (!x.items.length) return '<p class="fbody"><strong>' + REC[k][0] + ":</strong> nothing found.</p>";
+      return '<details class="more"><summary>' + REC[k][0] + ": " + x.total.toLocaleString() + (x.capped ? "+" : "") + "</summary>" + (REC[k][1] ? '<p class="fine">' + REC[k][1] + "</p>" : "") + "<ul>" + x.items.map(function (i) {
+        return '<li><a target="_blank" rel="noopener" href="' + safeUrl(i.url) + '">' + esc(i.title) + "</a><br><small>" + esc(i.detail) + "</small></li>";
+      }).join("") + '<li><a target="_blank" rel="noopener" href="' + safeUrl(x.more) + '">Open the full search</a></li></ul></details>';
+    }).join("") + "</div>";
   }
   function officialBlock(r) {
     var q = encodeURIComponent(r.name), person = /person|individual/i.test(r.type);
@@ -810,6 +836,7 @@
     // ---- ownership & control (companies only) ----
     html += officersBlock(r);
     html += gleifBlock(r);
+    html += recordsBlock(r);
     html += officialBlock(r);
 
     // ---- disposition workflow ----
@@ -880,7 +907,7 @@
       ["Source file", run.fileName],
       ["Names screened", run.total],
       ["Lowest score kept", run.options ? Math.round(run.options.min * 100) + "%" : "84%"],
-      ["Checks turned off", run.options ? [["pep", "live PEP links"], ["own", "company owners"], ["news", "news"]].filter(function (o) { return !run.options[o[0]]; }).map(function (o) { return o[1]; }).join(", ") || "none" : "none"],
+      ["Checks turned off", run.options ? [["pep", "live PEP links"], ["own", "company owners"], ["news", "news"], ["rec", "background records"]].filter(function (o) { return run.options[o[0]] === false; }).map(function (o) { return o[1]; }).join(", ") || "none" : "none"],
       ["Watchlists (wanted, debarment, regulators)", run.watchLoaded ? run.watchLists + " lists, fetched " + fmtDate(run.watchAsOf) : "NOT CHECKED"],
       [],
       ["Sanctions data source", run.listSource],
@@ -1042,6 +1069,7 @@
     state.search = ""; state.filterRisk = "all"; state.screening = false; state.pending = [];
     // a run saved before its lookups ended will never finish: say "not checked", not "checking"
     state.results.forEach(function (r) {
+      if (r.records === "wait" || r.records && !Object.keys(r.records).length) delete r.records;   // ask again
       if (!r.running) return;
       r.running = false;
       ["pep", "adverse"].forEach(function (k) { if (r[k].status === "checking") r[k] = { status: "unavailable" }; });
@@ -1177,7 +1205,7 @@
   /* ---------- check options ---------- */
   function readOptions(host) {
     function el(k) { return $(host).querySelector('[data-opt="' + k + '"]'); }
-    return { min: +el("min").value, pep: el("pep").checked, own: el("own").checked, news: el("news").checked };
+    return { min: +el("min").value, pep: el("pep").checked, own: el("own").checked, news: el("news").checked, rec: el("rec").checked };
   }
   function startCheck(rec) {                          // from a search record: carry over what is known
     clearCheck();

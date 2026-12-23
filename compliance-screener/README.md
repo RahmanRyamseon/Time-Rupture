@@ -26,6 +26,7 @@ npm test
 | `public/data.js` | Sample upload and the FATF country lists (update after each plenary: February, June, October) |
 | `public/vendor/` | SheetJS 0.20.2 (Apache-2.0), self-hosted |
 | `netlify/functions/news.mts` | `POST /api/news`: Google News RSS, then GDELT |
+| `netlify/functions/records.mts` | `POST /api/records`: ICIJ Offshore Leaks, SEC full-text search, French and Norwegian company registers. Context only |
 | `netlify/functions/screen.mts` | `/api/screen`: GET gives the list details, POST matches up to 50 names. `/api/search`: looks up records |
 | `netlify/functions/build-index.mts` | Background job that downloads the lists and packs the index. `refresh.mts` starts it every 3 hours; it skips an index that is still recent |
 | `netlify/lib/` | Runs `public/sources.js` on the server, packs and reads the index, keeps it in Netlify Blobs |

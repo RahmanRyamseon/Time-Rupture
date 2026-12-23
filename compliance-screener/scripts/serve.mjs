@@ -5,6 +5,7 @@ import http from "node:http";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join, normalize, extname } from "node:path";
 import { fileURLToPath } from "node:url";
+import records from "../netlify/functions/records.mts";
 import news from "../netlify/functions/news.mts";
 import { createHandler } from "../netlify/functions/screen.mts";
 import { build } from "../netlify/lib/snapshot.mts";
@@ -34,10 +35,10 @@ http.createServer(async (req, res) => {
     res.writeHead(r.status, { "content-type": r.headers.get("content-type") ?? "text/plain" }).end(body);
   };
   try {
-    if (url.pathname === "/api/news") {
+    if (url.pathname === "/api/news" || url.pathname === "/api/records") {
       if (req.method !== "POST") { res.writeHead(405).end(); return; }
       const chunks = []; for await (const c of req) chunks.push(c);
-      return await send(await news(new Request(url, { method: "POST", body: Buffer.concat(chunks) })));
+      return await send(await (url.pathname === "/api/news" ? news : records)(new Request(url, { method: "POST", body: Buffer.concat(chunks) })));
     }
     if (url.pathname === "/api/screen" || url.pathname === "/api/search") {
       const chunks = []; for await (const c of req) chunks.push(c);
