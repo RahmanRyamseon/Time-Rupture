@@ -10,6 +10,7 @@ government and utility plans, demand drivers, export markets, the aluminium mark
 |---|---|---|
 | **Market selector** | Middle East, Asia, Africa, Europe, Canada, USA, Latin America, Oceania — filters every section below | Market tags on news and projects |
 | **Today's brief** | Deal counts for the week and the top awards and tenders, the most active competitors, new government plans, Midal mentions, and a one-line metals summary | Computed from the data below |
+| **Macro drivers** | Nine indicators (Brent, US dollar index, Fed funds rate, US 10-year yield, yuan and rupee against the dollar, European gas, IMF aluminium price, US inflation), each with its 1- and 3-month move, a tailwind / headwind badge for Midal and a note on what the move means. Below: macro news (rates, currencies, oil and GCC budgets, China, energy costs, trade, freight, growth, government budgets) with what each driver means for Midal | FRED (St. Louis Fed) public CSVs, in `data/macro.json`; news tagged by the collector |
 | **Deal flow** | Tenders, awards, construction, commissioning and plans from the last 60 days, with value, region, companies and bid closing date. Filter by source (official tender databases or news) and to tenders still open; sort by newest, relevance to Midal or closing soonest. Reports of the same event are grouped ("+N similar") | Official tender databases and news items, with stage and value read from the headline |
 | **Project tracker** | 28 major grid and power projects across all eight markets, with owner, value, scope, parties, why each matters to Midal, and a source | `data/projects.json`, curated by hand from web research |
 | **Competitors** | 33 rod, conductor and cable makers with base, segment, news mentions over 30 days, the latest headline, and the market research that named them. Below the table: other companies seen winning cable or conductor work that are not on the list yet | `data/competitors.json`, built from web searches; news matches |
@@ -18,7 +19,7 @@ government and utility plans, demand drivers, export markets, the aluminium mark
 | **LME prices** | Aluminium and copper cash price, 3-month price, the gap between them, stocks, the copper/aluminium ratio, charts and a price table | Westmetall's public LME tables |
 | **Sources** | Tender portals, utilities, smelters, peers, and how to read the signals | `data/watchlist.json`, curated by hand |
 
-News categories: grid projects & awards, tenders & bids, government & utility plans,
+News categories: grid projects & awards, macro & economy, tenders & bids, government & utility plans,
 renewables/data centres & demand, competitor moves, aluminium market, copper & LME,
 trade & policy and Midal mentions. Every item is also tagged with its market and country/region.
 

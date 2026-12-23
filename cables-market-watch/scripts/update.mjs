@@ -21,6 +21,7 @@ export const NEWS_RETENTION_DAYS = 120;
 export const MAX_NEWS = 3000;
 export const PRICE_RETENTION_DAYS = 760; // ~2 years of trading days
 export const COMPETITORS_FILE = join(here, "..", "data", "competitors.json");
+export const MACRO_FILE = join(here, "..", "data", "macro.json");
 
 // Competitors come from data/competitors.json (built from web searches; edit that file, not this one).
 export const COMPETITORS = JSON.parse(readFileSync(COMPETITORS_FILE, "utf8")).competitors;
@@ -67,6 +68,114 @@ export function mergeSeries(existing = [], fetched = [], now = Date.now()) {
 
 export const priceUrl = (field, year) =>
   `https://www.westmetall.com/en/markdaten.php?action=table&field=${field}${year ? `&year=${year}` : ""}`;
+
+// ================================================================ macro indicators
+
+// Macro series from FRED (St. Louis Fed), read as public CSV (no key). Each carries how a move
+// matters to Midal: `up` says whether a rise helps (tailwind) or hurts (headwind) Midal and its
+// markets; the page turns the latest move into that badge and shows the matching note.
+// yoy: show the year-on-year change instead of the level (for an index such as CPI).
+export const MACRO_SERIES = [
+  {
+    key: "brent", fred: "DCOILBRENTEU", label: "Brent crude", unit: "USD/bbl", decimals: 2, threshold: 3, up: "tailwind",
+    driver: "oil",
+    onUp: "Higher oil lifts GCC and Iraqi state revenue, so utilities have more room for grid and substation spending. It also raises freight and fuel costs.",
+    onDown: "Lower oil squeezes GCC budgets; utility tenders in Saudi, Kuwait, Oman and Iraq can slip or be re-phased.",
+  },
+  {
+    key: "usd", fred: "DTWEXBGS", label: "US dollar (broad index)", unit: "index", decimals: 1, threshold: 1, up: "headwind",
+    driver: "dollar",
+    onUp: "A stronger dollar usually weighs on LME aluminium and, through the Bahraini dinar's peg, makes Midal's prices dearer than Indian and Chinese rivals' in export markets.",
+    onDown: "A weaker dollar tends to lift LME aluminium and makes Midal's USD-pegged prices more competitive against Indian, Chinese and European makers.",
+  },
+  {
+    key: "fedfunds", fred: "DFF", label: "US Fed funds rate", unit: "%", decimals: 2, threshold: 0.1, points: true, up: "headwind",
+    driver: "rates",
+    onUp: "Higher rates raise the cost of project finance and of carrying metal stock. GCC rates follow the Fed because of the currency pegs.",
+    onDown: "Lower rates make grid projects cheaper to finance and cut the cost of carrying aluminium inventory. GCC rates follow the Fed via the pegs.",
+  },
+  {
+    key: "ust10", fred: "DGS10", label: "US 10-year yield", unit: "%", decimals: 2, threshold: 0.15, points: true, up: "headwind",
+    driver: "rates",
+    onUp: "Higher long-term yields raise the hurdle for long-dated grid and renewable projects, which can delay final investment decisions.",
+    onDown: "Lower long-term yields support financing of long-dated transmission, interconnector and renewable projects.",
+  },
+  {
+    key: "cny", fred: "DEXCHUS", label: "Chinese yuan per USD", unit: "CNY", decimals: 3, threshold: 1, up: "headwind",
+    driver: "china",
+    onUp: "A weaker yuan makes Chinese aluminium semis, rod and conductor exports cheaper, adding price pressure in Asia, Africa and the Middle East.",
+    onDown: "A stronger yuan makes Chinese exports dearer, easing price competition for Midal in export markets.",
+  },
+  {
+    key: "inr", fred: "DEXINUS", label: "Indian rupee per USD", unit: "INR", decimals: 2, threshold: 1, up: "headwind",
+    driver: "dollar",
+    onUp: "A weaker rupee makes Indian conductor and cable makers (APAR, KEI, Sterlite, Polycab) more price-competitive abroad.",
+    onDown: "A stronger rupee takes some of the price edge from Indian conductor and cable exporters.",
+  },
+  {
+    key: "eugas", fred: "PNGASEUUSDM", label: "European gas (TTF, monthly)", unit: "USD/MMBtu", decimals: 2, threshold: 5, up: "tailwind",
+    driver: "energy",
+    onUp: "Dearer gas and power raise European smelter costs and can force curtailments, which supports aluminium prices and premiums; GCC smelters on cheaper gas gain an edge.",
+    onDown: "Cheaper European energy lets idled smelters restart, adding supply and easing aluminium premiums.",
+  },
+  {
+    key: "alu_imf", fred: "PALUMUSDM", label: "Global aluminium price (IMF, monthly)", unit: "USD/t", decimals: 0, threshold: 2, up: "watch",
+    driver: "growth",
+    onUp: "Higher aluminium lifts Midal's sales value but raises the metal cost buyers must finance; fixed-price contracts need hedging.",
+    onDown: "Lower aluminium cuts the cost of conductors for buyers and can bring tenders forward, but lowers sales value.",
+  },
+  {
+    key: "uscpi", fred: "CPIAUCSL", label: "US inflation (CPI, y/y)", unit: "%", decimals: 1, threshold: 0.2, points: true, yoy: true, up: "headwind",
+    driver: "growth",
+    onUp: "Rising inflation keeps interest rates higher for longer, which slows project finance.",
+    onDown: "Easing inflation opens room for rate cuts, which helps grid project finance.",
+  },
+];
+
+export const fredUrl = (id, from) => `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}${from ? `&cosd=${from}` : ""}`;
+
+// FRED CSV: "observation_date,DCOILBRENTEU" then "2026-12-18,84.37"; missing days are "." or empty.
+export function parseFredCsv(csv) {
+  const rows = [];
+  for (const line of csv.trim().split(/\r?\n/).slice(1)) {
+    const [date, raw] = line.split(",");
+    const v = Number(raw);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && raw !== "" && raw !== "." && Number.isFinite(v)) rows.push({ date, v });
+  }
+  return rows;
+}
+
+// Year-on-year percent change, for monthly index series such as CPI.
+export function toYoY(rows) {
+  const byMonth = new Map(rows.map((r) => [r.date.slice(0, 7), r.v]));
+  return rows
+    .map((r) => {
+      const prev = byMonth.get(`${Number(r.date.slice(0, 4)) - 1}${r.date.slice(4, 7)}`);
+      return prev ? { date: r.date, v: Math.round(((r.v - prev) / prev) * 1000) / 10 } : null;
+    })
+    .filter(Boolean);
+}
+
+// The latest value, the change over ~1 and ~3 months, and whether that move helps or hurts Midal.
+export function macroSignal(def, series) {
+  if (!series.length) return null;
+  const last = series.at(-1);
+  const at = (days) => {
+    const cutoff = new Date(Date.parse(last.date) - days * 86_400_000).toISOString().slice(0, 10);
+    return [...series].reverse().find((r) => r.date <= cutoff) ?? series[0];
+  };
+  const diff = (base) => {
+    const abs = last.v - base.v;
+    return { abs: Math.round(abs * 1000) / 1000, pct: def.points || !base.v ? null : Math.round((abs / base.v) * 1000) / 10 };
+  };
+  const m1 = diff(at(def.yoy || /monthly/i.test(def.label) ? 31 : 30));
+  const m3 = diff(at(92));
+  const move = def.points ? m1.abs : m1.pct;
+  const dir = move == null || Math.abs(move) < def.threshold ? "flat" : move > 0 ? "up" : "down";
+  const effect = dir === "flat" || def.up === "watch" ? (dir === "flat" ? "neutral" : "watch")
+    : (dir === "up") === (def.up === "tailwind") ? "tailwind" : "headwind";
+  return { latest: last.v, date: last.date, m1, m3, dir, effect, note: dir === "down" ? def.onDown : dir === "up" ? def.onUp : null };
+}
 
 // ================================================================ companies
 
@@ -237,6 +346,21 @@ export const CATEGORIES = {
       '(aluminium OR aluminum) (tariff OR "Section 232" OR "anti-dumping" OR duty)',
       '(CBAM OR "carbon border") (aluminium OR aluminum OR GCC OR Bahrain)',
       '(cable OR cables OR conductor) ("anti-dumping" OR tariff OR "local content" OR IKTVA)',
+    ],
+  },
+  macro: {
+    label: "Macro & economy",
+    match: /interest rates?|rate (?:cut|hike|decision)|federal reserve|\bthe fed\b|\bfed (?:rate|chair|policy)|central bank|inflation|recession|\bgdp\b|\bpmi\b|stimulus|oil prices?|crude|\bbrent\b|\bopec|dollar|\byuan\b|renminbi|\brupee\b|exchange rate|freight|shipping rates|container rates|red sea|suez|energy (?:costs?|prices?|crisis)|(?:gas|power|electricity) prices?|budget (?:deficit|surplus)|fiscal|economic (?:outlook|growth|slowdown)|slowdown|property (?:sector|market|crisis)|trade war|\bimf\b|التضخم|أسعار الفائدة|أسعار النفط|الميزانية/i,
+    needs: /alumin|metal|copper|commodit|cable|grid|infrastructure|smelter|\bgcc\b|gulf|saudi|bahrain|kuwait|oman|qatar|uae|china|chinese|india|construction|capex|projects?|electricity|power sector|الألمنيوم|الخليج|السعودية|البحرين|مشاريع/i,
+    queries: [
+      '(aluminium OR aluminum) (Fed OR "interest rate" OR dollar OR inflation OR recession) prices',
+      '(aluminium OR aluminum OR "base metals") China (demand OR stimulus OR "property sector" OR PMI OR exports)',
+      '("oil price" OR Brent OR OPEC) (Saudi OR GCC OR Gulf) (budget OR spending OR projects)',
+      '(aluminium OR aluminum) smelter ("energy costs" OR "power prices" OR "gas prices")',
+      '(freight OR "shipping rates" OR "Red Sea" OR "container rates") (metals OR aluminium OR aluminum)',
+      '(IMF OR "World Bank") (GCC OR Gulf OR Saudi OR Bahrain) (growth OR outlook OR "non-oil")',
+      '(copper OR aluminium OR aluminum) ("trade war" OR tariffs) (prices OR demand OR outlook)',
+      ['("أسعار النفط" OR "أسعار الفائدة") (الخليج OR السعودية OR البحرين) (الميزانية OR المشاريع)', "ar"],
     ],
   },
   midal: {
@@ -581,6 +705,30 @@ export const HEADLINE_NOISE =
 const OFFICIAL = /^(?:TED|UK Find a Tender|World Bank procurement|SAM\.gov|CanadaBuys)/;
 const ROLE = new Map(COMPANIES.map((c) => [c.name, c.role]));
 // How relevant an item is to an aluminium rod, conductor and cable maker based in the GCC (0–20).
+// Macro drivers named in a headline, for aluminium, LME, trade and macro news. The page explains
+// what each driver means for Midal.
+export const DRIVERS = {
+  rates: /interest rates?|rate (?:cut|hike|decision)|federal reserve|\bthe fed\b|\bfed (?:rate|chair|policy)|central bank|monetary policy|bond yields?|أسعار الفائدة/i,
+  dollar: /\bdollar\b|\busd\b|greenback|\byuan\b|renminbi|\brupee\b|exchange rate|currency|الدولار/i,
+  oil: /oil prices?|crude|\bbrent\b|\bopec|oil revenue|النفط/i,
+  china: /\bchina\b|chinese|الصين/i,
+  energy: /energy (?:costs?|prices?|crisis)|(?:gas|power|electricity) prices?|natural gas|\blng\b|power costs?/i,
+  trade: /tariff|section 232|anti-dumping|trade war|\bcbam\b|carbon border|import dut|sanction|رسوم|إغراق/i,
+  freight: /freight|shipping|red sea|suez|container rates|logistics|البحر الأحمر/i,
+  growth: /recession|\bgdp\b|inflation|slowdown|economic (?:outlook|growth)|growth (?:forecast|outlook)|\bpmi\b|\bimf\b|stimulus|property (?:sector|market|demand)|demand (?:outlook|slumps?|slowdown)|weak demand|التضخم/i,
+  fiscal: /budget|fiscal|government spending|public spending|deficit|surplus|sovereign|الميزانية/i,
+};
+const DRIVER_CATEGORIES = new Set(["macro", "aluminium", "metals", "policy"]);
+
+export function detectDrivers(i) {
+  if (!i.categories?.some((c) => DRIVER_CATEGORIES.has(c))) return [];
+  const text = `${i.title} ${i.description ?? ""}`;
+  const out = Object.keys(DRIVERS).filter((k) => DRIVERS[k].test(text));
+  // "China" alone is not a macro driver unless the item is about demand, output or exports.
+  if (out.includes("china") && !/demand|stimulus|property|pmi|export|output|production|economy|growth|overcapacity|الطلب|الإنتاج/i.test(text)) out.splice(out.indexOf("china"), 1);
+  return out;
+}
+
 export function scoreItem(i) {
   const t = `${i.title} ${i.description ?? ""}`;
   let s = 0;
@@ -670,6 +818,8 @@ export function mergeNews(existing, fetched, now = Date.now()) {
       item.markets = marketsOf(item.regions);
     }
     item.score = scoreItem(item);
+    const drivers = detectDrivers(item);
+    if (drivers.length) item.drivers = drivers; else delete item.drivers;
   }
   groupSimilar([...byKey.values()]);
   const cutoff = now - NEWS_RETENTION_DAYS * 86_400_000;
@@ -1231,6 +1381,33 @@ async function updatePrices(prevById, records) {
   return ok;
 }
 
+async function updateMacro(prevById, records) {
+  const stored = await readJson(MACRO_FILE, { series: {} });
+  const out = { generatedAt: new Date().toISOString(), source: "FRED, Federal Reserve Bank of St. Louis", indicators: [] };
+  const from = new Date(Date.now() - 400 * 86_400_000).toISOString().slice(0, 10);
+  let ok = 0;
+  for (const def of MACRO_SERIES) {
+    const prevRows = stored.indicators?.find((x) => x.key === def.key)?.series ?? [];
+    // CPI needs 13 months of history for a year-on-year figure.
+    const src = { id: `macro:${def.key}`, kind: "macro", label: `${def.label} (FRED ${def.fred})`, url: fredUrl(def.fred, def.yoy ? new Date(Date.now() - 800 * 86_400_000).toISOString().slice(0, 10) : from), run: async (url) => parseFredCsv(await get(url)) };
+    const { items, record } = await runSource(src, prevById.get(src.id), Date.now());
+    let series = prevRows;
+    if (items.length) {
+      const rows = (def.yoy ? toYoY(items) : items).filter((r) => r.date >= from);
+      series = rows;
+      ok += 1;
+      record.note = `latest ${rows.at(-1)?.date}`;
+    }
+    records.push(record);
+    log(record.status === "failed" ? "WARN" : "INFO", `[macro ${def.key}] ${record.status}${record.error ? `: ${record.error}` : ` · ${record.note ?? ""}`}`);
+    const { threshold, fred, ...meta } = def;
+    out.indicators.push({ ...meta, fred, source: `https://fred.stlouisfed.org/series/${fred}`, signal: macroSignal(def, series), series });
+    await jitter();
+  }
+  if (ok) await writeJsonAtomic(MACRO_FILE, out);
+  return ok;
+}
+
 async function updateNews(prevById, records, { resume }) {
   const existing = (await readJson(NEWS_FILE, {})).items ?? [];
   const now = Date.now();
@@ -1323,6 +1500,7 @@ async function main() {
   const newsRecords = [];
 
   const prices = args.has("--news-only") ? 0 : await updatePrices(prevById, priceRecords);
+  if (!args.has("--news-only")) await updateMacro(prevById, priceRecords);
   const news = args.has("--prices-only") || stopping ? { ok: 0, stopped: stopping } : await updateNews(prevById, newsRecords, { resume });
   if (news.stopped) process.exit(130);
 
