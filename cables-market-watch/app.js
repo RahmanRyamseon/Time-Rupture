@@ -31,12 +31,13 @@ const load = (f) => fetch(f, { cache: "no-cache" }).then((r) => (r.ok ? r.json()
 // (e.g. a plain static server), the page falls back to the snapshot the collector commits.
 const LIVE_URL = "api/live";
 const REFRESH_MS = 10 * 60 * 1000;
-const [live0, projectsData, watch, competitorsData, runReport] = await Promise.all([
+const [live0, projectsData, watch, competitorsData, runReport, macro] = await Promise.all([
   load(LIVE_URL),
   load("data/projects.json"),
   load("data/watchlist.json"),
   load("data/competitors.json"),
   load("data/run-report.json"),
+  load("data/macro.json"),
 ]);
 let liveMeta = live0?.news ? live0.live : null;
 let news = live0?.news ?? (await load("data/news.json"));
@@ -126,6 +127,12 @@ function brief() {
   const midal = month.filter((i) => i.categories.includes("midal"));
   out.push(midal.length ? `<strong>Midal mentions (30 days):</strong> ${midal.length}, latest: ${link(midal[0])}.` : "<strong>Midal mentions:</strong> none in the last 30 days.");
 
+  const moved = (macro?.indicators ?? []).filter((m) => m.signal && (m.signal.effect === "tailwind" || m.signal.effect === "headwind"));
+  if (moved.length) {
+    const tw = moved.filter((m) => m.signal.effect === "tailwind").length;
+    out.push(`<strong>Macro:</strong> ${tw} tailwind${tw === 1 ? "" : "s"}, ${moved.length - tw} headwind${moved.length - tw === 1 ? "" : "s"} for Midal over the last month — ${moved.slice(0, 4).map((m) => `${esc(m.label)} ${macroMove(m)} (${m.signal.effect})`).join(", ")}. <a href="#macro-h">See macro drivers</a>.`);
+  }
+
   if (al.length > 1) {
     const [p, l] = [al.at(-2), al.at(-1)];
     const spread = l.cash - l.m3;
@@ -135,6 +142,98 @@ function brief() {
   }
   $("brief").innerHTML = out.map((l) => `<li>${l}</li>`).join("");
 }
+
+// ================================================================ macro drivers
+
+// What each macro driver means for Midal (rules of thumb, shown next to macro news).
+const DRIVER_INFO = {
+  rates: ["Interest rates", "Rates set the cost of financing grid projects and of carrying aluminium stock; GCC rates follow the Fed through the currency pegs."],
+  dollar: ["Dollar & currencies", "A strong dollar weighs on LME aluminium and makes Midal's dollar-pegged prices dearer against Indian, Chinese and European rivals; weak rival currencies sharpen their export prices."],
+  oil: ["Oil & GCC revenue", "Oil revenue funds GCC and Iraqi utility budgets: higher oil means more room for transmission and substation spending, lower oil can delay tenders."],
+  china: ["China demand & exports", "China makes over half the world's aluminium: weak home demand pushes more cheap semis, rod and conductor into Midal's export markets; stimulus lifts prices."],
+  energy: ["Energy costs", "Power is roughly a third of smelting cost: dear energy in Europe curtails smelters and supports aluminium premiums, while GCC smelters keep a cost edge."],
+  trade: ["Trade & tariffs", "Tariffs, anti-dumping duties and CBAM change who can sell where: they can shut Midal out of a market or shield it from cheaper imports."],
+  freight: ["Freight & shipping", "Freight costs and Red Sea or Suez disruption raise delivered costs to Europe and the Americas, and can favour suppliers close to the buyer."],
+  growth: ["Growth & inflation", "Growth, inflation and PMIs drive metal demand and the interest-rate path, and so the pace of new grid and construction projects."],
+  fiscal: ["Government budgets", "Government budgets decide how much utilities can spend on grids; cuts or surpluses show up in tender pipelines months later."],
+};
+let driver = store.get("cmw:driver") || "";
+if (driver && !DRIVER_INFO[driver]) driver = "";
+const EFFECT = { tailwind: "Tailwind", headwind: "Headwind", watch: "Watch", neutral: "Stable" };
+
+const valueOf = (m, v) => (/^USD\//.test(m.unit) ? `$${fmt(v, m.decimals)}` : fmt(v, m.decimals));
+const unitOf = (m) => (m.unit === "%" ? "%" : m.unit === "index" ? "" : /^USD\//.test(m.unit) ? ` /${m.unit.slice(4)}` : ` ${m.unit}`);
+// Direction in neutral ink: whether a rise is good or bad depends on the indicator, so the badge carries that.
+function macroMove(m, which = "m1") {
+  const c = m.signal?.[which];
+  if (!c || c.abs == null) return "–";
+  const arrow = c.abs > 0 ? "▲" : c.abs < 0 ? "▼" : "■";
+  if (m.points) return `${arrow} ${c.abs > 0 ? "+" : ""}${fmt(c.abs, 2)} pt`;
+  return `${arrow} ${c.pct > 0 ? "+" : ""}${c.pct == null ? "0.0" : c.pct.toFixed(1)}%`;
+}
+function spark(series) {
+  const pts = series.slice(-90);
+  if (pts.length < 2) return "";
+  const vs = pts.map((r) => r.v), lo = Math.min(...vs), hi = Math.max(...vs);
+  const x = (i) => (i / (pts.length - 1)) * 100, y = (v) => 28 - ((v - lo) / (hi - lo || 1)) * 26;
+  return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map((r, i) => `${x(i).toFixed(1)},${y(r.v).toFixed(1)}`).join(" ")}" /></svg>`;
+}
+
+function renderMacro() {
+  const list = (macro?.indicators ?? []).filter((m) => m.signal);
+  if (!list.length) {
+    $("macro").innerHTML = '<p class="muted">Macro indicators load after the next data update.</p>';
+    $("macro-sum").textContent = "";
+  } else {
+    const n = (e) => list.filter((m) => m.signal.effect === e).length;
+    const plural = (k, w) => `${k} ${w}${k === 1 ? "" : "s"}`;
+    $("macro-sum").innerHTML = `Over the last month: <b class="eff tailwind">${plural(n("tailwind"), "tailwind")}</b> <b class="eff headwind">${plural(n("headwind"), "headwind")}</b> <b class="eff watch">${n("watch")} to watch</b> <b class="eff neutral">${n("neutral")} stable</b>`;
+    $("macro").innerHTML = list.map((m) => {
+      const sg = m.signal;
+      const opposite = { tailwind: "headwind", headwind: "tailwind" }[m.up];
+      const note = sg.note ?? (opposite ? `Little change in the last month. A clear rise would be a ${m.up} for Midal, a fall a ${opposite}.` : "Little change in the last month.");
+      return `<article class="tile macro-card eff-${sg.effect}">
+        <div class="mc-head"><span class="k">${esc(m.label)}</span><b class="eff ${sg.effect}">${EFFECT[sg.effect]}</b></div>
+        <div class="v">${valueOf(m, sg.latest)}<small>${esc(unitOf(m))}</small></div>
+        <div class="d">1M ${macroMove(m)} · 3M ${macroMove(m, "m3")}</div>
+        ${spark(m.series)}
+        <p class="mc-note">${esc(note)}</p>
+        <div class="mc-foot muted">as of ${shortDate(sg.date)} · <a href="${esc(m.source)}" target="_blank" rel="noopener">FRED ${esc(m.fred)}</a></div>
+      </article>`;
+    }).join("");
+  }
+  renderMacroNews();
+}
+
+function renderMacroNews() {
+  const tagged = allItems.filter((i) => visible(i) && (i.drivers ?? []).length && Date.parse(i.published) >= since(45));
+  const count = (k) => (k ? tagged.filter((i) => i.drivers.includes(k)).length : tagged.length);
+  $("drivers").innerHTML = [["", "All drivers"], ...Object.entries(DRIVER_INFO).map(([k, [l]]) => [k, l])]
+    .filter(([k]) => !k || count(k) || k === driver)
+    .map(([k, l]) => `<button data-driver="${k}" aria-pressed="${k === driver}">${esc(l)}<span class="n">${count(k)}</span></button>`)
+    .join("");
+  const list = tagged.filter((i) => !driver || i.drivers.includes(driver))
+    .sort((a, b) => Date.parse(b.published) - Date.parse(a.published));
+  $("macro-count").textContent = `${list.length} item${list.length === 1 ? "" : "s"} · last 45 days`;
+  $("macro-items").innerHTML = list.length
+    ? list.slice(0, 12).map((i) => {
+        const main = driver || i.drivers[0];
+        return `<li>
+          <div class="meta"><span>${fmtDate(i.published)}</span><span>${esc(i.publisher)}</span>${similarTag(i)}</div>
+          <h3>${link(i)}</h3>
+          <p class="impact"><b>For Midal:</b> ${esc(DRIVER_INFO[main][1])}</p>
+          <div class="tags">${i.drivers.map((d) => `<span class="tag t-driver">${esc(DRIVER_INFO[d][0])}</span>`).join("")}</div>
+        </li>`;
+      }).join("")
+    : '<li class="empty">No macro news for this driver in the last 45 days.</li>';
+}
+$("drivers").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  driver = b.dataset.driver;
+  store.set("cmw:driver", driver);
+  renderMacroNews();
+});
 
 // ================================================================ deal flow
 
@@ -511,7 +610,7 @@ $("markets").addEventListener("click", (e) => {
 });
 
 function renderAll() {
-  renderMarkets(); brief(); renderDeals(); projectsHint(); renderProjects(); renderCompetitors(); renderCats(); renderItems(); renderCompanies();
+  renderMarkets(); brief(); renderMacro(); renderDeals(); projectsHint(); renderProjects(); renderCompetitors(); renderCats(); renderItems(); renderCompanies();
 }
 renderAll();
 tiles(); charts(); priceTable(); renderWatch(); renderHealth();

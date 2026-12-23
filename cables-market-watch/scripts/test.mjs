@@ -1,6 +1,6 @@
 // Offline checks for the collector's parsers and merge logic: node cables-market-watch/scripts/test.mjs
 import assert from "node:assert/strict";
-import { parsePriceTable, mergeSeries, parseItems, mergeNews, detectRegions, detectStage, detectValue, classify, marketsOf, detectActor, COMPETITORS, parseTED, tedRelevant, parseCanadaBuys, parseCSV, mergeNews as merge2, fetchWithRetry, isPaused, buildSources, PAUSE_AFTER, summarize, parseFTS, parseWB, parseWBDate, parseSAM, fetchSAM, parseSitemap, titleFromSlug, isNoise, scoreItem, groupSimilar } from "./update.mjs";
+import { parsePriceTable, mergeSeries, parseItems, mergeNews, detectRegions, detectStage, detectValue, classify, marketsOf, detectActor, COMPETITORS, parseTED, tedRelevant, parseCanadaBuys, parseCSV, mergeNews as merge2, fetchWithRetry, isPaused, buildSources, PAUSE_AFTER, summarize, parseFTS, parseWB, parseWBDate, parseSAM, fetchSAM, parseSitemap, titleFromSlug, isNoise, scoreItem, groupSimilar, parseFredCsv, toYoY, macroSignal, MACRO_SERIES, detectDrivers } from "./update.mjs";
 
 const table = `<table><thead><tr class="shaded"><th>date</th><th>cash</th><th>3-month</th><th>stock</th></tr></thead><tbody>
 <tr>\n<td>03. November 2026</td>\n<td>3,082.00</td>\n<td>3,042.00</td>\n<td class="last">229,475</td>\n</tr>
@@ -275,5 +275,24 @@ assert.equal(wbD[0].deadline, "2026-12-15T00:00:00.000Z");
 const ftsD = parseFTS({ releases: [{ id: "1-2026", tag: ["tender"], date: "2026-11-05T00:00:00Z", buyer: { name: "SSEN" }, tender: { title: "132kV overhead line works", tenderPeriod: { endDate: "2026-11-25T13:00:00Z" }, items: [] } }] });
 assert.equal(ftsD[0].deadline, "2026-11-25T13:00:00.000Z");
 assert.equal(merge2([], wbD, Date.parse("2026-11-05"))[0].deadline, "2026-12-15T00:00:00.000Z");
+
+// Macro: FRED CSV parsing skips blank days; signals say whether a move helps or hurts Midal.
+const fred = parseFredCsv("observation_date,DCOILBRENTEU\n2026-11-14,95.10\n2026-11-17,.\n2026-11-18,\n2026-12-15,83.33\n");
+assert.deepEqual(fred, [{ date: "2026-11-14", v: 95.1 }, { date: "2026-12-15", v: 83.33 }]);
+const def = (k) => MACRO_SERIES.find((m) => m.key === k);
+const brent = macroSignal(def("brent"), fred);
+assert.equal(brent.dir, "down");
+assert.equal(brent.effect, "headwind", "falling oil squeezes GCC budgets");
+const usd = macroSignal(def("usd"), [{ date: "2026-11-18", v: 120 }, { date: "2026-12-18", v: 125 }]);
+assert.equal(usd.effect, "headwind", "a stronger dollar hurts");
+const inr = macroSignal(def("inr"), [{ date: "2026-11-18", v: 93.5 }, { date: "2026-12-18", v: 92.3 }]);
+assert.equal(inr.effect, "tailwind", "a stronger rupee blunts Indian rivals");
+assert.equal(macroSignal(def("ust10"), [{ date: "2026-11-20", v: 4.92 }, { date: "2026-12-21", v: 5.02 }]).effect, "neutral");
+assert.deepEqual(toYoY([{ date: "2025-11-01", v: 100 }, { date: "2026-10-01", v: 103 }, { date: "2026-11-01", v: 103.7 }]), [{ date: "2026-11-01", v: 3.7 }]);
+assert.deepEqual(detectDrivers({ title: "Copper drifts higher on suspension of Chilean mine and weaker dollar", categories: ["metals"] }), ["dollar"]);
+assert.deepEqual(detectDrivers({ title: "US tariff measures shift as Section 232 remains central to aluminium duties", categories: ["policy", "aluminium"] }), ["trade"]);
+assert.deepEqual(detectDrivers({ title: "China's aluminium output hits record as property demand slumps", categories: ["aluminium"] }), ["china", "growth"]);
+assert.deepEqual(detectDrivers({ title: "Chinese firm wins 400kV line contract", categories: ["projects"] }), [], "grid news is not macro");
+assert.ok(classify("Oil prices slide, putting Gulf budgets and projects under pressure").categories.includes("macro"));
 
 console.log("all checks passed");

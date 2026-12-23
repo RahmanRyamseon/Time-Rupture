@@ -10,6 +10,7 @@
     "aluminium": "Aluminium market",
     "metals": "Copper & LME",
     "policy": "Trade & policy",
+    "macro": "Macro & economy",
     "midal": "Midal mentions"
   },
   "markets": [
@@ -733,7 +734,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-23T05:57:17.301Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "885c5c1fdccb",
@@ -2969,7 +2973,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-22T16:46:14.743Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "china"
+      ]
     },
     {
       "id": "d133163997e5",
@@ -4464,7 +4471,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-22T16:46:14.743Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "b319bf85e0ca",
@@ -5190,7 +5200,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-22T16:46:14.743Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "0a9787215fb3",
@@ -5890,7 +5903,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-22T06:42:17.869Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "cc544780638b",
@@ -6210,7 +6226,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-22T16:46:14.743Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "2eac5fa2a56a",
@@ -6312,7 +6331,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-22T06:42:17.869Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "china"
+      ]
     },
     {
       "id": "5300b97d7c72",
@@ -6542,6 +6564,9 @@
       "deadline": null,
       "firstSeen": "2026-12-22T06:42:17.869Z",
       "score": 4,
+      "drivers": [
+        "trade"
+      ],
       "similar": 1
     },
     {
@@ -7716,7 +7741,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-22T06:42:17.869Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "4feacc4c598e",
@@ -8982,7 +9010,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-21T15:04:32.561Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "dollar"
+      ]
     },
     {
       "id": "7752bb1af552",
@@ -9139,6 +9170,9 @@
       "deadline": null,
       "firstSeen": "2026-12-21T22:38:55.331Z",
       "score": 4,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "65f50b526d0e"
     },
     {
@@ -9165,7 +9199,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-21T15:04:32.561Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "dollar"
+      ]
     },
     {
       "id": "42b711c7812e",
@@ -9821,7 +9858,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-21T22:38:55.331Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "2b682437fe57",
@@ -9990,7 +10030,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-21T15:04:32.561Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "dollar"
+      ]
     },
     {
       "id": "335b952206cb",
@@ -10089,6 +10132,9 @@
       "deadline": null,
       "firstSeen": "2026-12-21T15:04:32.561Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "similar": 10
     },
     {
@@ -10303,7 +10349,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-21T15:04:32.561Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "952be6e82c06",
@@ -11070,7 +11119,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-21T05:31:03.293Z",
-      "score": 1
+      "score": 1,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "3bbfef514256",
@@ -11625,6 +11677,9 @@
       "deadline": null,
       "firstSeen": "2026-12-21T15:04:32.561Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "similar": 1
     },
     {
@@ -11679,6 +11734,9 @@
       "deadline": null,
       "firstSeen": "2026-12-21T05:31:03.293Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "bceff988aeb1"
     },
     {
@@ -11806,7 +11864,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-21T22:38:55.331Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "fb7aa2ad16e4",
@@ -12949,6 +13010,9 @@
       "deadline": null,
       "firstSeen": "2026-12-16T08:14:35.372Z",
       "score": 1,
+      "drivers": [
+        "trade"
+      ],
       "similar": 2
     },
     {
@@ -13423,7 +13487,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-20T12:06:28.733Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "3f95edbd4868",
@@ -13551,6 +13618,9 @@
       "deadline": null,
       "firstSeen": "2026-12-19T12:00:26.551Z",
       "score": 0,
+      "drivers": [
+        "dollar"
+      ],
       "similar": 2
     },
     {
@@ -13846,6 +13916,9 @@
       "deadline": null,
       "firstSeen": "2026-12-20T12:06:28.733Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "bceff988aeb1"
     },
     {
@@ -14024,6 +14097,9 @@
       "deadline": null,
       "firstSeen": "2026-11-30T08:10:36.989Z",
       "score": 0,
+      "drivers": [
+        "dollar"
+      ],
       "dupOf": "8bd505f631c9"
     },
     {
@@ -14129,6 +14205,9 @@
       "deadline": null,
       "firstSeen": "2026-12-20T12:06:28.733Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "bceff988aeb1"
     },
     {
@@ -14307,7 +14386,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-21T15:04:32.561Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "9f401e24aea7",
@@ -14386,7 +14468,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-20T12:06:28.733Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "4427d7504d22",
@@ -14440,6 +14525,9 @@
       "deadline": null,
       "firstSeen": "2026-12-19T23:57:43.561Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "bceff988aeb1"
     },
     {
@@ -14691,6 +14779,9 @@
       "deadline": null,
       "firstSeen": "2026-12-19T21:17:18.391Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "bceff988aeb1"
     },
     {
@@ -14902,6 +14993,9 @@
       "deadline": null,
       "firstSeen": "2026-12-19T21:17:18.391Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "32280ee70934"
     },
     {
@@ -15304,6 +15398,9 @@
       "deadline": null,
       "firstSeen": "2026-12-19T17:03:43.007Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "bceff988aeb1"
     },
     {
@@ -15515,6 +15612,9 @@
       "deadline": null,
       "firstSeen": "2026-12-19T17:03:43.007Z",
       "score": 0,
+      "drivers": [
+        "oil"
+      ],
       "similar": 1
     },
     {
@@ -16207,7 +16307,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-19T12:00:26.551Z",
-      "score": 1
+      "score": 1,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "8421e5de355e",
@@ -17055,6 +17158,9 @@
       "deadline": null,
       "firstSeen": "2026-12-19T21:17:18.391Z",
       "score": 0,
+      "drivers": [
+        "oil"
+      ],
       "dupOf": "cba49419a789"
     },
     {
@@ -17341,6 +17447,9 @@
       "deadline": null,
       "firstSeen": "2026-12-19T05:05:23.897Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "bceff988aeb1"
     },
     {
@@ -17867,6 +17976,9 @@
       "deadline": null,
       "firstSeen": "2026-12-18T21:23:18.473Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "bceff988aeb1"
     },
     {
@@ -17984,6 +18096,9 @@
       "deadline": null,
       "firstSeen": "2026-12-03T17:21:10.736Z",
       "score": 0,
+      "drivers": [
+        "dollar"
+      ],
       "dupOf": "8bd505f631c9"
     },
     {
@@ -18034,6 +18149,9 @@
       "deadline": null,
       "firstSeen": "2026-12-18T21:23:18.473Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "bceff988aeb1"
     },
     {
@@ -18087,7 +18205,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-18T17:45:40.447Z",
-      "score": 3
+      "score": 3,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "3729e065d826",
@@ -18165,6 +18286,9 @@
       "deadline": null,
       "firstSeen": "2026-12-18T17:45:40.447Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "bceff988aeb1"
     },
     {
@@ -18260,7 +18384,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-18T21:23:18.473Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "9afd454b7b52",
@@ -19903,7 +20030,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-19T12:00:26.551Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "eb134aebe68f",
@@ -20284,7 +20414,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-18T17:45:40.447Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "65e61092c618",
@@ -20435,7 +20568,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-18T17:45:40.447Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "energy"
+      ]
     },
     {
       "id": "d6b96c5ccfb6",
@@ -22473,6 +22609,9 @@
       "deadline": null,
       "firstSeen": "2026-12-16T17:11:30.400Z",
       "score": 1,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "fb3035e562ba"
     },
     {
@@ -22981,7 +23120,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-18T00:35:29.501Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "0cdbc8a7a9c9",
@@ -23011,7 +23153,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-18T00:35:29.501Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "8cd309a357e2",
@@ -23521,6 +23666,9 @@
       "deadline": null,
       "firstSeen": "2026-12-18T09:33:25.161Z",
       "score": 0,
+      "drivers": [
+        "china"
+      ],
       "dupOf": "e373c7f78628"
     },
     {
@@ -23623,7 +23771,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-18T00:35:29.501Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "38f4b0275054",
@@ -23869,7 +24020,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-18T09:33:25.161Z",
-      "score": 4
+      "score": 4,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "cc62b1d51690",
@@ -23997,7 +24151,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-21T15:04:32.561Z",
-      "score": 1
+      "score": 1,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "f6bdf9ecb7e4",
@@ -24862,7 +25019,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-20T12:06:28.733Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "fiscal"
+      ]
     },
     {
       "id": "2240f3c3898c",
@@ -24957,7 +25117,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-17T19:47:57.041Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "dollar"
+      ]
     },
     {
       "id": "dffd0d02ee25",
@@ -25794,7 +25957,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-17T19:47:57.041Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "435fbfefa162",
@@ -26074,7 +26240,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-17T19:47:57.041Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "716be881e011",
@@ -26122,7 +26291,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-17T19:47:57.041Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "fiscal"
+      ]
     },
     {
       "id": "3b2f8d1b5082",
@@ -26223,7 +26395,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-17T12:58:52.602Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "54016631c892",
@@ -27232,7 +27407,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-17T12:58:52.602Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "b30ba51bda32",
@@ -29025,7 +29203,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-18T17:45:40.447Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "freight"
+      ]
     },
     {
       "id": "b12744bc9d36",
@@ -29173,7 +29354,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-17T12:58:52.602Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "growth"
+      ]
     },
     {
       "id": "96c4cb8c1762",
@@ -29519,7 +29703,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-17T12:58:52.602Z",
-      "score": 1
+      "score": 1,
+      "drivers": [
+        "dollar"
+      ]
     },
     {
       "id": "bccd1b65ee8e",
@@ -29574,7 +29761,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-17T19:47:57.041Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "515001869a43",
@@ -30072,6 +30262,9 @@
       "deadline": null,
       "firstSeen": "2026-12-17T12:58:52.602Z",
       "score": 1,
+      "drivers": [
+        "trade"
+      ],
       "similar": 4
     },
     {
@@ -30595,7 +30788,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-17T12:58:52.602Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "ee8dbfb4023c",
@@ -31086,7 +31282,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-19T21:17:18.391Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "oil"
+      ]
     },
     {
       "id": "1b5f045e3f87",
@@ -32208,7 +32407,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-16T23:39:16.820Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "e5b6d105e168",
@@ -33486,6 +33688,9 @@
       "deadline": null,
       "firstSeen": "2026-12-16T17:11:30.400Z",
       "score": 1,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "fb3035e562ba"
     },
     {
@@ -33642,6 +33847,9 @@
       "deadline": null,
       "firstSeen": "2026-12-16T17:11:30.400Z",
       "score": 1,
+      "drivers": [
+        "trade"
+      ],
       "similar": 5
     },
     {
@@ -33867,7 +34075,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-16T17:11:30.400Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "dollar"
+      ]
     },
     {
       "id": "9d3694dd0bc4",
@@ -34201,7 +34412,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-19T12:00:26.551Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "growth"
+      ]
     },
     {
       "id": "3a400363a6e7",
@@ -34491,6 +34705,9 @@
       "deadline": null,
       "firstSeen": "2026-12-16T17:11:30.400Z",
       "score": 1,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "201b8c461623"
     },
     {
@@ -34991,7 +35208,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-18T17:45:40.447Z",
-      "score": 2
+      "score": 2,
+      "drivers": [
+        "oil"
+      ]
     },
     {
       "id": "519194a02971",
@@ -35180,6 +35400,9 @@
       "deadline": null,
       "firstSeen": "2026-12-16T17:11:30.400Z",
       "score": 1,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "0371afec1238"
     },
     {
@@ -35437,6 +35660,9 @@
       "deadline": null,
       "firstSeen": "2026-12-16T17:11:30.400Z",
       "score": 1,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "0371afec1238"
     },
     {
@@ -36199,6 +36425,10 @@
       "deadline": null,
       "firstSeen": "2026-12-16T08:14:35.372Z",
       "score": 1,
+      "drivers": [
+        "dollar",
+        "trade"
+      ],
       "dupOf": "790b3ce5349d"
     },
     {
@@ -36521,6 +36751,9 @@
       "deadline": null,
       "firstSeen": "2026-12-16T08:14:35.372Z",
       "score": 1,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "201b8c461623"
     },
     {
@@ -36664,6 +36897,9 @@
       "deadline": null,
       "firstSeen": "2026-12-16T08:14:35.372Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "0371afec1238"
     },
     {
@@ -36807,6 +37043,9 @@
       "deadline": null,
       "firstSeen": "2026-12-16T08:14:35.372Z",
       "score": 1,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "201b8c461623"
     },
     {
@@ -36834,7 +37073,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-16T08:14:35.372Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "ddd2838642eb",
@@ -36911,6 +37153,9 @@
       "deadline": null,
       "firstSeen": "2026-12-16T08:14:35.372Z",
       "score": 1,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "790b3ce5349d"
     },
     {
@@ -36940,6 +37185,9 @@
       "deadline": null,
       "firstSeen": "2026-12-16T17:11:30.400Z",
       "score": 1,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "790b3ce5349d"
     },
     {
@@ -37036,6 +37284,9 @@
       "deadline": null,
       "firstSeen": "2026-12-16T08:14:35.372Z",
       "score": 1,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "0371afec1238"
     },
     {
@@ -37375,6 +37626,9 @@
       "deadline": null,
       "firstSeen": "2026-12-16T05:59:22.316Z",
       "score": 1,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "790b3ce5349d"
     },
     {
@@ -39231,6 +39485,9 @@
       "deadline": null,
       "firstSeen": "2026-12-16T05:59:22.316Z",
       "score": 1,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "201b8c461623"
     },
     {
@@ -40617,7 +40874,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-16T05:59:22.316Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "rates"
+      ]
     },
     {
       "id": "113c9e074f36",
@@ -41133,7 +41393,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-16T05:59:22.316Z",
-      "score": 3
+      "score": 3,
+      "drivers": [
+        "freight"
+      ]
     },
     {
       "id": "5fc5234fef2d",
@@ -41473,7 +41736,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-17T12:58:52.602Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "4153b19dfe23",
@@ -41521,7 +41787,8 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-15T13:34:27.714Z",
-      "score": 0
+      "score": 0,
+      "dupOf": "9713db0f7143"
     },
     {
       "id": "cfb8347c04f0",
@@ -42774,6 +43041,9 @@
       "deadline": null,
       "firstSeen": "2026-12-15T12:03:46.683Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "similar": 1
     },
     {
@@ -43026,7 +43296,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-15T12:03:46.683Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "604846804fcb",
@@ -43101,7 +43374,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-15T12:03:46.683Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "c94b92d1631c",
@@ -43128,7 +43404,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-17T12:58:52.602Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "daa16069bad0",
@@ -43579,6 +43858,9 @@
       "deadline": null,
       "firstSeen": "2026-12-15T12:03:46.683Z",
       "score": 4,
+      "drivers": [
+        "dollar"
+      ],
       "similar": 1
     },
     {
@@ -43605,6 +43887,9 @@
       "deadline": null,
       "firstSeen": "2026-12-15T12:03:46.683Z",
       "score": 4,
+      "drivers": [
+        "dollar"
+      ],
       "dupOf": "8a8f3c1bb687"
     },
     {
@@ -44306,6 +44591,9 @@
       "deadline": null,
       "firstSeen": "2026-12-16T08:14:35.372Z",
       "score": 1,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "201b8c461623"
     },
     {
@@ -44353,6 +44641,9 @@
       "deadline": null,
       "firstSeen": "2026-12-19T17:03:43.007Z",
       "score": 0,
+      "drivers": [
+        "dollar"
+      ],
       "dupOf": "f3f1c63213e2"
     },
     {
@@ -45348,7 +45639,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-15T12:03:46.683Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "8f6193df80d5",
@@ -45449,7 +45743,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-15T12:03:46.683Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "china"
+      ]
     },
     {
       "id": "05a8e526e0e3",
@@ -45478,7 +45775,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-16T05:59:22.316Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "770b315b8b6c",
@@ -46145,6 +46445,9 @@
       "deadline": null,
       "firstSeen": "2026-12-15T12:03:46.683Z",
       "score": 0,
+      "drivers": [
+        "dollar"
+      ],
       "similar": 2
     },
     {
@@ -48774,7 +49077,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-15T12:03:46.683Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "dollar"
+      ]
     },
     {
       "id": "e70b3957e42d",
@@ -49338,7 +49644,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-14T14:00:37.153Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "6a8d0f75d4c2",
@@ -49589,6 +49898,9 @@
       "deadline": null,
       "firstSeen": "2026-12-15T13:34:27.714Z",
       "score": 0,
+      "drivers": [
+        "dollar"
+      ],
       "dupOf": "314d53c188ef"
     },
     {
@@ -49895,7 +50207,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-14T14:00:37.153Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "energy"
+      ]
     },
     {
       "id": "6ea87844c986",
@@ -50065,7 +50380,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-14T14:00:37.153Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "c17699d215c1",
@@ -50292,7 +50610,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-14T14:00:37.153Z",
-      "score": 1
+      "score": 1,
+      "drivers": [
+        "china"
+      ]
     },
     {
       "id": "f6f650531b91",
@@ -50518,7 +50839,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-14T14:00:37.153Z",
-      "score": 1
+      "score": 1,
+      "drivers": [
+        "fiscal"
+      ]
     },
     {
       "id": "1289192c3b68",
@@ -50547,7 +50871,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-15T12:03:46.683Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "0b5d804b4b1b",
@@ -51402,7 +51729,11 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-14T14:00:37.153Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "rates",
+        "trade"
+      ]
     },
     {
       "id": "aac3965628d4",
@@ -52148,7 +52479,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-14T14:00:37.153Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "china"
+      ]
     },
     {
       "id": "0c60661ed976",
@@ -52227,6 +52561,9 @@
       "deadline": null,
       "firstSeen": "2026-12-11T23:25:09.067Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "similar": 2
     },
     {
@@ -52494,6 +52831,9 @@
       "deadline": null,
       "firstSeen": "2026-12-12T09:01:38.199Z",
       "score": 0,
+      "drivers": [
+        "oil"
+      ],
       "dupOf": "9fc956a2d7d3"
     },
     {
@@ -53396,7 +53736,10 @@
       "lang": "ar",
       "deadline": null,
       "firstSeen": "2026-12-13T21:28:48.311Z",
-      "score": 2
+      "score": 2,
+      "drivers": [
+        "freight"
+      ]
     },
     {
       "id": "4c9d749464f3",
@@ -55620,6 +55963,9 @@
       "deadline": null,
       "firstSeen": "2026-12-13T06:00:56.346Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "similar": 1
     },
     {
@@ -56146,6 +56492,9 @@
       "deadline": null,
       "firstSeen": "2026-12-16T05:59:22.316Z",
       "score": 0,
+      "drivers": [
+        "dollar"
+      ],
       "similar": 1
     },
     {
@@ -56355,7 +56704,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-12T14:47:58.027Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "8641c3120a18",
@@ -56634,7 +56986,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-01T16:04:59.790Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "china"
+      ]
     },
     {
       "id": "a156d7d6e675",
@@ -56840,6 +57195,9 @@
       "deadline": null,
       "firstSeen": "2026-12-12T09:01:38.199Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "3c54154ae55b"
     },
     {
@@ -57566,7 +57924,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-12T09:01:38.199Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "02d3f418a1ed",
@@ -58158,7 +58519,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-11T23:25:09.067Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "9e54b55d62bb",
@@ -58487,7 +58851,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-11T23:25:09.067Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "0b5c882d6091",
@@ -58567,7 +58934,10 @@
       "lang": "ar",
       "deadline": null,
       "firstSeen": "2026-12-12T09:01:38.199Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "46013e45c64f",
@@ -58841,7 +59211,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-11T23:25:09.067Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "energy"
+      ]
     },
     {
       "id": "07201d5c74f0",
@@ -58894,7 +59267,10 @@
       "lang": "ar",
       "deadline": null,
       "firstSeen": "2026-12-11T23:25:09.067Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "d9d9f82de500",
@@ -58944,6 +59320,9 @@
       "deadline": null,
       "firstSeen": "2026-12-11T23:25:09.067Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "bc35f1f795d9"
     },
     {
@@ -58972,6 +59351,9 @@
       "deadline": null,
       "firstSeen": "2026-12-11T23:25:09.067Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "bc35f1f795d9"
     },
     {
@@ -59001,7 +59383,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-15T12:03:46.683Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "9ef100d1b012",
@@ -59053,6 +59438,9 @@
       "deadline": null,
       "firstSeen": "2026-12-11T23:25:09.067Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "similar": 1
     },
     {
@@ -59082,7 +59470,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-11T23:25:09.067Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "39d51ecf7c74",
@@ -59285,6 +59676,9 @@
       "deadline": null,
       "firstSeen": "2026-12-11T23:25:09.067Z",
       "score": 0,
+      "drivers": [
+        "trade"
+      ],
       "dupOf": "0c745999eb07"
     },
     {
@@ -59775,7 +60169,7 @@
       "deadline": null,
       "firstSeen": "2026-12-11T23:25:09.067Z",
       "score": 1,
-      "dupOf": "34c15cedd45a"
+      "similar": 1
     },
     {
       "id": "b7100a5ea4f7",
@@ -62280,7 +62674,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-11T23:25:09.067Z",
-      "score": 1
+      "score": 1,
+      "drivers": [
+        "dollar"
+      ]
     },
     {
       "id": "c244ed761867",
@@ -62601,7 +62998,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-11T08:45:21.438Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "dollar"
+      ]
     },
     {
       "id": "f8fbb16c96aa",
@@ -62925,7 +63325,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "fiscal"
+      ]
     },
     {
       "id": "2c90b93800a5",
@@ -63180,7 +63583,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "growth"
+      ]
     },
     {
       "id": "d58da03804ab",
@@ -63235,6 +63641,9 @@
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
       "score": 0,
+      "drivers": [
+        "dollar"
+      ],
       "dupOf": "9fc956a2d7d3"
     },
     {
@@ -64297,6 +64706,9 @@
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
       "score": 0,
+      "drivers": [
+        "dollar"
+      ],
       "similar": 1
     },
     {
@@ -65030,7 +65442,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "4cdf0f58386a",
@@ -65227,7 +65642,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-16T17:11:30.400Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "dollar"
+      ]
     },
     {
       "id": "512615e29fb6",
@@ -67077,6 +67495,9 @@
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
       "score": 0,
+      "drivers": [
+        "dollar"
+      ],
       "dupOf": "2cb62499ad7c"
     },
     {
@@ -67229,7 +67650,7 @@
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
       "score": 2,
-      "similar": 2
+      "similar": 1
     },
     {
       "id": "9c0414f9f3de",
@@ -68682,8 +69103,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-15T12:03:46.683Z",
-      "score": 0,
-      "similar": 1
+      "score": 0
     },
     {
       "id": "d41f320fb403",
@@ -68736,8 +69156,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-10T09:36:14.449Z",
-      "score": 2,
-      "similar": 2
+      "score": 2
     },
     {
       "id": "5d6599617329",
@@ -69060,7 +69479,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-10T09:36:14.449Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "energy"
+      ]
     },
     {
       "id": "ef0388462a6c",
@@ -69082,7 +69504,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "rates"
+      ]
     },
     {
       "id": "61148ac0b551",
@@ -69266,7 +69691,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-10T07:11:46.717Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "china"
+      ]
     },
     {
       "id": "83d4c9dcb5ac",
@@ -69291,7 +69719,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-10T07:11:46.717Z",
-      "score": 2
+      "score": 2,
+      "drivers": [
+        "fiscal"
+      ]
     },
     {
       "id": "1fa3b09609b0",
@@ -69499,8 +69930,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-10T07:11:46.717Z",
-      "score": 2,
-      "similar": 1
+      "score": 2
     },
     {
       "id": "437b4eff8d9d",
@@ -69624,8 +70054,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-10T07:11:46.717Z",
-      "score": 2,
-      "similar": 2
+      "score": 2
     },
     {
       "id": "843ea878f426",
@@ -69669,8 +70098,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-10T07:11:46.717Z",
-      "score": 0,
-      "similar": 1
+      "score": 0
     },
     {
       "id": "d7eeb8350a13",
@@ -69746,6 +70174,9 @@
       "deadline": null,
       "firstSeen": "2026-12-10T07:11:46.717Z",
       "score": 0,
+      "drivers": [
+        "rates"
+      ],
       "similar": 1
     },
     {
@@ -69887,7 +70318,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-10T07:11:46.717Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "growth"
+      ]
     },
     {
       "id": "44bd58274149",
@@ -69909,7 +70343,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "energy"
+      ]
     },
     {
       "id": "01b1be87912b",
@@ -71362,7 +71799,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "9737bd7a6fe1",
@@ -71492,7 +71932,7 @@
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
       "score": 2,
-      "similar": 2
+      "similar": 1
     },
     {
       "id": "f090b64f7582",
@@ -71821,7 +72261,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "692da4f5d8c0",
@@ -72305,7 +72748,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "rates"
+      ]
     },
     {
       "id": "b3ed31516317",
@@ -72791,7 +73237,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-11T23:25:09.067Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "energy"
+      ]
     },
     {
       "id": "339ffeef2b02",
@@ -72817,7 +73266,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "china"
+      ]
     },
     {
       "id": "4a28c7ed2bb0",
@@ -73159,8 +73611,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-11T05:53:52.121Z",
-      "score": 1,
-      "similar": 3
+      "score": 1
     },
     {
       "id": "860c3985d78b",
@@ -73605,7 +74056,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
-      "score": 1
+      "score": 1,
+      "drivers": [
+        "dollar"
+      ]
     },
     {
       "id": "dfa30e471f7b",
@@ -74051,8 +74505,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
-      "score": 1,
-      "similar": 1
+      "score": 1
     },
     {
       "id": "9521d66fb222",
@@ -74970,7 +75423,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-10T07:11:46.717Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "ed23823494c4",
@@ -75162,7 +75618,9 @@
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
       "score": 0,
-      "similar": 1
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "f04bd82b3bb4",
@@ -75790,8 +76248,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
-      "score": 1,
-      "similar": 1
+      "score": 1
     },
     {
       "id": "a37035e399de",
@@ -75972,8 +76429,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-09T02:59:27.322Z",
-      "score": 2,
-      "similar": 1
+      "score": 2
     },
     {
       "id": "022ed2c8512e",
@@ -76285,7 +76741,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-09T20:49:28.460Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "rates"
+      ]
     },
     {
       "id": "4e226b530325",
@@ -77135,8 +77594,7 @@
       "lang": "ar",
       "deadline": null,
       "firstSeen": "2026-12-09T02:59:27.322Z",
-      "score": 0,
-      "similar": 1
+      "score": 0
     },
     {
       "id": "7e79cd2b5bf8",
@@ -77186,7 +77644,10 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-09T02:59:27.322Z",
-      "score": 0
+      "score": 0,
+      "drivers": [
+        "trade"
+      ]
     },
     {
       "id": "84971e2f9c49",
@@ -77210,8 +77671,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-09T02:59:27.322Z",
-      "score": 2,
-      "similar": 1
+      "score": 2
     },
     {
       "id": "87cbff90f1a9",
@@ -77416,8 +77876,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-09T02:59:27.322Z",
-      "score": 2,
-      "similar": 1
+      "score": 2
     },
     {
       "id": "ce5ad130b364",
