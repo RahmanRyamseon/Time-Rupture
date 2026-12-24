@@ -1,8 +1,64 @@
 {
-  "generatedAt": "2026-12-23T10:24:56.145Z",
+  "generatedAt": "2026-12-24T10:39:45.204Z",
   "retentionDays": 120,
-  "count": 89,
+  "count": 91,
   "items": [
+    {
+      "id": "11ea700148d5",
+      "title": "Indias Digital Privacy Push Gains Momentum, 13 Firms Apply To Become Consent Managers",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPbDE0SW1sZGlZbnFudE1HQjB3NHdWcDB4TEVSMHlmX3VOZkVySWNSam1qOUFWOFE2NUt2bTZhVzlBR1VMWk9hMXNsd1NLdkgtMGNoOEZ2VVc0UVpxNngwaWkzRVZXYlh0X3JoTDZmcVRnbmdiZWRTN2lKck1JVDJaOE40ZFZ1NGw0VG1SdW1pS3ZyaVFNSWhWNWdCSVV2RkEzMTFwZVRmQzY3MDVkNVg3TWQyTUFwX284Xy05NVoydFdLaTDSAcgBQVVfeXFMUHROOXczZjNPaS1LQURsZFUyQi1QT2xCTV9veUc3bUVudW14RlhiaC13NWluMEVGU3haWktFTlN0Vm1xWUREMWdHc1hhUmJKS3FPU1RIUjRvamt0bXc5S1JsTWVoOGVtb05pdlZwbWdjX2hYMHNRWi02MU1OdHVDTHNhZG5jalkwb0hyU3FXRGlzOFg3bkFrUDdOSWMxMGVpbkFiVk8zYzNUWGRHX2o2V2hNMnhFYzNVbGJSLUZGd2ZpSkV4WkNWR2Y?oc=5",
+      "publisher": "Free Press Journal",
+      "publisherUrl": "https://www.freepressjournal.in",
+      "published": "2026-12-24T06:50:50.000Z",
+      "description": "",
+      "countries": [
+        "SA"
+      ],
+      "category": "news",
+      "firstSeen": "2026-12-24T10:39:45.202Z"
+    },
+    {
+      "id": "3e6c038e37fc",
+      "title": "Singapore to act against data protection failures amid rise in cyber incidents",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPTDlvYlBHRno3dXdIVDNzdlNXdTFkNDNka19ZNHNwY3NnR25TS0JPbnF3emRSQnRaSjhwbFdWTUNRZll1Nm1UZmFuLXk2alRFZzE4by15WXVqdDd1RTRBUGZ6OVF0MXNnWTlzaFV2TUlVZGp3ekt1d0ZWYXJ4YlVsVEx4dXRKNlltSEIzSkJscmhjLVJKMGJReXNITThHckhRM09ZSkEtYjBWNDdaSGhrYk9VYmp0OUMxMUt3bDJraVI0M015YXc?oc=5",
+      "publisher": "The Peninsula Qatar",
+      "publisherUrl": "https://thepeninsulaqatar.com",
+      "published": "2026-12-23T10:07:35.000Z",
+      "description": "",
+      "countries": [
+        "QA"
+      ],
+      "category": "news",
+      "firstSeen": "2026-12-24T10:39:45.202Z"
+    },
+    {
+      "id": "501aaef7d296",
+      "title": "Proton VPN's no-log policy explored – how secure is your personal data with Proton?",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZXNGNEJLTXNjcHN6SWh0dERtTG9xWGY2T0dqem1uZmxFUk8ySno4QVJ3ZGppN0x4aThwS3JoakFaVWtJTjc1Vlp4ZzdHQjk1a2dVVS1rdVlpalBqa0FtR1haUjU4Q0FTTE5lQVRTUGREYVpvXy1aa2VrSWhuV0xJUzEyVmNWUGVOQmx4LWM0WVBPWWtWM0x6YWdGZ1pKcTI5T2NZWjRmV0hVNlo1UURTZmZKVWhDa0l1dkU1Y2loNA?oc=5",
+      "publisher": "TechRadar",
+      "publisherUrl": "https://www.techradar.com",
+      "published": "2026-12-22T15:50:10.000Z",
+      "description": "",
+      "countries": [
+        "SA"
+      ],
+      "category": "news",
+      "firstSeen": "2026-12-18T09:50:17.344Z"
+    },
+    {
+      "id": "650d84ca5092",
+      "title": "DIFC Announces Enactment Of Updated Data Protection Regulations",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQOENmdXNXWDhaMzlmWjE5OENqT2VucDdsSVBFODZ5cU1KbFJKUHMzLURMMVZnM2M4aDh2aEJ3cHhiYXhqSUlVYVBjSG1QNFFaUTN0LXhNR0Vpa2wzMG95N3h5WHduNnlXRmRxOFNpRjBhOGViN3ZadVJKNldfZjN0V0NKT1doR25YMTlObkhMT1dwTlBDMkUteA?oc=5",
+      "publisher": "Mena FN",
+      "publisherUrl": "https://menafn.com",
+      "published": "2026-12-22T12:00:17.000Z",
+      "description": "",
+      "countries": [
+        "AE"
+      ],
+      "category": "news",
+      "firstSeen": "2026-12-23T10:24:56.143Z"
+    },
     {
       "id": "c66990336cde",
       "title": "Cyberattack exposes personal data of tens of thousands of journalists in France: Report",
@@ -30,20 +86,6 @@
       ],
       "category": "news",
       "firstSeen": "2026-12-22T10:28:54.090Z"
-    },
-    {
-      "id": "650d84ca5092",
-      "title": "DIFC announces enactment of updated data protection regulations",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOREpLY1pRX3pfbXRUTFVld2RfeGNUNjJXV2FTUVdVdUt1alRTODY1LS0tcFVaNmRTcWxsLThzUjFTWWhMV0RsblpTZWY5cEdBUDFNSDBiclJTT0JUbjhRckdkNHdZMDhQMWNzNzh2TWVkbWZWWVE1OW9WUWx2bS1pQXVlUTdOS0NmN2ZsRm5RNTJWelY3ejduTzJLeWdhTUlnMUhELXdqSklwNDdZN1Nj?oc=5",
-      "publisher": "Zawya",
-      "publisherUrl": "https://www.zawya.com",
-      "published": "2026-12-22T06:49:00.000Z",
-      "description": "",
-      "countries": [
-        "GCC"
-      ],
-      "category": "news",
-      "firstSeen": "2026-12-23T10:24:56.143Z"
     },
     {
       "id": "5c2dbc2d3a0b",
@@ -114,20 +156,6 @@
       ],
       "category": "news",
       "firstSeen": "2026-12-20T09:33:02.883Z"
-    },
-    {
-      "id": "501aaef7d296",
-      "title": "Proton VPN's no-log policy explored – how secure is your personal data with Proton?",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZXNGNEJLTXNjcHN6SWh0dERtTG9xWGY2T0dqem1uZmxFUk8ySno4QVJ3ZGppN0x4aThwS3JoakFaVWtJTjc1Vlp4ZzdHQjk1a2dVVS1rdVlpalBqa0FtR1haUjU4Q0FTTE5lQVRTUGREYVpvXy1aa2VrSWhuV0xJUzEyVmNWUGVOQmx4LWM0WVBPWWtWM0x6YWdGZ1pKcTI5T2NZWjRmV0hVNlo1UURTZmZKVWhDa0l1dkU1Y2loNA?oc=5",
-      "publisher": "TechRadar",
-      "publisherUrl": "https://www.techradar.com",
-      "published": "2026-12-18T15:44:58.000Z",
-      "description": "",
-      "countries": [
-        "SA"
-      ],
-      "category": "news",
-      "firstSeen": "2026-12-18T09:50:17.344Z"
     },
     {
       "id": "c6c85cd59363",
