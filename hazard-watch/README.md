@@ -37,7 +37,7 @@ once the connection is back.
 runs it in the browser with transformers.js on WebGPU. It is used when there is no internet, when the server cannot be reached,
 or when "Always check on this device" is on. A model this small invents problems when asked to write a report, so it only
 answers the yes or no questions in `public/checklist.js`; titles, risk scores and fixes are fixed there. Offline there is no 5S score and no check for vehicles near people.
-How often it is right: `bench/on-device.md`.
+How often it is right: `bench/on-device.md`, and `bench/ppe.md` for hard hats online.
 
 `build.mjs` copies the runtime from npm into `public/vendor` at deploy time, so the page loads no code from other sites.
 
