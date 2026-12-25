@@ -17,6 +17,12 @@ let checked = 0, skipped = 0;
 let kept = [];               // a thinned-out record of checked frames, for the end-of-video report
 let events = [];
 
+// ---------- the site's own rules ----------
+const RULES = { hats: "checked", vests: "checked", walkways: "checked", stack: "valueAsNumber" };
+const rules = () => Object.fromEntries(Object.entries(RULES).map(([k, prop]) => [k, $(`rule-${k}`)[prop]]).filter(([, v]) => !Number.isNaN(v)));
+for (const [k, v] of Object.entries(JSON.parse(localStorage.getItem("hazard-rules") ?? "{}"))) if (RULES[k]) $(`rule-${k}`)[RULES[k]] = v;
+$("rules").addEventListener("change", () => { if ($("rule-stack").checkValidity()) localStorage.setItem("hazard-rules", JSON.stringify(rules())); });
+
 // ---------- access code ----------
 const fromLink = new URLSearchParams(location.hash.slice(1)).get("code");
 if (fromLink) { code = fromLink; history.replaceState(null, "", location.pathname); }
@@ -29,7 +35,7 @@ async function server(frames, path = "/api/check") {
   const r = await fetch(path, {
     method: "POST", signal: AbortSignal.timeout(path === "/api/report" ? 90000 : 45000),
     headers: { "content-type": "application/json", "x-access-code": code },
-    body: JSON.stringify({ frames }),
+    body: JSON.stringify({ frames, rules: rules() }),
   });
   const body = await r.json().catch(() => ({}));
   if (!r.ok) throw Object.assign(new Error(body.error ?? `The server answered ${r.status}.`), { status: r.status });
@@ -39,10 +45,10 @@ async function server(frames, path = "/api/check") {
 // The server when it can be reached, this device when it cannot or when the user prefers it.
 const here = () => ready() && ($("here").checked || !navigator.onLine);
 async function api(shots, path = "/api/check") {
-  if (here()) return checkHere(shots, path);
+  if (here()) return checkHere(shots, path, rules());
   try { return await server(shots.map(base64), path); } catch (e) {
     if (e.status || e.name === "TimeoutError" || !ready()) throw e;
-    return checkHere(shots, path);
+    return checkHere(shots, path, rules());
   }
 }
 

@@ -45,9 +45,9 @@ export async function remove() {
 }
 
 /** Same answers as the server's /api/check and /api/report, from the fixed checklist. */
-export async function checkHere(dataUrls, path) {
+export async function checkHere(dataUrls, path, rules) {
   const live = path === "/api/check";
-  const questions = (live ? liveChecks : CHECKS).map((c) => [c.key, c.ask]);
+  const questions = (live ? liveChecks : CHECKS).filter((c) => c.key !== "hat" || rules.hats).map((c) => [c.key, c.ask]);
   const all = [];
   for (const url of live ? dataUrls.slice(-1) : dataUrls) {
     const jpeg = atob(url.split(",")[1]);

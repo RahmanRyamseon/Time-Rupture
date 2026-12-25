@@ -1,12 +1,28 @@
 # Hazard Watch
 
-A web page that reads a live video in the browser and flags workplace hazards as they appear, and writes a
-full safety, 5S and risk report on a photo or video. The live check uses
-the prompt and the six hazard classes from the Phase 0 bench (`bench/`).
+A web page for factories, workshops and warehouses. It reads a live video in the browser and flags safety violations as
+they appear, and writes a full safety, 5S and risk report on a photo or video. The live check shares its prompt with the
+Phase 0 bench (`bench/`).
 
 **Not validated.** The bench gate is recall of at least 85% and false alarms of at most 10% on 200 hand-labelled
 frames. Until `score` prints PASS on the live tool, treat every result as a demo. Do not point it at private
 cameras before face blurring exists: each checked frame is sent to an AI model.
+
+## Site rules
+
+The model writes down what it sees: whether each machine's covers are shut, how high each forklift load is, and each person's
+head, vest and position. `violations()` in `src/worker.js` then applies the site's own rules, set on the page under "Your
+site's rules" and sent with each check:
+
+| Rule | Default |
+|---|---|
+| Hard hats required | on |
+| Hi-vis vests required | off |
+| Stay on marked walkways | off |
+| Forklift stack, at most | 2 high |
+
+An open door, guard or panel on a machine is always reported. `hazard_bench.py classify` without `--url` asks Claude directly
+and skips these rules, so use `--url` to measure the tool.
 
 ## How it works
 

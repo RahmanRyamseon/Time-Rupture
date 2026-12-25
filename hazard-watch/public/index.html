@@ -35,8 +35,8 @@
       <video id="video" playsinline muted></video>
       <img id="photo" alt="The photo being checked" hidden>
       <div class="empty" id="empty">
-        <p class="lead">Add a photo or video</p>
-        <p>You get a list of the hazards, how serious each one is, and what to do about it.</p>
+        <p class="lead">Add a photo or video from your plant</p>
+        <p>For factories, workshops and warehouses. You get a list of the violations, how serious each one is, and what to do about it.</p>
       </div>
     </div>
 
@@ -57,6 +57,12 @@
       <p class="hint">For YouTube, choose Allow when the browser asks to share this tab. That is how the tool sees the video.</p>
     </form>
     <label id="camera-pick" hidden>Camera <select id="camera"></select></label>
+    <details class="settings" id="rules"><summary>Your site's rules</summary><div>
+      <label><input type="checkbox" id="rule-hats" checked> Hard hats required</label>
+      <label><input type="checkbox" id="rule-vests"> Hi-vis vests required</label>
+      <label><input type="checkbox" id="rule-walkways"> Stay on marked walkways</label>
+      <label>Forklift stack, at most <input type="number" id="rule-stack" min="1" max="9" value="2" required> high</label>
+    </div></details>
     <details class="settings"><summary>Settings</summary><div>
       <label>Check every <select id="interval">
         <option value="2">2 seconds</option><option value="3" selected>3 seconds</option>

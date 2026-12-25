@@ -4,6 +4,9 @@ const K = "#16201e";
 const tri = (g) => `<path d="M24 4 46 43H2z" fill="#f9a800" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>${g}`;
 const box = (fill, g) => `<rect x="2" y="2" width="44" height="44" rx="3" fill="${fill}"/>${g}`;
 const GLYPH = {
+  machine_unsafe: tri(`<g fill="none" stroke="${K}" stroke-width="3"><circle cx="24" cy="28" r="5.500"/><path d="M24 18.500v3M24 34.500v3M14.500 28h3M30.500 28h3M17.300 21.300l2.200 2.200M28.500 32.500l2.200 2.200M17.300 34.700l2.200-2.200M28.500 23.500l2.200-2.200"/></g>`),
+  unsafe_load: tri(`<g fill="${K}"><path d="M20 15h8v7h-8zM19 23h9v7h-9zM17 31h10v7H17z"/><path d="M30 24h2.500v14H30z"/></g>`),
+  outside_walkway: tri(`<g fill="${K}"><circle cx="24" cy="17.500" r="2.600"/><path d="M22 21.500h4v8h-4z"/></g><path d="M23 29l-3 8M25 29l3 8M13 39l3-7M35 39l-3-7" stroke="${K}" stroke-width="2.200" stroke-linecap="round" fill="none"/>`),
   vehicle_pedestrian: tri(`<g fill="${K}"><path d="M14 36v-7h4v-7h7l3 7v7z"/><path d="M29.500 20h2v14h5v2h-7z"/></g><g fill="#f9a800"><path d="M20 24h3.700l1.800 5H20z"/></g><g fill="${K}" stroke="#f9a800"><circle cx="17.500" cy="37" r="2.800"/><circle cx="25.500" cy="37" r="2.800"/></g>`),
   spill: tri(`<g fill="${K}"><path d="M24 15c4 6 5.500 8.500 5.500 11a5.500 5.500 0 0 1-11 0c0-2.500 1.500-5 5.500-11z"/><ellipse cx="24" cy="36.500" rx="11" ry="2.500"/></g>`),
   working_at_height: tri(`<g stroke="${K}" stroke-width="2.200" stroke-linecap="round" fill="none"><path d="M20 38 23 21M28 38 25 21M20.700 34h6.600M21.400 30h5.200M22 26h4"/></g><circle cx="24" cy="16" r="2.800" fill="${K}"/>`),

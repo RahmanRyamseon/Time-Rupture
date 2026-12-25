@@ -36,6 +36,24 @@ test("an unusable answer throws instead of reading as no hazard", () => {
   }
 });
 
+test("the site's rules turn what was seen into violations", () => {
+  const seen = { scene: "shop floor", hazards: [
+      { class: "ppe_missing", severity: "medium", evidence: "worker without a hard hat" }, { class: "ppe_missing", severity: "low", evidence: "no gloves at the press" }],
+    machines: [{ where: "press", covers: "one open" }, { where: "lathe", covers: "cannot tell" }],
+    loads: [{ where: "forklift", stacked: 3, top: "cannot tell" }],
+    people: [{ where: "aisle", head: "bare", vest: "no", standing: "in a vehicle lane" }, { where: "desk", head: "cannot tell", vest: "yes", standing: "elsewhere" }] };
+  const found = (rules) => parseReview(chat(JSON.stringify(seen)), rules).hazards.map((h) => h.class + ": " + h.evidence);
+  assert.deepEqual(found({ hats: false, vests: false, walkways: false, stack: 3 }), ["machine_unsafe: Open door, guard or panel: press", "ppe_missing: no gloves at the press"]);
+  assert.deepEqual(found({ hats: true, vests: true, walkways: true, stack: 2 }).slice(1, 5),
+    ["unsafe_load: Load stacked too high: forklift", "outside_walkway: On foot in a vehicle lane: aisle", "ppe_missing: No hard hat: aisle", "ppe_missing: No hi-vis vest: aisle"]);
+});
+
+test("rules from the page are used, and bad ones ignored", async () => {
+  const AI = { run: async () => chat('{"hazards":[],"scene":"x","people":[{"where":"a","head":"bare","vest":"no","standing":"elsewhere"}]}') };
+  const count = async (rules) => (await (await post({ frames: ["/9j/x"], rules }, "s3cret", env({ AI }))).json()).hazards.length;
+  assert.deepEqual([await count(undefined), await count({ hats: false }), await count({ hats: "no", stack: null }), await count({ vests: true })], [1, 0, 1, 2]);
+});
+
 test("access, limits and input checks", async () => {
   assert.equal((await post({ frames: [] })).status, 200);
   assert.equal((await post({ frames: [] }, "wrong")).status, 401);

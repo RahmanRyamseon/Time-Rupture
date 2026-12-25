@@ -1,6 +1,9 @@
 // Pure logic, kept free of the DOM so test/logic.test.mjs can run it in Node.
 
 export const CLASSES = {
+  machine_unsafe: "Machine open or unguarded",
+  unsafe_load: "Unsafe load",
+  outside_walkway: "Outside the walkway",
   vehicle_pedestrian: "Vehicle near a person",
   ppe_missing: "Missing protective gear",
   blocked_exit: "Blocked exit",
