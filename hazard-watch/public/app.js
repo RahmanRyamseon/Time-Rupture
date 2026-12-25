@@ -200,7 +200,7 @@ async function report(shots) {
   const from = source;
   const photo = from.kind === "photo";
   $("full").disabled = true; $("full").textContent = "Writing report";
-  if (photo) show("idle", "Checking", "Reading the photo", "This takes a few seconds.");
+  if (photo) show("idle", "Checking", "Reading the photo", "This takes up to 20 seconds.");
   try {
     const r = await api(shots.map(base64), "/api/report");
     if (source !== from) return;

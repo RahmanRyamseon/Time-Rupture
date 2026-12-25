@@ -50,7 +50,9 @@ export const FIVE_S = ["sort", "set_in_order", "shine", "standardise", "sustain"
 const REPORT_SYSTEM = `You are a workplace safety and 5S auditor. Assess the place shown in the picture.
 
 Go through every aspect in turn: ${ASPECTS.join("; ")}.
-Report each problem you can actually see, at most 10, never the same problem twice. Do not guess at
+Report each problem you can actually see, at most 10. Problems that
+share one cause or one fix are a single finding. Look at what each ladder, load or stack rests on, and at
+overhead wires, cables and stored fuel or other material that could burn. Do not guess at
 what is outside the picture or too unclear to tell. An empty findings list is correct for a place with
 no visible problem.
 
