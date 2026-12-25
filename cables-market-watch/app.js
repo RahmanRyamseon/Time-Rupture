@@ -63,7 +63,7 @@ const since = (days) => Date.now() - days * DAY;
 const isNew = (i) => lastVisit && Date.parse(i.firstSeen) > lastVisit;
 const link = (i) => `<a href="${esc(i.url)}" target="_blank" rel="noopener"${i.lang === "ar" ? ' dir="rtl" lang="ar"' : ""}>${esc(i.title)}</a>`;
 // Deal flow keeps grid, tender and competitor news; demand items only when they name a tracked company.
-const DEAL_CATS = ["projects", "tenders", "competitors", "midal"];
+const DEAL_CATS = ["projects", "tenders", "competitors"];
 const isDeal = (i) => i.stage && (i.categories.some((c) => DEAL_CATS.includes(c)) || (i.companies ?? []).length > 0);
 const OFFICIAL = /^(?:TED|UK Find a Tender|World Bank procurement|SAM\.gov|CanadaBuys)/;
 const isOfficial = (i) => OFFICIAL.test(i.publisher ?? "");
@@ -111,7 +111,7 @@ function brief() {
   }
 
   const topWeek = week.filter((i) => visible(i) && (i.score ?? 0) >= 5).sort((a, b) => (b.score ?? 0) - (a.score ?? 0)).slice(0, 5);
-  if (topWeek.length) out.push(`<strong>Most relevant to Midal this week</strong> (conductors, rod, HV lines, GCC, competitors):<ul>${topWeek.map((i) => `<li>${stageBadge(i.stage)} ${link(i)} <span class="muted">· ${esc(i.publisher)}</span></li>`).join("")}</ul>`);
+  if (topWeek.length) out.push(`<strong>Most relevant this week</strong> (conductors, rod, HV lines, GCC, competitors):<ul>${topWeek.map((i) => `<li>${stageBadge(i.stage)} ${link(i)} <span class="muted">· ${esc(i.publisher)}</span></li>`).join("")}</ul>`);
   const closing = items.filter((i) => visible(i) && isOpen(i) && daysLeft(i) <= 14).sort((a, b) => Date.parse(a.deadline) - Date.parse(b.deadline));
   if (closing.length) out.push(`<strong>Open tenders closing in the next 14 days:</strong> ${closing.length}<ul>${closing.slice(0, 3).map((i) => `<li>${link(i)} — ${closes(i)}</li>`).join("")}</ul>`);
 
@@ -124,13 +124,11 @@ function brief() {
   const gov = week.filter((i) => i.categories.includes("government"));
   if (gov.length) out.push(`<strong>Government &amp; utility plans:</strong> ${gov.length} new item${gov.length === 1 ? "" : "s"} this week, latest: ${link(gov[0])}.`);
 
-  const midal = month.filter((i) => i.categories.includes("midal"));
-  out.push(midal.length ? `<strong>Midal mentions (30 days):</strong> ${midal.length}, latest: ${link(midal[0])}.` : "<strong>Midal mentions:</strong> none in the last 30 days.");
 
   const moved = (macro?.indicators ?? []).filter((m) => m.signal && (m.signal.effect === "tailwind" || m.signal.effect === "headwind"));
   if (moved.length) {
     const tw = moved.filter((m) => m.signal.effect === "tailwind").length;
-    out.push(`<strong>Macro:</strong> ${tw} tailwind${tw === 1 ? "" : "s"}, ${moved.length - tw} headwind${moved.length - tw === 1 ? "" : "s"} for Midal over the last month — ${moved.slice(0, 4).map((m) => `${esc(m.label)} ${macroMove(m)} (${m.signal.effect})`).join(", ")}. <a href="#macro-h">See macro drivers</a>.`);
+    out.push(`<strong>Macro:</strong> ${tw} tailwind${tw === 1 ? "" : "s"}, ${moved.length - tw} headwind${moved.length - tw === 1 ? "" : "s"} for GCC conductor makers over the last month — ${moved.slice(0, 4).map((m) => `${esc(m.label)} ${macroMove(m)} (${m.signal.effect})`).join(", ")}. <a href="#macro-h">See macro drivers</a>.`);
   }
 
   if (al.length > 1) {
@@ -145,14 +143,14 @@ function brief() {
 
 // ================================================================ macro drivers
 
-// What each macro driver means for Midal (rules of thumb, shown next to macro news).
+// What each macro driver means for GCC conductor makers (rules of thumb, shown next to macro news).
 const DRIVER_INFO = {
   rates: ["Interest rates", "Rates set the cost of financing grid projects and of carrying aluminium stock; GCC rates follow the Fed through the currency pegs."],
-  dollar: ["Dollar & currencies", "A strong dollar weighs on LME aluminium and makes Midal's dollar-pegged prices dearer against Indian, Chinese and European rivals; weak rival currencies sharpen their export prices."],
+  dollar: ["Dollar & currencies", "A strong dollar weighs on LME aluminium and makes dollar-pegged GCC prices dearer against Indian, Chinese and European rivals; weak rival currencies sharpen their export prices."],
   oil: ["Oil & GCC revenue", "Oil revenue funds GCC and Iraqi utility budgets: higher oil means more room for transmission and substation spending, lower oil can delay tenders."],
-  china: ["China demand & exports", "China makes over half the world's aluminium: weak home demand pushes more cheap semis, rod and conductor into Midal's export markets; stimulus lifts prices."],
+  china: ["China demand & exports", "China makes over half the world's aluminium: weak home demand pushes more cheap semis, rod and conductor into GCC makers' export markets; stimulus lifts prices."],
   energy: ["Energy costs", "Power is roughly a third of smelting cost: dear energy in Europe curtails smelters and supports aluminium premiums, while GCC smelters keep a cost edge."],
-  trade: ["Trade & tariffs", "Tariffs, anti-dumping duties and CBAM change who can sell where: they can shut Midal out of a market or shield it from cheaper imports."],
+  trade: ["Trade & tariffs", "Tariffs, anti-dumping duties and CBAM change who can sell where: they can shut GCC makers out of a market or shield them from cheaper imports."],
   freight: ["Freight & shipping", "Freight costs and Red Sea or Suez disruption raise delivered costs to Europe and the Americas, and can favour suppliers close to the buyer."],
   growth: ["Growth & inflation", "Growth, inflation and PMIs drive metal demand and the interest-rate path, and so the pace of new grid and construction projects."],
   fiscal: ["Government budgets", "Government budgets decide how much utilities can spend on grids; cuts or surpluses show up in tender pipelines months later."],
@@ -191,7 +189,7 @@ function renderMacro() {
     $("macro").innerHTML = list.map((m) => {
       const sg = m.signal;
       const opposite = { tailwind: "headwind", headwind: "tailwind" }[m.up];
-      const note = sg.note ?? (opposite ? `Little change in the last month. A clear rise would be a ${m.up} for Midal, a fall a ${opposite}.` : "Little change in the last month.");
+      const note = sg.note ?? (opposite ? `Little change in the last month. A clear rise would be a ${m.up}, a fall a ${opposite}.` : "Little change in the last month.");
       return `<article class="tile macro-card eff-${sg.effect}">
         <div class="mc-head"><span class="k">${esc(m.label)}</span><b class="eff ${sg.effect}">${EFFECT[sg.effect]}</b></div>
         <div class="v">${valueOf(m, sg.latest)}<small>${esc(unitOf(m))}</small></div>
@@ -221,7 +219,7 @@ function renderMacroNews() {
         return `<li>
           <div class="meta"><span>${fmtDate(i.published)}</span><span>${esc(i.publisher)}</span>${similarTag(i)}</div>
           <h3>${link(i)}</h3>
-          <p class="impact"><b>For Midal:</b> ${esc(DRIVER_INFO[main][1])}</p>
+          <p class="impact"><b>For GCC makers:</b> ${esc(DRIVER_INFO[main][1])}</p>
           <div class="tags">${i.drivers.map((d) => `<span class="tag t-driver">${esc(DRIVER_INFO[d][0])}</span>`).join("")}</div>
         </li>`;
       }).join("")

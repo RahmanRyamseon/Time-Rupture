@@ -72,7 +72,7 @@ export const priceUrl = (field, year) =>
 // ================================================================ macro indicators
 
 // Macro series from FRED (St. Louis Fed), read as public CSV (no key). Each carries how a move
-// matters to Midal: `up` says whether a rise helps (tailwind) or hurts (headwind) Midal and its
+// matters to GCC conductor makers: `up` says whether a rise helps (tailwind) or hurts (headwind) them and their
 // markets; the page turns the latest move into that badge and shows the matching note.
 // yoy: show the year-on-year change instead of the level (for an index such as CPI).
 export const MACRO_SERIES = [
@@ -85,8 +85,8 @@ export const MACRO_SERIES = [
   {
     key: "usd", fred: "DTWEXBGS", label: "US dollar (broad index)", unit: "index", decimals: 1, threshold: 1, up: "headwind",
     driver: "dollar",
-    onUp: "A stronger dollar usually weighs on LME aluminium and, through the Bahraini dinar's peg, makes Midal's prices dearer than Indian and Chinese rivals' in export markets.",
-    onDown: "A weaker dollar tends to lift LME aluminium and makes Midal's USD-pegged prices more competitive against Indian, Chinese and European makers.",
+    onUp: "A stronger dollar usually weighs on LME aluminium and, through the GCC currencies' dollar pegs, makes GCC prices dearer than Indian and Chinese rivals' in export markets.",
+    onDown: "A weaker dollar tends to lift LME aluminium and makes USD-pegged GCC prices more competitive against Indian, Chinese and European makers.",
   },
   {
     key: "fedfunds", fred: "DFF", label: "US Fed funds rate", unit: "%", decimals: 2, threshold: 0.1, points: true, up: "headwind",
@@ -104,7 +104,7 @@ export const MACRO_SERIES = [
     key: "cny", fred: "DEXCHUS", label: "Chinese yuan per USD", unit: "CNY", decimals: 3, threshold: 1, up: "headwind",
     driver: "china",
     onUp: "A weaker yuan makes Chinese aluminium semis, rod and conductor exports cheaper, adding price pressure in Asia, Africa and the Middle East.",
-    onDown: "A stronger yuan makes Chinese exports dearer, easing price competition for Midal in export markets.",
+    onDown: "A stronger yuan makes Chinese exports dearer, easing price competition for GCC makers in export markets.",
   },
   {
     key: "inr", fred: "DEXINUS", label: "Indian rupee per USD", unit: "INR", decimals: 2, threshold: 1, up: "headwind",
@@ -121,7 +121,7 @@ export const MACRO_SERIES = [
   {
     key: "alu_imf", fred: "PALUMUSDM", label: "Global aluminium price (IMF, monthly)", unit: "USD/t", decimals: 0, threshold: 2, up: "watch",
     driver: "growth",
-    onUp: "Higher aluminium lifts Midal's sales value but raises the metal cost buyers must finance; fixed-price contracts need hedging.",
+    onUp: "Higher aluminium lifts sales value but raises the metal cost buyers must finance; fixed-price contracts need hedging.",
     onDown: "Lower aluminium cuts the cost of conductors for buyers and can bring tenders forward, but lowers sales value.",
   },
   {
@@ -156,7 +156,7 @@ export function toYoY(rows) {
     .filter(Boolean);
 }
 
-// The latest value, the change over ~1 and ~3 months, and whether that move helps or hurts Midal.
+// The latest value, the change over ~1 and ~3 months, and whether that move helps or hurts GCC conductor makers.
 export function macroSignal(def, series) {
   if (!series.length) return null;
   const last = series.at(-1);
@@ -243,7 +243,6 @@ export const COMPANIES = [
   ["Ma'aden", "smelter", /ma['’]?aden|معادن/i],
   ["Qatalum", "smelter", /qatalum/i],
   ["Sohar Aluminium", "smelter", /sohar alumin/i],
-  ["Midal Cables", "self", /midal|مدال/i],
 ].map(([name, role, re]) => ({ name, role, re }));
 
 export const detectCompanies = (text) => COMPANIES.filter((c) => c.re.test(text)).map((c) => c.name);
@@ -362,11 +361,6 @@ export const CATEGORIES = {
       '(copper OR aluminium OR aluminum) ("trade war" OR tariffs) (prices OR demand OR outlook)',
       ['("أسعار النفط" OR "أسعار الفائدة") (الخليج OR السعودية OR البحرين) (الميزانية OR المشاريع)', "ar"],
     ],
-  },
-  midal: {
-    label: "Midal mentions",
-    match: /midal|مدال/i,
-    queries: ['"Midal Cables" OR "Midal Cable"', '"Midal" (aluminium OR aluminum OR cable OR conductor OR Bahrain OR Saudi)', ['"مدال" كابلات', "ar"]],
   },
 };
 
@@ -694,7 +688,7 @@ export function parseItems(xml, fallbackPublisher = "", fallbackUrl = "") {
 }
 
 export const keyOf = (title) => title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-const DEAL_CATEGORIES = new Set(["projects", "tenders", "government", "demand", "competitors", "midal"]);
+const DEAL_CATEGORIES = new Set(["projects", "tenders", "government", "demand", "competitors"]);
 const isArabic = (s) => /[؀-ۿ]/.test(s);
 
 // Merges freshly fetched items into the stored list. Pure, so it can be tested without network.
@@ -706,7 +700,7 @@ const OFFICIAL = /^(?:TED|UK Find a Tender|World Bank procurement|SAM\.gov|Canad
 const ROLE = new Map(COMPANIES.map((c) => [c.name, c.role]));
 // How relevant an item is to an aluminium rod, conductor and cable maker based in the GCC (0–20).
 // Macro drivers named in a headline, for aluminium, LME, trade and macro news. The page explains
-// what each driver means for Midal.
+// what each driver means for GCC conductor makers.
 export const DRIVERS = {
   rates: /interest rates?|rate (?:cut|hike|decision)|federal reserve|\bthe fed\b|\bfed (?:rate|chair|policy)|central bank|monetary policy|bond yields?|أسعار الفائدة/i,
   dollar: /\bdollar\b|\busd\b|greenback|\byuan\b|renminbi|\brupee\b|exchange rate|currency|الدولار/i,
@@ -736,7 +730,7 @@ export function scoreItem(i) {
   if (/\d\s?kv\b|transmission line|interconnect|substation|\bhvdc\b|power line|grid (?:expansion|upgrade|reinforcement)|نقل الكهرباء/i.test(t)) s += 3;
   if (i.stage === "Tender" || i.stage === "Award") s += 2;
   if ((i.regions ?? []).some((r) => GCC_REGIONS.has(r))) s += 2;
-  if ((i.companies ?? []).some((c) => ROLE.get(c) === "competitor" || ROLE.get(c) === "self")) s += 2;
+  if ((i.companies ?? []).some((c) => ROLE.get(c) === "competitor")) s += 2;
   if (/cable|كابل/i.test(t)) s += 1;
   if (OFFICIAL.test(i.publisher ?? "")) s += 1;
   if (i.value) s += 1;
@@ -1435,7 +1429,7 @@ async function updateNews(prevById, records, { resume }) {
       log("INFO", `[${src.id}] paused (blocked ${prev.consecutiveFailures}× with HTTP ${prev.httpStatus}); next try after ${new Date(Date.parse(prev.lastAttempt) + PAUSE_RETRY_MS).toISOString()}`);
       continue;
     }
-    // Rare topics (a small competitor, Midal itself) can go a week without news: once a search has
+    // Rare topics (a small competitor) can go a week without news: once a search has
     // come back empty three runs in a row, look back 30 days instead of the usual window.
     if (src.kind === "search" && (prev?.consecutiveEmpty ?? 0) >= 3 && window !== "30d") src.url = feedUrl(src.q, src.lang, "30d");
     const { items, record } = await runSource(src, prev, now);

@@ -1,6 +1,6 @@
 # Cables & Aluminium Market Watch
 
-A static dashboard for Midal Cables that collects, every day, what an aluminium rod, conductor
+A static dashboard that collects, every day, what an aluminium rod, conductor
 and cable maker in the GCC needs to know: new grid projects, tenders and awards, competitor moves,
 government and utility plans, demand drivers, export markets, the aluminium market and LME prices.
 
@@ -9,10 +9,10 @@ government and utility plans, demand drivers, export markets, the aluminium mark
 | Section | What it shows | Where it comes from |
 |---|---|---|
 | **Market selector** | Middle East, Asia, Africa, Europe, Canada, USA, Latin America, Oceania — filters every section below | Market tags on news and projects |
-| **Today's brief** | Deal counts for the week and the top awards and tenders, the most active competitors, new government plans, Midal mentions, and a one-line metals summary | Computed from the data below |
-| **Macro drivers** | Nine indicators (Brent, US dollar index, Fed funds rate, US 10-year yield, yuan and rupee against the dollar, European gas, IMF aluminium price, US inflation), each with its 1- and 3-month move, a tailwind / headwind badge for Midal and a note on what the move means. Below: macro news (rates, currencies, oil and GCC budgets, China, energy costs, trade, freight, growth, government budgets) with what each driver means for Midal | FRED (St. Louis Fed) public CSVs, in `data/macro.json`; news tagged by the collector |
-| **Deal flow** | Tenders, awards, construction, commissioning and plans from the last 60 days, with value, region, companies and bid closing date. Filter by source (official tender databases or news) and to tenders still open; sort by newest, relevance to Midal or closing soonest. Reports of the same event are grouped ("+N similar") | Official tender databases and news items, with stage and value read from the headline |
-| **Project tracker** | 28 major grid and power projects across all eight markets, with owner, value, scope, parties, why each matters to Midal, and a source | `data/projects.json`, curated by hand from web research |
+| **Today's brief** | Deal counts for the week and the top awards and tenders, the most active competitors, new government plans, and a one-line metals summary | Computed from the data below |
+| **Macro drivers** | Nine indicators (Brent, US dollar index, Fed funds rate, US 10-year yield, yuan and rupee against the dollar, European gas, IMF aluminium price, US inflation), each with its 1- and 3-month move, a tailwind / headwind badge for GCC conductor makers and a note on what the move means. Below: macro news (rates, currencies, oil and GCC budgets, China, energy costs, trade, freight, growth, government budgets) with what each driver means for GCC conductor makers | FRED (St. Louis Fed) public CSVs, in `data/macro.json`; news tagged by the collector |
+| **Deal flow** | Tenders, awards, construction, commissioning and plans from the last 60 days, with value, region, companies and bid closing date. Filter by source (official tender databases or news) and to tenders still open; sort by newest, relevance or closing soonest. Reports of the same event are grouped ("+N similar") | Official tender databases and news items, with stage and value read from the headline |
+| **Project tracker** | 28 major grid and power projects across all eight markets, with owner, value, scope, parties, why each matters, and a source | `data/projects.json`, curated by hand from web research |
 | **Competitors** | 33 rod, conductor and cable makers with base, segment, news mentions over 30 days, the latest headline, and the market research that named them. Below the table: other companies seen winning cable or conductor work that are not on the list yet | `data/competitors.json`, built from web searches; news matches |
 | **Industry news** | Every item, filterable by 10 categories, region, company and search, with an option to show only items new since your last visit | Collector (below) |
 | **Buyers & utilities** | Mentions over the last 30 days and the latest headline for EPC contractors (conductor buyers), utilities and smelters | Company tags on news items |
@@ -21,7 +21,7 @@ government and utility plans, demand drivers, export markets, the aluminium mark
 
 News categories: grid projects & awards, macro & economy, tenders & bids, government & utility plans,
 renewables/data centres & demand, competitor moves, aluminium market, copper & LME,
-trade & policy and Midal mentions. Every item is also tagged with its market and country/region.
+and trade & policy. Every item is also tagged with its market and country/region.
 
 ### Where the competitor list comes from
 
@@ -100,7 +100,7 @@ LME quotes need a paid LME data licence.
    headline. Off-topic items, such as water, sewerage and pipelines with no grid content, are
    dropped, as are stock-analysis, market-size-report and share-price headlines. Items are kept
    for 120 days (up to 3,000).
-4. **Relevance and grouping**: each item gets a relevance score for Midal (conductor, rod and
+4. **Relevance and grouping**: each item gets a relevance score (conductor, rod and
    overhead-line words score highest, then transmission and kV, tenders and awards, GCC, and
    competitor names). Headlines about the same event within 4 days (shared key words) are
    grouped under the most relevant one. Official tenders keep their bid closing date.
