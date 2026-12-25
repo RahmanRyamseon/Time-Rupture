@@ -40,7 +40,22 @@ export interface MinorityEligibility {
   sourceWording?: string;
 }
 
+export type FinderLevel = "school" | "senior" | "diploma" | "degree" | "pg";
+
+/** Machine-readable eligibility used by the scholarship finder. */
+export interface FinderCriteria {
+  levels: FinderLevel[];
+  /** Family income ceiling in lakh rupees a year. null means "not recorded", never "no limit". */
+  income_max_lakh: number | null;
+  marks_min: number | null;
+  residency: ("resident" | "nri")[];
+  minority_only: boolean;
+  /** Conditions the four questions cannot decide; shown to the student. */
+  checks: string[];
+}
+
 export interface Opportunity {
+  finder?: FinderCriteria | null;
   id: string;
   title: string;
   opportunity_type: OpportunityType;
