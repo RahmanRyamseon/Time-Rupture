@@ -95,7 +95,7 @@ const ask = (n) => n === 1 ? "Review this frame."
 const JOBS = {
   "/api/check": { system: SYSTEM, schema: SCHEMA, tokens: 600, ask, parse: parseReview },
   "/api/report": { system: REPORT_SYSTEM, schema: REPORT_SCHEMA, tokens: 3000, parse: parseReport,
-    ask: (n) => n === 1 ? "Audit this picture." : `Audit this place. The ${n} pictures are moments from one video. Give one combined report.` },
+    ask: (n) => n === 1 ? "Audit this picture." : `Audit these ${n} moments from one video. They may show different places: report every problem seen in any of them, and base each 5S score on the worst one.` },
 };
 
 export function buildInput(model, frames, { system, schema, tokens, ask } = JOBS["/api/check"]) {
