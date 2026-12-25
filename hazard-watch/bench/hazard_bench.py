@@ -24,10 +24,15 @@ Report only hazards you can actually see in this frame. Do not infer what is pro
 happening off-frame, and do not report a hazard you are unsure about: a missed hazard
 costs one point, a false alarm destroys the operator's trust in the whole system.
 
+Before listing hazards, look at each person in turn, small and distant ones too, and at what is on
+their head. A cap, beanie, hood or bare head is not a hard hat, and a hard hat held in the hand or left
+on a table protects nobody.
+
 Hazard classes: {', '.join(HAZARDS)}
 
 Reply with JSON only, no prose and no code fence:
-{{"hazards": [{{"class": "<one of the classes>", "severity": "low|medium|high",
+{{"people": [{{"where": "<under 6 words>", "head": "hard hat|other hat or hood|bare|cannot tell"}}],
+"hazards": [{{"class": "<one of the classes>", "severity": "low|medium|high",
 "evidence": "<what in the frame shows this, under 15 words>"}}], "scene": "<under 10 words>"}}
 
 An empty hazards list is the correct answer for a compliant frame."""

@@ -53,3 +53,31 @@ test("a video report uses its worst hazards and a spread, without repeats", () =
   assert.deepEqual(pickFrames([], ["a"]), ["a"]);
   assert.deepEqual(pickFrames([], []), []);
 });
+
+const { CHECKS, liveChecks, toHazards, toReport, worstOf } = await import("../public/checklist.js");
+const { GUIDE } = await import("../public/guide.js");
+const { ASPECTS } = await import("../src/worker.js");
+const all = (v) => Object.fromEntries(CHECKS.map((c) => [c.key, v]));
+
+test("the offline checklist turns scores into findings, and people-only hazards need a person", () => {
+  assert.deepEqual(toReport(all(0)).findings, []);
+  assert.equal(toReport(all(1)).findings[0].risk, 25);
+  assert.equal(toReport(all(1)).findings.length, CHECKS.length - 1);
+  assert.deepEqual(worstOf([{ a: 0.1, b: 0.9 }, { a: 0.4, b: 0.2 }]), { a: 0.4, b: 0.9 });
+  const live = toHazards(Object.fromEntries(liveChecks.map((c) => [c.key, 1])));
+  assert.equal(live.hazards.length, 5);
+  const noPerson = toHazards({ ...all(1), person: 0 }).hazards.map((x) => x.class);
+  assert.deepEqual(noPerson, ["fire_smoke", "blocked_exit", "spill"]);
+});
+
+test("every aspect has guidance and every checklist item uses a known aspect", () => {
+  assert.deepEqual(Object.keys(GUIDE).sort(), [...ASPECTS].sort());
+  for (const c of CHECKS) if (c.title) assert.ok(c.aspect in GUIDE, c.key);
+});
+
+test("the service worker keeps every file the page needs", async () => {
+  const { readdirSync, readFileSync } = await import("node:fs");
+  const dir = new URL("../public/", import.meta.url), sw = readFileSync(new URL("sw.js", dir), "utf8");
+  const files = readdirSync(dir, { recursive: true, withFileTypes: true }).filter((f) => f.isFile() && !/^(_headers|sw\.js|OFL\.txt|index\.html)$/.test(f.name) && !f.parentPath.includes("vendor"));
+  for (const f of files) assert.ok(sw.includes(`/${f.name}"`), f.name);
+});

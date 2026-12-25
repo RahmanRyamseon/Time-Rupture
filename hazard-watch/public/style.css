@@ -66,11 +66,22 @@ button:disabled { opacity: .5; cursor: default; }
 .sources button[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
 .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .full, .stop { margin-left: auto; } .full + .stop { margin-left: 0; }
-.link { margin-bottom: 12px; } .link div { display: flex; gap: 8px; margin-top: 4px; } .link input { flex: 1; min-width: 0; }
-.settings { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 12px; }
-.settings label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
-.settings select { max-width: 220px; }
+.link { margin-top: 16px; } .hint { color: var(--soft); font-size: .875rem; margin-top: 4px; } .link div { display: flex; gap: 8px; margin-top: 4px; } .link input { flex: 1; min-width: 0; }
+.settings { margin-top: 12px; } .settings summary { font-weight: 600; cursor: pointer; min-height: 32px; }
+.settings div { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+#camera-pick { margin-top: 12px; }
+.settings label, #camera-pick { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.settings select, #camera-pick select { max-width: 220px; }
 input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--blue); margin: 0; }
+.main { background: var(--blue); border-color: var(--blue); color: #fff; }
+.empty .lead { font: 600 1.75rem/1.2 var(--cond); }
+.dropping .stage { outline: 3px dashed var(--yellow); outline-offset: -8px; }
+.offline { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.offline h2 { font: 600 1.125rem/1.2 var(--cond); } .offline p { max-width: 70ch; margin: 4px 0 12px; }
+progress { width: 100%; max-width: 420px; height: 12px; accent-color: var(--blue); display: block; margin-bottom: 12px; }
+a { color: var(--focus); }
+.report h3 a { font: 400 .875rem Barlow, sans-serif; margin-left: 8px; }
+#findings .rule { font-size: .875rem; color: var(--soft); margin-top: 4px; }
 .notice { margin-top: 12px; color: var(--soft); font-size: .875rem; max-width: 80ch; }
 
 .report { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 2px solid var(--ink); }
@@ -122,4 +133,13 @@ dialog button { margin-top: 8px; background: var(--ink); color: var(--ground); }
   .plate { min-height: 84px; padding: 10px 16px; } .sign { width: 48px; height: 48px; }
   .stage { max-height: 60vh; }
   .sources button { flex: 1 1 calc(50% - 4px); padding: 0 8px; } .full, .stop { margin-left: 0; }
+}
+
+/* "Save or print": the photo and the report on paper, nothing else. */
+@media print {
+  :root { color-scheme: light; }
+  .top p, .link, .sources, .settings, .offline, .notice, .log, .placard, #print, video, #camera-pick { display: none !important; }
+  main, .view { display: block; position: static; padding: 0; }
+  .stage { background: none; aspect-ratio: auto; max-height: none; } .stage img { position: static; max-height: 90mm; }
+  #findings li { break-inside: avoid; } #findings .risk { print-color-adjust: exact; }
 }

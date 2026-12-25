@@ -1,0 +1,3 @@
+{ "name": "Hazard Watch", "short_name": "Hazard Watch", "start_url": "/", "display": "standalone",
+  "background_color": "#dfe3e1", "theme_color": "#dfe3e1",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

@@ -23,12 +23,29 @@ likelihood and severity matrix, with a fix. It runs on an uploaded photo, when a
 (up to three frames: the worst hazards, then an even spread), and on the current frame when "Full report now" is
 pressed. It has its own prompt, which the bench does not measure.
 
+Each finding links to official guidance (HSE, OSHA, CCOHS, EPA) for its aspect. The links are fixed in `public/guide.js`, so
+the AI cannot invent a source. "Save or print" uses the browser's print to PDF.
+
 RTSP cameras cannot be opened by a browser. Open the camera's own viewer and share that tab.
+
+## Offline
+
+A service worker (`public/sw.js`) keeps the page, so it opens without internet. A photo added offline waits and is checked
+once the connection is back.
+
+"Set up offline checks" downloads `onnx-community/Qwen3.5-2B-ONNX` (Apache 2.0, about 1.8 GB) from Hugging Face once and
+runs it in the browser with transformers.js on WebGPU. It is used when there is no internet, when the server cannot be reached,
+or when "Always check on this device" is on. A model this small invents problems when asked to write a report, so it only
+answers the yes or no questions in `public/checklist.js`; titles, risk scores and fixes are fixed there. Offline there is no 5S score and no check for vehicles near people.
+How often it is right: `bench/on-device.md`, and `bench/ppe.md` for hard hats online.
+
+`build.mjs` copies the runtime from npm into `public/vendor` at deploy time, so the page loads no code from other sites.
 
 ## Test
 
     node --test test/*.mjs
     python bench/hazard_bench.py selftest
+    npm ci && node build.mjs   # only needed to try offline checks locally
 
 ## Deploy
 

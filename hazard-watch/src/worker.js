@@ -14,17 +14,27 @@ Report only hazards you can actually see in this frame. Do not infer what is pro
 happening off-frame, and do not report a hazard you are unsure about: a missed hazard
 costs one point, a false alarm destroys the operator's trust in the whole system.
 
+Before listing hazards, look at each person in turn, small and distant ones too, and at what is on
+their head. A cap, beanie, hood or bare head is not a hard hat, and a hard hat held in the hand or left
+on a table protects nobody.
+
 Hazard classes: ${HAZARDS.join(", ")}
 
 Reply with JSON only, no prose and no code fence:
-{"hazards": [{"class": "<one of the classes>", "severity": "low|medium|high",
+{"people": [{"where": "<under 6 words>", "head": "hard hat|other hat or hood|bare|cannot tell"}],
+"hazards": [{"class": "<one of the classes>", "severity": "low|medium|high",
 "evidence": "<what in the frame shows this, under 15 words>"}], "scene": "<under 10 words>"}
 
 An empty hazards list is the correct answer for a compliant frame.`;
 
+// Writing down each head first is what makes the model see a missing hard hat: see bench/ppe.md.
+const PEOPLE = { type: "array", items: { type: "object", additionalProperties: false, required: ["where", "head"],
+  properties: { where: { type: "string" }, head: { type: "string", enum: ["hard hat", "other hat or hood", "bare", "cannot tell"] } } } };
+
 const SCHEMA = {
-  type: "object", additionalProperties: false, required: ["hazards", "scene"],
+  type: "object", additionalProperties: false, required: ["people", "hazards", "scene"],
   properties: {
+    people: PEOPLE,
     hazards: {
       type: "array",
       items: {
@@ -56,6 +66,11 @@ overhead wires, cables and stored fuel or other material that could burn. Do not
 what is outside the picture or too unclear to tell. An empty findings list is correct for a place with
 no visible problem.
 
+First, in people, write down every person, small and distant ones too, and what is on their head. Most
+workers do wear a hard hat: a smooth hard dome of any colour is one, also in a dark or grey picture. Write
+bare or other hat only when you clearly see hair, cloth or a soft cap, and cannot tell when the head is
+small or unclear. Report a missing hard hat only for a person you wrote down as bare or other hat.
+
 For each finding:
 - title: the problem in under 8 words
 - evidence: what in the picture shows it and where, under 25 words
@@ -76,6 +91,7 @@ const object = (properties) => ({ type: "object", additionalProperties: false, r
 const text = { type: "string" };
 const upTo5 = (from) => ({ type: "integer", enum: [0, 1, 2, 3, 4, 5].slice(from) });
 const REPORT_SCHEMA = object({
+  people: PEOPLE,
   summary: text,
   findings: { type: "array", items: object({
     aspect: { type: "string", enum: ASPECTS }, title: text, evidence: text,
@@ -93,7 +109,7 @@ const ask = (n) => n === 1 ? "Review this frame."
   : `These ${n} frames span about one second, oldest first. Judge them together as one event.`;
 
 const JOBS = {
-  "/api/check": { system: SYSTEM, schema: SCHEMA, tokens: 600, ask, parse: parseReview },
+  "/api/check": { system: SYSTEM, schema: SCHEMA, tokens: 900, ask, parse: parseReview },
   "/api/report": { system: REPORT_SYSTEM, schema: REPORT_SCHEMA, tokens: 3000, parse: parseReport,
     ask: (n) => n === 1 ? "Audit this picture." : `Audit these ${n} moments from one video. They may show different places: report every problem seen in any of them, and base each 5S score on the worst one.` },
 };
