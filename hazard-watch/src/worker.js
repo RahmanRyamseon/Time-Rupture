@@ -1,4 +1,5 @@
-// POST /api/check  {frames: ["<base64 jpeg>", ...]}  ->  {hazards, scene, model, ms}
+// POST /api/check   {frames: ["<base64 jpeg>", ...]}  ->  {hazards, scene, model, ms}
+// POST /api/report  {frames: ["<base64 jpeg>", ...]}  ->  {summary, findings, fiveS, good, model, ms}
 // Frames go to the model and are never stored or logged here.
 
 export const HAZARDS = ["vehicle_pedestrian", "ppe_missing", "blocked_exit", "spill",
@@ -39,6 +40,48 @@ const SCHEMA = {
   },
 };
 
+// The full report goes beyond the bench: every safety aspect, 5S and a 5x5 risk score. It has its own
+// prompt so the live check above stays the one the bench measures.
+export const ASPECTS = ["people and behaviour", "protective equipment", "machinery and vehicles", "electrical",
+  "fire and emergency exits", "slips, trips and falls", "work at height", "storage and handling",
+  "chemicals and environment", "ergonomics", "housekeeping"];
+export const FIVE_S = ["sort", "set_in_order", "shine", "standardise", "sustain"];
+
+const REPORT_SYSTEM = `You are a workplace safety and 5S auditor. Assess the place shown in the picture.
+
+Go through every aspect in turn: ${ASPECTS.join("; ")}.
+Report each problem you can actually see, at most 10, never the same problem twice. Do not guess at
+what is outside the picture or too unclear to tell. An empty findings list is correct for a place with
+no visible problem.
+
+For each finding:
+- title: the problem in under 8 words
+- evidence: what in the picture shows it and where, under 25 words
+- likelihood: 1 (very unlikely) to 5 (almost certain) that it harms someone
+- severity: 1 (no injury), 2 (first aid), 3 (lost time), 4 (permanent injury), 5 (death)
+- action: the most effective practical fix, under 25 words. Prefer removing the hazard over guarding it,
+  and guarding it over signs or protective equipment.
+
+5S: score sort, set_in_order, shine, standardise and sustain from 1 (poor) to 5 (excellent), with a note
+under 15 words on what you see. Score 0 when the picture does not show enough to judge.
+
+summary: two plain sentences on the overall condition and the first thing to fix.
+good: up to 3 safe or well-organised things you can see.
+
+Reply with JSON only.`;
+
+const object = (properties) => ({ type: "object", additionalProperties: false, required: Object.keys(properties), properties });
+const text = { type: "string" };
+const upTo5 = (from) => ({ type: "integer", enum: [0, 1, 2, 3, 4, 5].slice(from) });
+const REPORT_SCHEMA = object({
+  summary: text,
+  findings: { type: "array", items: object({
+    aspect: { type: "string", enum: ASPECTS }, title: text, evidence: text,
+    likelihood: upTo5(1), severity: upTo5(1), action: text }) },
+  five_s: object(Object.fromEntries(FIVE_S.map((s) => [s, object({ score: upTo5(0), note: text })]))),
+  good: { type: "array", items: text },
+});
+
 const MAX_FRAMES = 3;
 const MAX_BODY = 3_000_000;
 
@@ -47,23 +90,29 @@ const json = (body, status = 200) => Response.json(body, { status, headers: { "c
 const ask = (n) => n === 1 ? "Review this frame."
   : `These ${n} frames span about one second, oldest first. Judge them together as one event.`;
 
-export function buildInput(model, frames) {
+const JOBS = {
+  "/api/check": { system: SYSTEM, schema: SCHEMA, tokens: 600, ask, parse: parseReview },
+  "/api/report": { system: REPORT_SYSTEM, schema: REPORT_SCHEMA, tokens: 3000, parse: parseReport,
+    ask: (n) => n === 1 ? "Audit this picture." : `Audit this place. The ${n} pictures are moments from one video. Give one combined report.` },
+};
+
+export function buildInput(model, frames, { system, schema, tokens, ask } = JOBS["/api/check"]) {
   if (model.startsWith("anthropic/")) {
     return {
-      max_tokens: 4000, // includes thinking, which this model cannot turn off
-      system: SYSTEM,
-      output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
+      max_tokens: 4000 + tokens, // includes thinking, which this model cannot turn off
+      system,
+      output_config: { effort: "low", format: { type: "json_schema", schema } },
       messages: [{ role: "user", content: [
         ...frames.map((data) => ({ type: "image", source: { type: "base64", media_type: "image/jpeg", data } })),
         { type: "text", text: ask(frames.length) }] }],
     };
   }
   return {
-    max_completion_tokens: 600,
+    max_completion_tokens: tokens,
     temperature: 0,
     chat_template_kwargs: { enable_thinking: false },
-    response_format: { type: "json_schema", json_schema: { name: "review", schema: SCHEMA, strict: true } },
-    messages: [{ role: "system", content: SYSTEM }, { role: "user", content: [
+    response_format: { type: "json_schema", json_schema: { name: "review", schema, strict: true } },
+    messages: [{ role: "system", content: system }, { role: "user", content: [
       ...frames.map((data) => ({ type: "image_url", image_url: { url: `data:image/jpeg;base64,${data}` } })),
       { type: "text", text: ask(frames.length) }] }],
   };
@@ -71,7 +120,7 @@ export function buildInput(model, frames) {
 
 // Throws on anything that is not a complete, well-formed review. An unreadable answer must reach
 // the operator as a failed check, never as "no hazards".
-export function parseReview(raw) {
+function parseJson(raw) {
   let text;
   if (Array.isArray(raw?.content)) {
     if (raw.stop_reason !== "end_turn") throw new Error(`model stopped early: ${raw.stop_reason}`);
@@ -81,7 +130,11 @@ export function parseReview(raw) {
     if (choice?.finish_reason && choice.finish_reason !== "stop") throw new Error(`model stopped early: ${choice.finish_reason}`);
     text = choice?.message?.content ?? raw?.response;
   }
-  const review = typeof text === "string" ? JSON.parse(text.trim().replace(/^```(?:json)?|```$/g, "")) : text;
+  return typeof text === "string" ? JSON.parse(text.trim().replace(/^```(?:json)?|```$/g, "")) : text;
+}
+
+export function parseReview(raw) {
+  const review = parseJson(raw);
   if (!Array.isArray(review?.hazards)) throw new Error("no hazards list in the answer");
   for (const h of review.hazards) {
     if (!HAZARDS.includes(h?.class) || !SEVERITIES.includes(h.severity)) throw new Error("unknown hazard class or severity");
@@ -92,12 +145,27 @@ export function parseReview(raw) {
   };
 }
 
+export function parseReport(raw) {
+  const r = parseJson(raw);
+  if (!Array.isArray(r?.findings)) throw new Error("no findings list in the answer");
+  const within = (n, from) => { if (!Number.isInteger(n) || n < from || n > 5) throw new Error("score out of range"); return n; };
+  return {
+    summary: String(r.summary ?? ""),
+    findings: r.findings.map((f) => ({
+      aspect: String(f.aspect ?? ""), title: String(f.title ?? ""), evidence: String(f.evidence ?? ""), action: String(f.action ?? ""),
+      likelihood: within(f.likelihood, 1), severity: within(f.severity, 1), risk: f.likelihood * f.severity,
+    })).sort((a, b) => b.risk - a.risk),
+    fiveS: FIVE_S.map((s) => ({ name: s, score: within(r.five_s?.[s]?.score, 0), note: String(r.five_s[s].note ?? "") })),
+    good: (Array.isArray(r.good) ? r.good : []).map(String),
+  };
+}
+
 async function sameSecret(a, b) {
   const [x, y] = await Promise.all([a, b].map((s) => crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))));
   return crypto.subtle.timingSafeEqual(x, y);
 }
 
-async function check(request, env) {
+async function check(request, env, job) {
   const ip = request.headers.get("cf-connecting-ip") ?? "local";
   if (!(await env.LIMITER.limit({ key: ip })).success) return json({ error: "Too many checks in a minute. Use a longer interval." }, 429);
   if (!env.ACCESS_CODE) return json({ error: "ACCESS_CODE is not set on this Worker." }, 503);
@@ -118,9 +186,9 @@ async function check(request, env) {
   for (const model of [env.MODEL, env.FALLBACK_MODEL].filter(Boolean)) {
     try {
       // collectLog off: AI Gateway would otherwise keep every frame in its request log.
-      const raw = await env.AI.run(model, buildInput(model, frames),
+      const raw = await env.AI.run(model, buildInput(model, frames, job),
         model.startsWith("anthropic/") ? { gateway: { id: "default", collectLog: false, skipCache: true } } : undefined);
-      return json({ ...parseReview(raw), model, ms: Date.now() - started });
+      return json({ ...job.parse(raw), model, ms: Date.now() - started });
     } catch (e) {
       detail = String(e?.message ?? e).slice(0, 300);
       console.error(JSON.stringify({ event: "check_failed", model, detail }));
@@ -135,7 +203,7 @@ async function check(request, env) {
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
-    if (pathname === "/api/check" && request.method === "POST") return check(request, env);
+    if (Object.hasOwn(JOBS, pathname) && request.method === "POST") return check(request, env, JOBS[pathname]);
     return json({ error: "Not found." }, 404);
   },
 };

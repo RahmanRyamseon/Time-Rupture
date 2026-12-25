@@ -62,6 +62,20 @@ export const clock = (ms) => {
   return `${Math.floor(s / 60)}:${p(s % 60)}`;
 };
 
+/** Bands of the usual 5x5 matrix: likelihood times severity. `state` is the matching sign on the page. */
+export function riskLevel(score) {
+  if (score >= 17) return { level: "Very high", state: "high" };
+  if (score >= 10) return { level: "High", state: "high" };
+  if (score >= 5) return { level: "Medium", state: "medium" };
+  return { level: "Low", state: "low" };
+}
+
+/** Up to three pictures that stand for a whole video: its worst hazards first, then an even spread. */
+export function pickFrames(hazardFrames, kept) {
+  const spread = [kept[kept.length >> 1], kept[0], kept.at(-1)];
+  return [...new Set([...hazardFrames.slice(0, 2), ...spread])].filter(Boolean).slice(0, 3);
+}
+
 /** The video id in any YouTube link (watch, share, Shorts, live, embed), or null. */
 export function youtubeId(link) {
   const u = URL.parse(link);

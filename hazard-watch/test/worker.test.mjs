@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { webcrypto } from "node:crypto";
-import worker, { SYSTEM, HAZARDS, buildInput, parseReview } from "../src/worker.js";
+import worker, { SYSTEM, HAZARDS, FIVE_S, buildInput, parseReview, parseReport } from "../src/worker.js";
 
 webcrypto.subtle.timingSafeEqual ??= (a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b)) === 0; // Workers-only API
 
@@ -73,4 +73,27 @@ test("Claude requests keep frames out of the gateway log", async () => {
   assert.equal(seen[2].gateway.collectLog, false);
   assert.equal(seen[1].messages[0].content.filter((c) => c.type === "image").length, 2);
   assert.match(buildInput("@cf/x", ["/9j/x"]).messages[1].content[0].image_url.url, /^data:image\/jpeg;base64,/);
+});
+
+const finding = (likelihood, severity) => ({ aspect: "electrical", title: "t", evidence: "e", likelihood, severity, action: "a" });
+const fullReport = (findings, score = 3) => chat(JSON.stringify({ summary: "s", findings, good: ["g"],
+  five_s: Object.fromEntries(FIVE_S.map((s) => [s, { score, note: "n" }])) }));
+
+test("a report ranks findings by risk and rejects impossible scores", () => {
+  const r = parseReport(fullReport([finding(2, 2), finding(4, 5)], 0));
+  assert.deepEqual(r.findings.map((f) => f.risk), [20, 4]);
+  assert.deepEqual(r.fiveS.map((s) => s.score), [0, 0, 0, 0, 0]);
+  for (const bad of [fullReport([finding(6, 1)]), fullReport([finding(0, 1)]), fullReport([], 9), chat('{"findings":[]}'), chat("sorry")]) {
+    assert.throws(() => parseReport(bad));
+  }
+});
+
+test("the report endpoint is behind the same access code and uses its own prompt", async () => {
+  const call = (code, AI) => worker.fetch(new Request("https://x/api/report", { method: "POST", body: '{"frames":["/9j/x"]}',
+    headers: { "x-access-code": code, "content-length": "20" } }), env({ AI }));
+  let sent;
+  const AI = { run: async (_, input) => { sent = input; return fullReport([finding(1, 1)]); } };
+  assert.equal((await call("wrong", AI)).status, 401);
+  assert.equal((await (await call("s3cret", AI)).json()).findings[0].risk, 1);
+  assert.notEqual(sent.messages[0].content, SYSTEM);
 });

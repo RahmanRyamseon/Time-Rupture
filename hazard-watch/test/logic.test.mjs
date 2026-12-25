@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { changed, record, toCsv, worst, youtubeId } from "../public/logic.js";
+import { changed, record, toCsv, worst, youtubeId, riskLevel, pickFrames } from "../public/logic.js";
 
 const h = (cls, severity = "low", evidence = "e") => ({ class: cls, severity, evidence });
 
@@ -40,4 +40,16 @@ test("YouTube links of every shape give the video id, others give null", () => {
     "https://www.youtube.com/live/dQw4w9WgXcQ?feature=share"]) assert.equal(youtubeId(l), "dQw4w9WgXcQ", l);
   for (const l of ["https://www.youtube.com/@channel", "https://evil.com/watch?v=dQw4w9WgXcQ", "nope",
     'https://youtu.be/"onload=alert']) assert.equal(youtubeId(l), null, l);
+});
+
+test("risk bands follow the 5x5 matrix", () => {
+  assert.deepEqual([1, 4, 5, 9, 10, 16, 20, 25].map((n) => riskLevel(n).level),
+    ["Low", "Low", "Medium", "Medium", "High", "High", "Very high", "Very high"]);
+});
+
+test("a video report uses its worst hazards and a spread, without repeats", () => {
+  assert.deepEqual(pickFrames(["h1", "h2", "h3"], ["a", "b", "c"]), ["h1", "h2", "b"]);
+  assert.deepEqual(pickFrames(["b"], ["a", "b", "c"]), ["b", "a", "c"]);
+  assert.deepEqual(pickFrames([], ["a"]), ["a"]);
+  assert.deepEqual(pickFrames([], []), []);
 });

@@ -1,6 +1,7 @@
 # Hazard Watch
 
-A web page that reads a live video in the browser and flags workplace hazards as they appear. It uses
+A web page that reads a live video in the browser and flags workplace hazards as they appear, and writes a
+full safety, 5S and risk report on a photo or video. The live check uses
 the prompt and the six hazard classes from the Phase 0 bench (`bench/`).
 
 **Not validated.** The bench gate is recall of at least 85% and false alarms of at most 10% on 200 hand-labelled
@@ -16,6 +17,11 @@ until it is closed, so download the CSV to keep it.
 
 A YouTube link plays in YouTube's own player inside the page, and the browser captures that part of the tab after the
 user allows it. Nothing is downloaded. This needs Chrome or Edge on a computer, and the player must stay on screen.
+
+The full report (`/api/report`) covers every safety aspect, scores 5S from 1 to 5 and rates each finding on a 5x5
+likelihood and severity matrix, with a fix. It runs on an uploaded photo, when an uploaded or linked video file ends
+(up to three frames: the worst hazards, then an even spread), and on the current frame when "Full report now" is
+pressed. It has its own prompt, which the bench does not measure.
 
 RTSP cameras cannot be opened by a browser. Open the camera's own viewer and share that tab.
 

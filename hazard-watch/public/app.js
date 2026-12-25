@@ -1,4 +1,4 @@
-import { CLASSES, SIGNAL, worst, changed, record, toCsv, clock, youtubeId } from "./logic.js";
+import { CLASSES, RANK, SIGNAL, worst, changed, record, toCsv, clock, youtubeId, riskLevel, pickFrames } from "./logic.js";
 import { sign } from "./signs.js";
 
 const $ = (id) => document.getElementById(id);
@@ -6,20 +6,22 @@ const video = $("video");
 const WIDTH = 1024;          // same downscale as the bench
 const FORCE_MS = 30000;      // re-check a still scene this often
 const MAX_EVENTS = 200;
+const FIVE_S = { sort: "Sort", set_in_order: "Set in order", shine: "Shine", standardise: "Standardise", sustain: "Sustain" };
 
 let code = localStorage.getItem("hazard-code") ?? "";
 let source = null;           // { kind, name, stream?, url?, objectUrl?, youtube? }
 let busy = false, lastTry = 0, lastOk = 0, lastThumb = null, still = false;
 let checked = 0, skipped = 0;
+let kept = [];               // a thinned-out record of checked frames, for the end-of-video report
 let events = [];
 
 // ---------- access code ----------
 const fromLink = new URLSearchParams(location.hash.slice(1)).get("code");
 if (fromLink) { code = fromLink; history.replaceState(null, "", location.pathname); }
 
-async function api(frames) {
-  const r = await fetch("/api/check", {
-    method: "POST", signal: AbortSignal.timeout(45000),
+async function api(frames, path = "/api/check") {
+  const r = await fetch(path, {
+    method: "POST", signal: AbortSignal.timeout(path === "/api/report" ? 90000 : 45000),
     headers: { "content-type": "application/json", "x-access-code": code },
     body: JSON.stringify({ frames }),
   });
@@ -51,11 +53,14 @@ function stop() {
   source?.stream?.getTracks().forEach((t) => t.stop());
   if (source?.objectUrl) URL.revokeObjectURL(source.objectUrl);
   source = null;
+  $("stop").textContent = "Stop watching";
   video.srcObject = null; video.removeAttribute("src"); video.load(); video.controls = false;
   $("stage").querySelector("iframe")?.remove();
-  $("empty").hidden = false; $("stop").hidden = true; $("camera-pick").hidden = true;
+  $("photo").hidden = true; $("photo").removeAttribute("src");
+  $("report").hidden = true; $("log").hidden = false; kept = [];
+  $("empty").hidden = false; $("stop").hidden = true; $("full").hidden = true; $("camera-pick").hidden = true;
   for (const b of document.querySelectorAll(".sources [aria-pressed]")) b.removeAttribute("aria-pressed");
-  show("idle", "Not watching", "Pick a video source to start");
+  show("idle", "Not watching", "Pick a photo, video or link to start");
 }
 
 async function start(next) {
@@ -77,7 +82,7 @@ async function start(next) {
     player.src = `https://www.youtube-nocookie.com/embed/${next.youtube}?autoplay=1&mute=1&playsinline=1&rel=0`;
     $("stage").append(player);
   }
-  $("empty").hidden = true; $("stop").hidden = false;
+  $("empty").hidden = true; $("stop").hidden = false; $("full").hidden = false;
   $(`src-${next.kind}`)?.setAttribute("aria-pressed", "true");
   show("idle", "Starting", next.name);
   navigator.wakeLock?.request("screen").catch(() => {});
@@ -110,6 +115,27 @@ $("src-file").onclick = () => $("file").click();
 $("file").onchange = (e) => {
   const f = e.target.files[0]; e.target.value = "";
   if (f) { const objectUrl = URL.createObjectURL(f); start({ kind: "file", name: f.name, url: objectUrl, objectUrl }); }
+};
+$("src-photo").onclick = () => $("photo-file").click();
+$("photo-file").onchange = async (e) => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  stop();
+  const objectUrl = URL.createObjectURL(f);
+  const mine = source = { kind: "photo", name: f.name, objectUrl };
+  const photo = $("photo");
+  photo.src = objectUrl;
+  try { await photo.decode(); } catch {
+    if (source !== mine) return;
+    stop();
+    show("error", "Not checked", "This photo could not be opened", "Use a JPEG, PNG or WebP. iPhone HEIC photos open in Safari, or export them as JPEG.");
+    return;
+  }
+  if (source !== mine) return;
+  photo.hidden = false; $("empty").hidden = true; $("log").hidden = true;
+  $("stop").textContent = "Clear photo"; $("stop").hidden = false;
+  $("src-photo").setAttribute("aria-pressed", "true");
+  report([grab(photo, photo.naturalWidth, photo.naturalHeight, 1600)]);
 };
 $("link-form").onsubmit = (e) => {
   e.preventDefault();
@@ -158,13 +184,80 @@ function thumbprint() {
   const { data } = tinyCtx.getImageData(0, 0, 64, 36);
   return Uint8Array.from({ length: 64 * 36 }, (_, i) => (data[i * 4] * 3 + data[i * 4 + 1] * 6 + data[i * 4 + 2]) / 10);
 }
-function grab() {
-  full.width = Math.min(WIDTH, video.videoWidth);
-  full.height = Math.round(full.width * video.videoHeight / video.videoWidth);
-  full.getContext("2d").drawImage(video, 0, 0, full.width, full.height);
+function grab(from = video, w = video.videoWidth, h = video.videoHeight, longest = WIDTH) {
+  const scale = Math.min(1, longest / (from === video ? w : Math.max(w, h)));
+  full.width = Math.round(w * scale);
+  full.height = Math.round(h * scale);
+  full.getContext("2d").drawImage(from, 0, 0, full.width, full.height);
   return full.toDataURL("image/jpeg", 0.85);
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ---------- full report ----------
+const base64 = (dataUrl) => dataUrl.slice(dataUrl.indexOf(",") + 1);
+
+async function report(shots) {
+  const from = source;
+  const photo = from.kind === "photo";
+  $("full").disabled = true; $("full").textContent = "Writing report";
+  if (photo) show("idle", "Checking", "Reading the photo", "This takes a few seconds.");
+  try {
+    const r = await api(shots.map(base64), "/api/report");
+    if (source !== from) return;
+    showModel(r.model);
+    drawReport(r);
+    if (photo) {
+      const top = r.findings[0];
+      if (top) show(riskLevel(top.risk).state, `${riskLevel(top.risk).level} risk`, top.title, top.action);
+      else show("none", "No hazard seen", "Nothing to report in this photo");
+    }
+  } catch (e) {
+    if (source !== from) return;
+    if (e.status === 401) unlock(e.message);
+    const why = e.name === "TimeoutError" ? "The model took too long to answer" : e.status ? e.message : "Could not reach the server";
+    if (photo) show("error", "Not checked", why, "Upload the photo again to retry.");
+    else { drawReport({ summary: `The report failed: ${why}`, findings: [], fiveS: [], good: [] }); }
+  } finally { $("full").disabled = false; $("full").textContent = "Full report now"; }
+}
+
+$("full").onclick = () => {
+  let now;
+  try { if (video.videoWidth) now = grab(); } catch { /* the loop already explains an unreadable video */ }
+  if (now) report([now]);
+};
+video.addEventListener("ended", () => {
+  if (!source || source.stream) return;
+  const worstFirst = events.filter((e) => e.source === source.name && e.live === false).sort((a, b) => RANK[b.severity] - RANK[a.severity]);
+  const shots = pickFrames(worstFirst.map((e) => e.thumb), kept);
+  if (shots.length) report(shots);
+});
+
+const el = (tag, text, cls = "") => Object.assign(document.createElement(tag), { textContent: text, className: cls });
+
+function drawReport(r) {
+  $("report-summary").textContent = r.summary;
+  $("findings").replaceChildren(...r.findings.map((f) => {
+    const li = document.createElement("li");
+    const { level } = riskLevel(f.risk);
+    const badge = el("span", `${level} risk, ${f.risk} of 25`, "risk");
+    badge.dataset.level = level;
+    li.append(el("p", f.title, "title"), badge, el("span", `Likelihood ${f.likelihood}, severity ${f.severity}. ${f.aspect[0]?.toUpperCase() ?? ""}${f.aspect.slice(1)}`, "meta"),
+      el("p", f.evidence));
+    const fix = el("p", "");
+    fix.append(el("b", "Fix: "), f.action);
+    li.append(fix);
+    return li;
+  }));
+  $("five-s").replaceChildren(...r.fiveS.map((s) => {
+    const row = document.createElement("div");
+    row.append(el("dt", FIVE_S[s.name]), el("dd", s.score ? `${s.score} of 5` : "Not visible"), el("dd", s.note));
+    return row;
+  }));
+  $("good").replaceChildren(...r.good.map((g) => el("li", g)));
+  $("good").hidden = $("good-head").hidden = !r.good.length;
+  $("report-rest").hidden = !r.fiveS.length;
+  $("report").hidden = false;
+}
 
 // ---------- the loop ----------
 async function tick() {
@@ -196,10 +289,12 @@ async function tick() {
     const at = from.stream ? now : video.currentTime * 1000;
     const shots = [grab()];
     if ($("motion").checked) for (let i = 0; i < 2; i++) { await wait(500); if (source !== from) return; shots.push(grab()); }
-    const result = await api(shots.map((s) => s.slice(s.indexOf(",") + 1)));
+    const result = await api(shots.map(base64));
     if (source !== from) return;
     showModel(result.model);
     checked++; lastOk = Date.now(); lastThumb = print;
+    kept.push(shots.at(-1));
+    if (kept.length > 24) kept = kept.filter((_, i) => i % 2 === 0);
     const fresh = record(events, result.hazards, at, { source: from.name, live: !!from.stream, thumb: shots.at(-1) });
     events.length = Math.min(events.length, MAX_EVENTS);
     const top = worst(result.hazards);
