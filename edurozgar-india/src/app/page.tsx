@@ -5,6 +5,7 @@ import { daysUntil, liveStatus, sortByRelevance, TYPE_LABEL } from "@/lib/helper
 import { Opportunity } from "@/lib/types";
 import OpportunityCard from "@/components/OpportunityCard";
 import HomeSearchBar from "@/components/HomeSearchBar";
+import ScholarshipFinder from "@/components/ScholarshipFinder";
 import HeroCopy, { HeroCtas } from "@/components/HeroCopy";
 
 // Opportunity data changes via the daily Supabase source-check + admin
@@ -38,6 +39,11 @@ export default async function Home() {
       <section className="bg-gradient-to-br from-[var(--color-navy)] to-[var(--color-navy-dark)] px-4 py-16 text-white">
         <div className="mx-auto max-w-4xl text-center">
           <HeroCopy />
+          <ScholarshipFinder
+            opportunities={opportunities.filter(
+              (o) => o.finder || o.opportunity_type === "scholarship" || o.opportunity_type === "fellowship"
+            )}
+          />
           <div className="mt-8">
             <HomeSearchBar />
           </div>

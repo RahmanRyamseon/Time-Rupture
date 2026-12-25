@@ -16,7 +16,7 @@ export function buildCalendarEvents(opportunities: Opportunity[]): CalendarEvent
     if (o.status === "discontinued") continue;
     for (const { field, eventType, suffix } of EVENT_FIELDS) {
       const value = o[field];
-      if (typeof value === "string" && value && !value.startsWith("9999")) {
+      if (typeof value === "string" && value && !value.startsWith("9999") && !value.startsWith("1900")) {
         events.push({
           opportunityId: o.id,
           title: `${o.title} — ${suffix}`,

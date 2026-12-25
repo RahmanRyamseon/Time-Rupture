@@ -2,6 +2,8 @@ import { Opportunity, OpportunityStatus, OpportunityType } from "./types";
 import { appliesToState } from "./data/states";
 
 export function formatDate(iso: string): string {
+  // 1900 marks a date the source does not give.
+  if (iso.startsWith("1900")) return "Not recorded";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
   return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });

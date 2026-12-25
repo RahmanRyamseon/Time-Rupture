@@ -78,6 +78,7 @@ const rows = opportunities.map((o) => {
     rural_ews_priority: sqlBool(o.rural_ews_priority),
     created_at: sqlStr(o.created_at),
     updated_at: sqlStr(o.updated_at),
+    finder: o.finder ? sqlJson(o.finder) : "NULL",
   };
   const colVals = Object.values(cols).join(", ");
   return `(${colVals})`;
@@ -93,7 +94,7 @@ const colNames = [
   "required_documents", "official_notification_url", "official_application_url", "official_source_domain",
   "application_method", "status", "last_verified_date", "next_verification_date", "source_excerpt",
   "editor_notes", "no_application_fee", "disability_eligible", "first_generation_learner_priority",
-  "rural_ews_priority", "created_at", "updated_at",
+  "rural_ews_priority", "created_at", "updated_at", "finder",
 ].join(", ");
 
 const updatableCols = colNames.split(", ").filter((c) => c !== "id");
