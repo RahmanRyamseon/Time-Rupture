@@ -12,6 +12,7 @@ repository or on the site.
 **The change:** the model now writes down each person and what is on their head before it lists hazards.
 
 Counted: a finding that mentions a head, hat or helmet, on photos whose labels include at least one bare head ("caught") or none
+("false alarms").
 
 | Quick check, CCTV scenes | Before | After |
 |---|---|---|
@@ -39,3 +40,16 @@ Side effects seen with the new quick check:
 
 Not learned: overloaded forklifts, opened panel covers and leaving the marked walkway. The factory set labels them, but by that
 site's own rules, and the quick check has no class for them. It raised nothing on any of those frames.
+
+## Offline check
+
+The on-device hard hat question was not changed. On 32 CCTV photos not used for tuning, at 640 px on a CPU:
+
+| Question | Caught | False alarms |
+|---|---|---|
+| Current one, cut-off 0.6 | 9 of 16 | 2 of 16 |
+| Current one above 0.5, and "Is every worker wearing a hard hat?" below 0.65 | 11 of 16 | 3 of 16 |
+
+The second question alone got 27 of the first 28 photos right, then gave 7 false alarms on 16 new ones. The pair
+is not clearly better and adds a question to every check. In two of two factory frames without hard hats the current question
+raised an alarm.
