@@ -30,8 +30,22 @@ and skips these rules, so use `--url` to measure the tool.
 
 The browser plays the video (YouTube link, camera, shared tab or screen, file, or direct .mp4/.m3u8 link), takes a frame
 every few seconds, skips frames where nothing moved, and posts a 1024 px JPEG to `/api/check`. The Worker
-asks the model and returns `{hazards, scene}`. Nothing is stored on the server; the log lives in the page
-until it is closed, so download the CSV to keep it.
+asks the model and returns `{hazards, scene}`. Pictures are never stored.
+
+A photo gets two requests at once: the same quick check, shown first, and the full report, which replaces it.
+
+## Findings list, database and learning
+
+"Findings list" collects what was found while the page is open. "Download Excel" and "Download CSV" write it to a file, made in
+the browser by `public/sheet.js`.
+
+"Save findings and learn from my marks" is off by default. When on, each finding is stored as text through `/api/findings` in the
+D1 database `hazard-watch` (table in `schema.sql`), shared by everyone with the access code. Findings that cannot be sent wait in the
+browser. "Delete saved findings" empties the table.
+
+Learning means this: people mark findings Right or False alarm, or add what was missed, and up to 8 of the newest of each are added to
+the next request as notes. It does not retrain the AI model, and it never switches off a site rule. How much the notes improve
+results has not been measured. "Always check on this device" does not use them.
 
 A YouTube link plays in YouTube's own player inside the page, and the browser captures that part of the tab after the
 user allows it. Nothing is downloaded. This needs Chrome or Edge on a computer, and the player must stay on screen.

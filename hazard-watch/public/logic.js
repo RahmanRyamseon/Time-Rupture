@@ -50,17 +50,6 @@ export function record(events, hazards, at, extra = {}, gapMs = 45000) {
   return fresh;
 }
 
-const cell = (v) => {
-  let s = String(v);
-  if (/^[=+\-@]/.test(s)) s = "'" + s; // model text must not run as a spreadsheet formula
-  return `"${s.replaceAll('"', '""')}"`;
-};
-export function toCsv(events, when) {
-  const rows = [["first_seen", "last_seen", "times_seen", "class", "severity", "evidence", "source", "verdict"]];
-  for (const e of [...events].reverse()) rows.push([when(e, e.first), when(e, e.last), e.seen, e.class, e.severity, e.evidence, e.source, e.verdict]);
-  return rows.map((r) => r.map(cell).join(",")).join("\r\n");
-}
-
 export const clock = (ms) => {
   const s = Math.floor(ms / 1000), p = (n) => String(n).padStart(2, "0");
   return `${Math.floor(s / 60)}:${p(s % 60)}`;

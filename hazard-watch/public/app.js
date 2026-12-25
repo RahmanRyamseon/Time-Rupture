@@ -1,4 +1,5 @@
-import { CLASSES, RANK, SIGNAL, worst, changed, record, toCsv, clock, youtubeId, riskLevel, pickFrames } from "./logic.js";
+import { CLASSES, RANK, SIGNAL, worst, changed, record, clock, youtubeId, riskLevel, pickFrames } from "./logic.js";
+import { table, toCsv, toXlsx } from "./sheet.js";
 import { sign } from "./signs.js";
 import { GUIDE, GUIDE_5S } from "./guide.js";
 import { VIOLATIONS, SOURCES, NOT_VISIBLE } from "./violations.js";
@@ -32,16 +33,17 @@ const base64 = (dataUrl) => dataUrl.slice(dataUrl.indexOf(",") + 1);
 const reason = (e) => e.name === "TimeoutError" ? "The model took too long to answer"
   : e.status || here() ? e.message : navigator.onLine ? "Could not reach the server" : "No internet";
 
-async function server(frames, path = "/api/check") {
+async function post(path, body) {
   const r = await fetch(path, {
     method: "POST", signal: AbortSignal.timeout(path === "/api/report" ? 90000 : 45000),
     headers: { "content-type": "application/json", "x-access-code": code },
-    body: JSON.stringify({ frames, rules: rules() }),
+    body: JSON.stringify(body),
   });
-  const body = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error(body.error ?? `The server answered ${r.status}.`), { status: r.status });
-  return body;
+  const answer = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(answer.error ?? `The server answered ${r.status}.`), { status: r.status });
+  return answer;
 }
+const server = (frames, path = "/api/check") => post(path, { frames, rules: rules(), learn: $("save").checked });
 
 // The server when it can be reached, this device when it cannot or when the user prefers it.
 const here = () => ready() && ($("here").checked || !navigator.onLine);
@@ -63,6 +65,7 @@ async function unlock(message = "") {
       localStorage.setItem("hazard-code", code);
       showModel(model);
       if ($("gate").open) $("gate").close();
+      if ($("save").checked) saveNow().catch(() => {});
       return;
     } catch (e) { message = e.status ? e.message : "Could not reach the server. Check your connection and try again."; }
   }
@@ -164,6 +167,7 @@ async function openPhoto(f) {
   photo.hidden = false; $("empty").hidden = true; $("log").hidden = true;
   $("stop").textContent = "Clear photo"; $("stop").hidden = false;
   $("src-photo").setAttribute("aria-pressed", "true");
+  firstLook(mine, grab(photo, photo.naturalWidth, photo.naturalHeight));
   report([grab(photo, photo.naturalWidth, photo.naturalHeight, 1600)]);
 }
 $("link-form").onsubmit = (e) => {
@@ -224,23 +228,38 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------- full report ----------
 
+/** The quick check of the live view, shown on the sign while the full report of the same photo is being written. */
+async function firstLook(from, shot) {
+  if (here() || !navigator.onLine) return;
+  const r = await server([base64(shot)]).catch(() => null); // the report tells the user what went wrong
+  if (!r || source !== from || from.reported) return;
+  from.first = worst(r.hazards);
+  if (from.first) show(from.first.severity, SIGNAL[from.first.severity], CLASSES[from.first.class], `${from.first.evidence}. First look: the full report follows.`, from.first.class);
+  else show("idle", "Checking", "Nothing at first look", "The full report follows.");
+}
+
 async function report(shots) {
   const from = source;
   const photo = from.kind === "photo";
   $("full").disabled = true; $("full").textContent = "Writing report";
-  if (photo) show("idle", "Checking", "Reading the photo", here() ? "This device is slower than the online check." : "This takes up to 20 seconds.");
+  if (photo) show("idle", "Checking", "Reading the photo", here() ? "This device is slower than the online check." : "A first answer in a few seconds, then the full report.");
   try {
     const r = await api(shots, "/api/report");
     if (source !== from) return;
+    from.reported = true;
     showModel(r.model);
-    drawReport(r);
+    const now = Date.now();
+    drawReport(r, r.findings.map((f) => ({ id: crypto.randomUUID(), first: now, last: now, seen: 1, source: from.name, kind: photo ? "Photo" : "Video report",
+      topic: f.aspect, title: f.title, severity: riskLevel(f.risk).level, risk: f.risk, evidence: f.evidence, action: f.action, verdict: "" })));
     if (photo) {
       const top = r.findings[0];
       if (top) show(riskLevel(top.risk).state, `${riskLevel(top.risk).level} risk`, top.title, top.action);
+      else if (from.first) show(from.first.severity, SIGNAL[from.first.severity], CLASSES[from.first.class], `${from.first.evidence}. Seen at first look, but not in the full report: check it yourself.`, from.first.class);
       else show("none", "No hazard seen", r.fiveS.length ? "Nothing to report in this photo" : "None of the offline questions found a problem", r.fiveS.length ? "" : "The online check looks for much more.");
     }
   } catch (e) {
     if (source !== from) return;
+    from.reported = true;
     if (e.status === 401) unlock(e.message);
     const why = reason(e);
     if (photo && !navigator.onLine && !ready()) { from.waiting = shots; show("error", "Not checked yet", "No internet", "Keep this page open. The photo is checked as soon as you are back online."); }
@@ -268,9 +287,23 @@ function bullets(items) {
   return ul;
 }
 
-function drawReport(r) {
+/** The Right and False alarm buttons. `mark` stores the new answer; pressing the same one again clears it. */
+function verdictButtons(li, verdict, mark) {
+  const row = el("div", "", "verdict");
+  const draw = () => { li.dataset.verdict = verdict; for (const b of row.children) b.setAttribute("aria-pressed", String(verdict === b.value)); };
+  for (const [value, text] of [["right", "Right"], ["wrong", "False alarm"]]) {
+    const b = Object.assign(el("button", text), { type: "button", value });
+    b.onclick = () => { verdict = verdict === value ? "" : value; draw(); mark(verdict); };
+    row.append(b);
+  }
+  draw();
+  return row;
+}
+
+function drawReport(r, rows = []) {
+  rows.forEach(keep);
   $("report-summary").textContent = r.summary;
-  $("findings").replaceChildren(...r.findings.map((f) => {
+  $("findings").replaceChildren(...r.findings.map((f, i) => {
     const li = document.createElement("li");
     const { level } = riskLevel(f.risk);
     const badge = el("span", `${level} risk, ${f.risk} of 25`, "risk");
@@ -286,6 +319,7 @@ function drawReport(r) {
       p.append(Object.assign(el("a", `${body} guidance`), { href: url, target: "_blank", rel: "noopener" }));
       li.append(p);
     }
+    li.append(verdictButtons(li, "", (verdict) => keep({ ...rows[i], verdict })));
     return li;
   }));
   $("five-s").replaceChildren(...r.fiveS.map((s) => {
@@ -344,6 +378,8 @@ async function tick() {
     }
     else show("none", "No hazard seen", result.scene || "Nothing to report in the last frame");
     if (fresh.length && $("sound").checked) beep();
+    for (const e of fresh) e.began = Date.now();
+    for (const e of events) if (e.last === at && e.source === from.name) { e.ended = Date.now(); keep(eventRow(e)); }
     if (result.hazards.length) draw();
     tally();
   } catch (e) {
@@ -378,36 +414,108 @@ function tally() {
 
 function draw() {
   $("none").hidden = events.length > 0;
-  $("csv").disabled = !events.length;
   $("events").replaceChildren(...events.map((e) => {
     const li = document.createElement("li");
-    li.dataset.verdict = e.verdict;
     li.innerHTML = `<img alt=""><div><p class="what"><span class="sign">${sign(e.class)}</span><span></span></p><p class="meta"></p></div>
-      <p class="why"></p><div class="verdict"><button type="button" data-v="right">Right</button><button type="button" data-v="wrong">False alarm</button></div>`;
+      <p class="why"></p>`;
     li.querySelector("img").src = e.thumb;
     li.querySelector(".what span:last-child").textContent = CLASSES[e.class];
     li.querySelector(".meta").textContent = `${SIGNAL[e.severity]}. ${when(e, e.first)}` + (e.seen > 1 ? ` to ${when(e, e.last)}, seen ${e.seen} times` : ", seen once");
     li.querySelector(".why").textContent = e.evidence;
-    for (const b of li.querySelectorAll("button")) {
-      b.setAttribute("aria-pressed", String(e.verdict === b.dataset.v));
-      b.onclick = () => {
-        e.verdict = e.verdict === b.dataset.v ? "" : b.dataset.v;
-        li.dataset.verdict = e.verdict;
-        for (const x of li.querySelectorAll("button")) x.setAttribute("aria-pressed", String(e.verdict === x.dataset.v));
-        tally();
-      };
-    }
+    li.append(verdictButtons(li, e.verdict, (verdict) => { e.verdict = verdict; keep(eventRow(e)); tally(); }));
     return li;
   }));
 }
 
-$("csv").onclick = () => {
+// ---------- the findings list and the database ----------
+// Everything found while this page is open is in `list`. With saving on it also goes to the database, and `unsaved`
+// keeps what has not arrived there yet, across a reload or a lost connection.
+const list = new Map(), unsaved = new Map(JSON.parse(localStorage.getItem("hazard-unsaved") ?? "[]"));
+let counts, saveTimer;
+$("save").checked = localStorage.getItem("hazard-save") === "1";
+
+const eventRow = (e) => ({ id: e.id, first: e.began, last: e.ended, seen: e.seen, source: e.live ? e.source : `${e.source} at ${clock(e.first)}`,
+  kind: e.live ? "Live check" : "Video check", topic: "", title: CLASSES[e.class], severity: SIGNAL[e.severity], risk: null, evidence: e.evidence, action: "", verdict: e.verdict });
+
+function keep(row) {
+  list.set(row.id, row);
+  if ($("save").checked) { unsaved.set(row.id, row); saveSoon(); }
+  drawSaved();
+}
+const remember = () => localStorage.setItem("hazard-unsaved", JSON.stringify([...unsaved]));
+const saveSoon = (ms = 3000) => { remember(); saveTimer ??= setTimeout(() => { saveTimer = undefined; saveNow().catch(() => {}); }, ms); };
+
+async function saveNow() {
+  try {
+    do {
+      const batch = [...unsaved.values()].slice(0, 100);
+      counts = await post("/api/findings", { save: batch });
+      for (const row of batch) if (unsaved.get(row.id) === row) unsaved.delete(row.id); // unless it was marked meanwhile
+      remember();
+    } while (unsaved.size);
+    drawSaved();
+  } catch (e) {
+    if (e.status === 401) unlock(e.message);
+    drawSaved(`Not saved yet: ${reason(e)}. Kept in this browser and sent later.`);
+    if ($("save").checked && navigator.onLine) saveSoon(30000);
+    throw e;
+  }
+}
+
+function drawSaved(problem) {
+  const on = $("save").checked;
+  $("saved-text").textContent = problem ?? (on
+    ? counts ? `${counts.total} saved, ${counts.marked} marked. Your marks guide the next checks. Everyone with this access code shares this list.` : "Connecting to the database."
+    : "Off: findings stay on this page until you close it. When on, the text of each finding is stored in your database, never the picture. Marks teach the next checks what to look for and what was a false alarm.");
+  $("wipe").hidden = !on || !counts?.total;
+  $("xlsx").disabled = $("csv").disabled = !list.size && !(on && counts?.total);
+}
+
+$("save").onchange = () => {
+  const on = $("save").checked;
+  localStorage.setItem("hazard-save", on ? "1" : "");
+  counts = undefined;
+  if (on) for (const [id, row] of list) unsaved.set(id, row); else { unsaved.clear(); remember(); }
+  drawSaved();
+  if (on) saveNow().catch(() => {});
+};
+$("missed").onsubmit = (e) => {
+  e.preventDefault();
+  const now = Date.now();
+  keep({ id: crypto.randomUUID(), first: now, last: now, seen: 1, source: source?.name ?? "", kind: "Added by a person", topic: "", title: $("missed-what").value.trim(),
+    severity: "", risk: null, evidence: "", action: "", verdict: "missed" });
+  $("missed-what").value = "";
+};
+$("wipe").onclick = async () => {
+  if (!confirm("Delete all saved findings and marks, for everyone who uses this access code? This cannot be undone. Download them first if you need them.")) return;
+  try {
+    await post("/api/findings", { clear: true });
+    unsaved.clear(); list.clear(); remember();
+    counts = { total: 0, marked: 0 };
+    drawSaved();
+  } catch (e) { drawSaved(`Not deleted: ${reason(e)}.`); }
+};
+
+async function download(kind, make) {
+  let rows = [...list.values()], note;
+  try {
+    if ($("save").checked) {
+      await saveNow();
+      const all = await post("/api/findings", { list: true });
+      rows = all.findings;
+      if (all.total > rows.length) note = `The file holds the newest ${rows.length} of ${all.total} findings.`;
+    }
+  } catch (e) { drawSaved(`No file was made, because the database could not be read: ${reason(e)}.`); return; }
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["\ufeff", toCsv(events, (e, t) => e.live ? new Date(t).toLocaleString() : clock(t))], { type: "text/csv" }));
-  a.download = `hazard-log-${new Date().toISOString().slice(0, 16).replace(":", "")}.csv`;
+  a.href = URL.createObjectURL(make(table(rows.sort((x, y) => y.last - x.last))));
+  a.download = `safety-findings-${new Date().toISOString().slice(0, 16).replace(":", "")}.${kind}`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-};
+  drawSaved(note);
+}
+$("xlsx").onclick = () => download("xlsx", toXlsx);
+$("csv").onclick = () => download("csv", (cells) => new Blob(["\ufeff", toCsv(cells)], { type: "text/csv" }));
+drawSaved();
 
 let audio;
 $("sound").onchange = (e) => { if (e.target.checked) { audio ??= new AudioContext(); audio.resume(); beep(); } };

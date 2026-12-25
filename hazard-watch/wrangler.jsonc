@@ -8,6 +8,8 @@
   "build": { "command": "npm ci && node build.mjs" },
   "assets": { "directory": "public", "run_worker_first": ["/api/*"] },
   "ai": { "binding": "AI" },
+  // The findings people choose to save. Text only. Table: schema.sql.
+  "d1_databases": [{ "binding": "DB", "database_name": "hazard-watch", "database_id": "1be96fe4-2397-4542-a99b-d98eae1a194e" }],
   // Per visitor address, so a leaked access code or a guessing script stays slow.
   "ratelimits": [{ "name": "LIMITER", "namespace_id": "7301", "simple": { "limit": 60, "period": 60 } }],
   // To run on Claude: load AI Gateway credits (or store an Anthropic key on the "default" gateway),

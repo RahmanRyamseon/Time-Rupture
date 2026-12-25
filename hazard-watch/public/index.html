@@ -79,7 +79,7 @@
       <progress id="offline-bar" max="100" value="0" aria-label="Download progress" hidden></progress>
       <button type="button" id="offline-go" hidden>Set up offline checks</button>
     </section>
-    <p class="notice">Accuracy is not proven yet, so have a competent person confirm every result. Online checks send pictures to the AI model and this tool does not store them. Use public or licensed footage only: private cameras need face blurring first.</p>
+    <p class="notice">Accuracy is not proven yet, so have a competent person confirm every result. Online checks send pictures to the AI model and this tool never stores them. Findings are stored, as text, only when you turn on saving. Use public or licensed footage only: private cameras need face blurring first.</p>
   </section>
 
   <div class="side">
@@ -98,11 +98,25 @@
   <section class="log" id="log" aria-label="Hazard log">
     <div class="loghead">
       <h2>Hazard log</h2>
-      <button type="button" id="csv" class="quiet" disabled>Download CSV</button>
     </div>
     <p class="tally" id="tally">Checked 0 frames.</p>
     <ol id="events"></ol>
     <p class="none" id="none">Hazards appear here as they are seen. Mark each one right or wrong to track how often the alarms are correct.</p>
+  </section>
+
+  <section class="saved" aria-label="Findings list">
+    <h2>Findings list</h2>
+    <label><input type="checkbox" id="save"> Save findings and learn from my marks</label>
+    <p id="saved-text" role="status"></p>
+    <form id="missed">
+      <label for="missed-what">Did it miss something? Add it</label>
+      <div><input id="missed-what" type="text" maxlength="200" autocomplete="off" placeholder="Missing guard on the press" required><button>Add</button></div>
+    </form>
+    <div class="sources">
+      <button type="button" id="xlsx" disabled>Download Excel</button>
+      <button type="button" id="csv" disabled>Download CSV</button>
+      <button type="button" id="wipe" hidden>Delete saved findings</button>
+    </div>
   </section>
   </div>
 </main>

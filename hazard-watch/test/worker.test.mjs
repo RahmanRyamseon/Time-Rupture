@@ -2,7 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { webcrypto } from "node:crypto";
-import worker, { SYSTEM, HAZARDS, FIVE_S, buildInput, parseReview, parseReport } from "../src/worker.js";
+import { readFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+import { VIOLATIONS } from "../public/violations.js";
+import worker, { SYSTEM, HAZARDS, FIVE_S, buildInput, parseReview, parseReport, cleanRow, lessonsFrom } from "../src/worker.js";
 
 webcrypto.subtle.timingSafeEqual ??= (a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b)) === 0; // Workers-only API
 
@@ -113,21 +116,63 @@ const fullReport = (findings, score = 3) => chat(JSON.stringify({ summary: "s", 
   five_s: Object.fromEntries(FIVE_S.map((s) => [s, { score, note: "n" }])) }));
 
 test("a report ranks findings by risk and rejects impossible scores", () => {
-  const r = parseReport(fullReport([finding(2, 2), finding(4, 5)], 0));
+  const r = parseReport([fullReport([finding(2, 2), finding(4, 5)]), fullReport([], 0)]);
   assert.deepEqual(r.findings.map((f) => f.risk), [20, 4]);
   assert.deepEqual(r.fiveS.map((s) => s.score), [0, 0, 0, 0, 0]);
   for (const bad of [fullReport([finding(6, 1)]), fullReport([finding(0, 1)]), fullReport([], 9), chat('{"findings":[]}'), chat("sorry")]) {
-    assert.throws(() => parseReport(bad));
+    assert.throws(() => parseReport([bad, bad]));
   }
 });
 
 test("the report endpoint is behind the same access code and uses its own prompt", async () => {
   const call = (code, AI) => worker.fetch(new Request("https://x/api/report", { method: "POST", body: '{"frames":["/9j/x"]}',
     headers: { "x-access-code": code, "content-length": "20" } }), env({ AI }));
-  let sent;
-  const AI = { run: async (_, input) => { sent = input; return fullReport([finding(1, 1)]); } };
+  const sent = [];
+  const AI = { run: async (_, input) => { sent.push(input.messages[0].content); return fullReport([finding(1, 1)]); } };
   assert.equal((await call("wrong", AI)).status, 401);
   assert.equal((await (await call("s3cret", AI)).json()).findings[0].risk, 1);
-  assert.notEqual(sent.messages[0].content, SYSTEM);
-  assert.match(sent.messages[0].content, /electrical: goods or equipment stored in front of an electrical panel;/);
+  assert.equal(sent.length, 2);
+  assert.ok(!sent.includes(SYSTEM));
+  assert.match(sent[0], /electrical: goods or equipment stored in front of an electrical panel;/);
+  for (const aspect of Object.keys(VIOLATIONS)) assert.ok(sent[0].includes(`\n- ${aspect}: `), aspect);
+});
+
+/** Runs the real SQL in SQLite, which is what D1 is. */
+const database = () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec(readFileSync(new URL("../schema.sql", import.meta.url), "utf8"));
+  const prepare = (sql, args = []) => ({ bind: (...a) => prepare(sql, a), run: async () => db.prepare(sql).run(...args),
+    first: async () => ({ ...db.prepare(sql).get(...args) }), all: async () => ({ results: db.prepare(sql).all(...args) }) });
+  return { prepare, batch: (all) => Promise.all(all.map((s) => s.all())) };
+};
+const saved = (over = {}) => ({ id: "12345678-a", first: 1, last: 2, seen: 1, source: "a.jpg", kind: "Photo", topic: "electrical", title: "Open panel",
+  severity: "High", risk: 12, evidence: "left\nside", action: "Close it", verdict: "", ...over });
+const db = (body, DB, code = "s3cret") => { const text = JSON.stringify(body); return worker.fetch(new Request("https://x/api/findings", { method: "POST", body: text,
+  headers: { "x-access-code": code, "content-length": String(text.length) } }), env({ DB })); };
+
+test("findings are saved once, listed, cleared, and closed to anyone without the code", async () => {
+  const DB = database();
+  assert.equal((await db({ list: true }, DB, "wrong")).status, 401);
+  assert.equal((await db({ list: true }, undefined)).status, 503);
+  await db({ save: [saved(), saved({ id: "12345678-b" })] }, DB);
+  assert.deepEqual(await (await db({ save: [saved({ verdict: "wrong" })] }, DB)).json(), { total: 2, marked: 1 });
+  const { findings } = await (await db({ list: true }, DB)).json();
+  assert.equal(findings.find((f) => f.id === "12345678-a").evidence, "left side");
+  for (const bad of [{}, { save: [saved({ id: "x" })] }, { save: [saved({ verdict: "maybe" })] }, { save: Array(101).fill(saved()) }]) assert.equal((await db(bad, DB)).status, 400);
+  await db({ clear: true }, DB);
+  assert.equal((await (await db({ list: true }, DB)).json()).total, 0);
+  assert.equal(cleanRow(saved({ title: "x".repeat(999), seen: "many" }))[7].length, 300);
+});
+
+test("marks reach the next check only when saving is on, and never stop one", async () => {
+  const DB = database();
+  await db({ save: [saved({ verdict: "wrong" }), saved({ id: "12345678-b", title: "Never marked" }), saved({ id: "12345678-c", title: "Missing guard", evidence: "", verdict: "missed" })] }, DB);
+  const ask = async (learn, D = DB) => { let text; const AI = { run: async (_, i) => { text = JSON.stringify(i); return chat(GOOD); } };
+    assert.equal((await post({ frames: ["/9j/x"], learn }, "s3cret", env({ AI, DB: D }))).status, 200); return text; };
+  const on = await ask(true);
+  assert.match(on, /Missed before[^:]*:\\n- Missing guard.*False alarms[^:]*:\\n- Open panel: left side/);
+  assert.doesNotMatch(on, /Never marked/);
+  assert.doesNotMatch(await ask(undefined), /Missing guard/);
+  await ask(true, { prepare: () => { throw new Error("down"); } });
+  assert.equal(lessonsFrom([]), "");
 });

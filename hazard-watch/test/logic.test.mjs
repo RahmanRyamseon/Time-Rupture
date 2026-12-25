@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { changed, record, toCsv, worst, youtubeId, riskLevel, pickFrames } from "../public/logic.js";
+import { execFileSync } from "node:child_process";
+import { changed, record, worst, youtubeId, riskLevel, pickFrames } from "../public/logic.js";
+import { table, toCsv, toXlsx } from "../public/sheet.js";
 
 const h = (cls, severity = "low", evidence = "e") => ({ class: cls, severity, evidence });
 
@@ -28,10 +30,23 @@ test("worst picks the highest severity", () => {
   assert.equal(worst([]), null);
 });
 
+const row = { id: "a", first: Date.UTC(2026, 0, 2), last: Date.UTC(2026, 0, 2), seen: 1, source: "a,b", kind: "Photo", topic: "electrical", title: '=HYPERLINK("x")',
+  severity: "High", risk: null, evidence: "a < b & c\u0001", action: "", verdict: "wrong" };
 test("CSV quotes text and defuses formulas", () => {
-  const ev = []; record(ev, [h("spill", "low", '=HYPERLINK("x")')], 0, { source: "a,b" });
-  const line = toCsv(ev, (_, t) => t).split("\r\n")[1];
-  assert.ok(line.includes(`"'=HYPERLINK(""x"")"`) && line.includes('"a,b"'));
+  const line = toCsv(table([row])).split("\r\n")[1];
+  assert.ok(line.includes(`"'=HYPERLINK(""x"")"`) && line.includes('"a,b"') && line.endsWith('"False alarm"'));
+});
+
+test("the Excel file is a sound zip whose text cannot run or break the XML", () => {
+  const code = `import sys, io, zipfile, xml.dom.minidom as x
+z = zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read())); assert z.testzip() is None
+docs = {n: x.parseString(z.read(n)) for n in z.namelist()}
+sheet = docs["xl/worksheets/sheet1.xml"]; assert not sheet.getElementsByTagName("f")
+print("|".join(t.firstChild.data if t.firstChild else "" for t in sheet.getElementsByTagName("t")))`;
+  return toXlsx(table([row])).arrayBuffer().then((b) => {
+    const out = execFileSync("python3", ["-c", code], { input: Buffer.from(b), encoding: "utf8" });
+    assert.ok(out.includes('=HYPERLINK("x")') && out.includes("a < b & c|") && out.includes("False alarm"));
+  });
 });
 
 test("YouTube links of every shape give the video id, others give null", () => {
