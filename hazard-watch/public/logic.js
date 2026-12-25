@@ -2,11 +2,11 @@
 
 export const CLASSES = {
   machine_unsafe: "Machine open or unguarded",
-  unsafe_load: "Unsafe load",
+  unsafe_load: "Unsafe load or stack",
   outside_walkway: "Outside the walkway",
   vehicle_pedestrian: "Vehicle near a person",
   ppe_missing: "Missing protective gear",
-  blocked_exit: "Blocked exit",
+  blocked_exit: "Blocked exit or aisle",
   spill: "Spill on the floor",
   working_at_height: "Unsafe work at height",
   fire_smoke: "Fire or smoke",

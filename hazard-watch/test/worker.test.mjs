@@ -41,11 +41,18 @@ test("the site's rules turn what was seen into violations", () => {
       { class: "ppe_missing", severity: "medium", evidence: "worker without a hard hat" }, { class: "ppe_missing", severity: "low", evidence: "no gloves at the press" }],
     machines: [{ where: "press", covers: "one open" }, { where: "lathe", covers: "cannot tell" }],
     loads: [{ where: "forklift", stacked: 3, top: "cannot tell" }],
+    stacks: [{ where: "rack", state: "steady" }], floor: [{ where: "bay 2", what: "stains or marks only" }],
     people: [{ where: "aisle", head: "bare", vest: "no", standing: "in a vehicle lane" }, { where: "desk", head: "cannot tell", vest: "yes", standing: "elsewhere" }] };
   const found = (rules) => parseReview(chat(JSON.stringify(seen)), rules).hazards.map((h) => h.class + ": " + h.evidence);
   assert.deepEqual(found({ hats: false, vests: false, walkways: false, stack: 3 }), ["machine_unsafe: Open door, guard or panel: press", "ppe_missing: no gloves at the press"]);
   assert.deepEqual(found({ hats: true, vests: true, walkways: true, stack: 2 }).slice(1, 5),
     ["unsafe_load: Load stacked too high: forklift", "outside_walkway: On foot in a vehicle lane: aisle", "ppe_missing: No hard hat: aisle", "ppe_missing: No hi-vis vest: aisle"]);
+});
+
+test("a leaning stack, a spill and a blocked aisle are each reported once", () => {
+  const raw = chat(JSON.stringify({ scene: "aisle", hazards: [{ class: "spill", severity: "high", evidence: "oil near the rack" }, { class: "fire_smoke", severity: "high", evidence: "smoke" }],
+    stacks: [{ where: "left rack", state: "leaning, crushed or overhanging" }], floor: [{ where: "centre", what: "liquid" }, { where: "far end", what: "object in the way" }] }));
+  assert.deepEqual(parseReview(raw).hazards.map((h) => h.class), ["unsafe_load", "spill", "blocked_exit", "fire_smoke"]);
 });
 
 test("rules from the page are used, and bad ones ignored", async () => {
