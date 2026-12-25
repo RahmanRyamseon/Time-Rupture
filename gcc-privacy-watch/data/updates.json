@@ -1,8 +1,36 @@
 {
-  "generatedAt": "2026-12-24T10:39:45.204Z",
+  "generatedAt": "2026-12-25T10:47:15.884Z",
   "retentionDays": 120,
-  "count": 91,
+  "count": 94,
   "items": [
+    {
+      "id": "3bf9a044d3c5",
+      "title": "SDAIA Enhances Individuals' Awareness of Rights Against Unlawful Personal Data Use",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9HMUJwRWFUZV91emNZaWdSZ0JHMTFOYUNpbzVhVlU0SUFKMWVZc3lGa1lxOGI3cjlWc3N2VExHMEs4VHB1SmlpQlFR?oc=5",
+      "publisher": "وكالة الأنباء السعودية",
+      "publisherUrl": "https://www.spa.gov.sa",
+      "published": "2026-12-25T10:13:20.000Z",
+      "description": "",
+      "countries": [
+        "SA"
+      ],
+      "category": "official",
+      "firstSeen": "2026-12-25T10:47:15.881Z"
+    },
+    {
+      "id": "4432ae5e8d4e",
+      "title": "Meta smart glasses banned in Netherlands on privacy concerns",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQQVVlQXpldndRZzlRZlVSM09VWUVBTk85ZGNjOTdJRG8yazZyMUFtaUQ4bUZMZ2lOYnRFRVBvOVhuYUhjWVlwclNNWXFJVl8wbzc0bXIzdFgxak15RWVNZjFYMDBYa0xyYUd0eUFCRTE0NkJGNl9CY3FrajNHNzgtbTExQ0dQazJ0SkNOS3BEYWpHc01hR2tMVno2OTlCS2JfdnlzM1Rvel92OTNFUlE?oc=5",
+      "publisher": "The Peninsula Qatar",
+      "publisherUrl": "https://thepeninsulaqatar.com",
+      "published": "2026-12-24T14:58:38.000Z",
+      "description": "",
+      "countries": [
+        "QA"
+      ],
+      "category": "news",
+      "firstSeen": "2026-12-25T10:47:15.881Z"
+    },
     {
       "id": "11ea700148d5",
       "title": "Indias Digital Privacy Push Gains Momentum, 13 Firms Apply To Become Consent Managers",
@@ -16,6 +44,20 @@
       ],
       "category": "news",
       "firstSeen": "2026-12-24T10:39:45.202Z"
+    },
+    {
+      "id": "8e6eb86bcde2",
+      "title": "Govt receives 13 applications for consent managers under data protection framework",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNZDhULXJMWVFwSnB0WUROWnU2ekRfdkVaWS1fSjdBSkhwLWUteVQxUFgxZWdwNDRVaUlGQU1vRVRyUU9qNHV5UXdIOEM5ODFuQllIX0ZuWi1QUnZoWDFPdVY0RWs2MWJYNzUwYVo2c2RQZmlMSk90QWJ6TGRJS2JXUjA2emlwbnNCV2NYYVh6cmFBNllRb1VPYUZhaWw4dTlLeHBCVVFOOW5iMUlkc1NzWTlFWWdRcnB2M0RWSF9WblRVS3AtTG0tdFBERQ?oc=5",
+      "publisher": "The Hawk",
+      "publisherUrl": "https://www.thehawk.in",
+      "published": "2026-12-24T06:36:29.000Z",
+      "description": "",
+      "countries": [
+        "SA"
+      ],
+      "category": "news",
+      "firstSeen": "2026-12-25T10:47:15.881Z"
     },
     {
       "id": "3e6c038e37fc",
@@ -47,11 +89,11 @@
     },
     {
       "id": "650d84ca5092",
-      "title": "DIFC Announces Enactment Of Updated Data Protection Regulations",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQOENmdXNXWDhaMzlmWjE5OENqT2VucDdsSVBFODZ5cU1KbFJKUHMzLURMMVZnM2M4aDh2aEJ3cHhiYXhqSUlVYVBjSG1QNFFaUTN0LXhNR0Vpa2wzMG95N3h5WHduNnlXRmRxOFNpRjBhOGViN3ZadVJKNldfZjN0V0NKT1doR25YMTlObkhMT1dwTlBDMkUteA?oc=5",
-      "publisher": "Mena FN",
-      "publisherUrl": "https://menafn.com",
-      "published": "2026-12-22T12:00:17.000Z",
+      "title": "DIFC announces enactment of updated data protection regulations",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNUGlHd3Z4SGJ1WE9xaGM4VWRleDNtcGJVMVo5TzNuSy1qbmU1dnZiTnI4RFYycm83RkpBZDdGR1NXeVlmX1NuWVNnRHE5RzNybzc4ZkM5bGl3OUg5NW9BRU5Tb002c2FqRWFrbDZwd2ZDU013c1VrZi02cUlMNUtRRTc5aHpEb0JVMVI0Sm02Z1QyTGRXcWpXTDdZNThaVWpoQUhFZnZQUnLSAcMBQVVfeXFMT0pvcXdzTXItcW9iRTR6ZzU1UTNUcDNRbmoybHJjTEJZNHBnckhTcWVUb2ExLU9pbVVkQUZCdmFLVHN4cURzUlVFZHJaSFBuTENGQjlpZW1UUGZDSFdDVkx5NmFPaG5RNVZMLVJpRmdSUXI1UUVrUG1STzZ0d1FCVUpETW1wLXFDQUhOd1FCUnZ2VTk0LXYwR21hS2hma0xZUm9CakhvUkctRlZiRlRPQng1emRYREZQeGkteHJRcVkxWk5n?oc=5",
+      "publisher": "Emirates 24|7",
+      "publisherUrl": "https://www.emirates247.com",
+      "published": "2026-12-22T12:04:00.000Z",
       "description": "",
       "countries": [
         "AE"
