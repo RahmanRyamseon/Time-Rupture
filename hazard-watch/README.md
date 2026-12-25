@@ -21,7 +21,9 @@ site's rules" and sent with each check:
 | Stay on marked walkways | off |
 | Forklift stack, at most | 2 high |
 
-An open door, guard or panel on a machine is always reported. `hazard_bench.py classify` without `--url` asks Claude directly
+Always reported, whatever the rules: an open door, guard or panel on a machine, someone riding on a forklift's load, goods in
+front of an electrical panel, fire extinguisher or exit, damaged wiring, a loose gas cylinder, a damaged ladder, a leaning stack, and
+liquid or objects on the floor. `hazard_bench.py classify` without `--url` asks Claude directly
 and skips these rules, so use `--url` to measure the tool.
 
 ## How it works
@@ -38,6 +40,9 @@ The full report (`/api/report`) covers every safety aspect, scores 5S from 1 to 
 likelihood and severity matrix, with a fix. It runs on an uploaded photo, when an uploaded or linked video file ends
 (up to three frames: the worst hazards, then an even spread), and on the current frame when "Full report now" is
 pressed. It has its own prompt, which the bench does not measure.
+
+`public/violations.js` holds the list of factory violations, with the source of each. The report's prompt is built from it and the
+page shows it under "What it looks for", so add new ones there. Nothing here retrains the AI model: the list tells it what to look for.
 
 Each finding links to official guidance (HSE, OSHA, CCOHS, EPA) for its aspect. The links are fixed in `public/guide.js`, so
 the AI cannot invent a source. "Save or print" uses the browser's print to PDF.

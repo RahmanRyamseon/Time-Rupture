@@ -1,6 +1,7 @@
 import { CLASSES, RANK, SIGNAL, worst, changed, record, toCsv, clock, youtubeId, riskLevel, pickFrames } from "./logic.js";
 import { sign } from "./signs.js";
 import { GUIDE, GUIDE_5S } from "./guide.js";
+import { VIOLATIONS, SOURCES, NOT_VISIBLE } from "./violations.js";
 import { checkHere, ready, remove, setUp, supported } from "./on-device.js";
 
 const $ = (id) => document.getElementById(id);
@@ -261,6 +262,11 @@ video.addEventListener("ended", () => {
 });
 
 const el = (tag, text, cls = "") => Object.assign(document.createElement(tag), { textContent: text, className: cls });
+function bullets(items) {
+  const ul = document.createElement("ul");
+  ul.append(...items.map((item) => { const li = document.createElement("li"); li.append(item); return li; }));
+  return ul;
+}
 
 function drawReport(r) {
   $("report-summary").textContent = r.summary;
@@ -417,6 +423,11 @@ function beep() {
 
 $("print").onclick = () => print();
 $("guide-5s").href = GUIDE_5S;
+
+$("violations").append(
+  ...Object.entries(VIOLATIONS).flatMap(([aspect, items]) => [el("h3", aspect[0].toUpperCase() + aspect.slice(1)), bullets(items.map(([v]) => v))]),
+  el("h3", "What a picture cannot show"), bullets(NOT_VISIBLE),
+  el("h3", "Where the list comes from"), bullets(Object.values(SOURCES).map(([name, href]) => Object.assign(el("a", name), { href, target: "_blank", rel: "noopener" }))));
 
 // ---------- offline ----------
 async function offlinePanel(note = "") {

@@ -55,6 +55,14 @@ test("a leaning stack, a spill and a blocked aisle are each reported once", () =
   assert.deepEqual(parseReview(raw).hazards.map((h) => h.class), ["unsafe_load", "spill", "blocked_exit", "fire_smoke"]);
 });
 
+test("panels, wiring, cylinders, ladders and riders become violations only when something is wrong", () => {
+  const f = (what, state) => ({ where: "bay", what, state });
+  const raw = (fixtures, rider) => chat(JSON.stringify({ hazards: [], scene: "x", fixtures, loads: [{ where: "truck", stacked: 1, top: "cannot tell", rider }] }));
+  const bad = [f("electrical panel", "blocked"), f("cable or socket", "damaged or exposed"), f("gas cylinder", "loose"), f("ladder", "damaged or exposed")];
+  assert.deepEqual(parseReview(raw(bad, "yes")).hazards.map((h) => h.class), ["vehicle_pedestrian", "blocked_exit", "electrical", "unsafe_load", "working_at_height"]);
+  assert.deepEqual(parseReview(raw([f("exit door", "in order"), f("cable or socket", "blocked"), f("ladder", "cannot tell")], "no")).hazards, []);
+});
+
 test("rules from the page are used, and bad ones ignored", async () => {
   const AI = { run: async () => chat('{"hazards":[],"scene":"x","people":[{"where":"a","head":"bare","vest":"no","standing":"elsewhere"}]}') };
   const count = async (rules) => (await (await post({ frames: ["/9j/x"], rules }, "s3cret", env({ AI }))).json()).hazards.length;
@@ -121,4 +129,5 @@ test("the report endpoint is behind the same access code and uses its own prompt
   assert.equal((await call("wrong", AI)).status, 401);
   assert.equal((await (await call("s3cret", AI)).json()).findings[0].risk, 1);
   assert.notEqual(sent.messages[0].content, SYSTEM);
+  assert.match(sent.messages[0].content, /electrical: goods or equipment stored in front of an electrical panel;/);
 });

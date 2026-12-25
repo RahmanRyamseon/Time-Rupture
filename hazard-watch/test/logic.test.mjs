@@ -56,6 +56,7 @@ test("a video report uses its worst hazards and a spread, without repeats", () =
 
 const { CHECKS, liveChecks, toHazards, toReport, worstOf } = await import("../public/checklist.js");
 const { GUIDE } = await import("../public/guide.js");
+const { VIOLATIONS, SOURCES } = await import("../public/violations.js");
 const { ASPECTS } = await import("../src/worker.js");
 const all = (v) => Object.fromEntries(CHECKS.map((c) => [c.key, v]));
 
@@ -73,6 +74,8 @@ test("the offline checklist turns scores into findings, and people-only hazards 
 test("every aspect has guidance and every checklist item uses a known aspect", () => {
   assert.deepEqual(Object.keys(GUIDE).sort(), [...ASPECTS].sort());
   for (const c of CHECKS) if (c.title) assert.ok(c.aspect in GUIDE, c.key);
+  assert.deepEqual(Object.keys(VIOLATIONS).sort(), [...ASPECTS].sort());
+  for (const [text, source] of Object.values(VIOLATIONS).flat()) assert.ok(source === undefined || source in SOURCES, text);
 });
 
 test("the service worker keeps every file the page needs", async () => {

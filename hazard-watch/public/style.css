@@ -70,6 +70,8 @@ button:disabled { opacity: .5; cursor: default; }
 .settings { margin-top: 12px; } .settings summary { font-weight: 600; cursor: pointer; min-height: 32px; }
 .settings div { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 #camera-pick { margin-top: 12px; }
+.settings #violations { display: block; columns: 280px 2; column-gap: 32px; }
+#violations h3 { font: 600 1.125rem/1.2 var(--cond); margin: 12px 0 4px; break-after: avoid; } #violations h3:first-child { margin-top: 0; } #violations ul { margin: 0; padding-left: 20px; }
 .settings label, #camera-pick { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .settings select, #camera-pick select { max-width: 220px; }
 input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--blue); margin: 0; }

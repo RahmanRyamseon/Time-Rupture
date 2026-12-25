@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HAZARDS = ["machine_unsafe", "unsafe_load", "outside_walkway", "vehicle_pedestrian", "ppe_missing",
-           "blocked_exit", "spill", "working_at_height", "fire_smoke"]
+           "blocked_exit", "electrical", "spill", "working_at_height", "fire_smoke"]
 
 SYSTEM = f"""You review single CCTV frames from factories, workshops and warehouses for safety violations.
 
@@ -28,12 +28,15 @@ First write down what you see, then list the hazards.
 - machines: each machine near enough to judge, and whether every door, guard and electrical panel on it is
   shut. A dark opening, a door at an angle, or wires and parts showing means one is open.
 - loads: each forklift or truck carrying something, how many boxes or pallets are stacked on it, and whether
-  the top of the load is above the driver's head.
+  the top of the load is above the driver's head, and whether anyone rides on the forks or the load.
 - stacks: any pile of goods on the floor, a pallet or a rack that leans, is crushed or hangs over the edge.
 - floor: any liquid on the floor, and anything lying or left in an aisle, walkway or doorway.
 - people: each person, small and distant ones too, what is on their head, whether they wear a hi-vis vest,
   and where they stand. A cap, beanie, hood or bare head is not a hard hat, and a hard hat held in the hand or
   left on a table protects nobody.
+- fixtures: each electrical panel, cable, socket, fire extinguisher, exit door, gas cylinder and ladder near enough
+  to judge. Blocked means goods or equipment stand right in front of it. A cylinder is loose when it stands with
+  no chain, strap, rack or trolley.
 
 Hazard classes:
 - machine_unsafe: a guard, door or electrical panel standing open on a machine, or hands or body inside one
@@ -41,16 +44,20 @@ Hazard classes:
 - outside_walkway: someone on foot outside a painted walkway that is in view, in a lane used by vehicles
 - vehicle_pedestrian: a moving vehicle close to someone on foot
 - ppe_missing: protective gear missing where the work or the others in view show that it is needed
-- blocked_exit: goods, equipment or debris blocking an exit, aisle or walkway
+- blocked_exit: goods, equipment or debris blocking an exit, aisle, walkway, electrical panel or fire extinguisher
+- electrical: bare, damaged or hanging wires, or a broken socket
 - spill, working_at_height, fire_smoke
 
 Reply with JSON only, no prose and no code fence:
 {{"machines": [{{"where": "<under 6 words>", "covers": "all shut|one open|cannot tell"}}],
-"loads": [{{"where": "<under 6 words>", "stacked": <number>, "top": "above driver's head|below driver's head|cannot tell"}}],
+"loads": [{{"where": "<under 6 words>", "stacked": <number>, "top": "above driver's head|below driver's head|cannot tell",
+"rider": "yes|no|cannot tell"}}],
 "stacks": [{{"where": "<under 6 words>", "state": "steady|leaning, crushed or overhanging"}}],
 "floor": [{{"where": "<under 6 words>", "what": "liquid|object in the way|stains or marks only"}}],
 "people": [{{"where": "<under 6 words>", "head": "hard hat|other hat or hood|bare|cannot tell",
 "vest": "yes|no|cannot tell", "standing": "on a marked walkway|in a vehicle lane|at a machine|elsewhere"}}],
+"fixtures": [{{"where": "<under 6 words>", "what": "electrical panel|cable or socket|fire extinguisher|exit door|gas cylinder|ladder",
+"state": "in order|blocked|damaged or exposed|loose|cannot tell"}}],
 "hazards": [{{"class": "<one of the classes>", "severity": "low|medium|high",
 "evidence": "<what in the frame shows this, under 15 words>"}}], "scene": "<under 10 words>"}}
 
