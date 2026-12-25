@@ -1,5 +1,7 @@
 import { CLASSES, RANK, SIGNAL, worst, changed, record, toCsv, clock, youtubeId, riskLevel, pickFrames } from "./logic.js";
 import { sign } from "./signs.js";
+import { GUIDE, GUIDE_5S } from "./guide.js";
+import { checkHere, ready, remove, setUp, supported } from "./on-device.js";
 
 const $ = (id) => document.getElementById(id);
 const video = $("video");
@@ -19,7 +21,11 @@ let events = [];
 const fromLink = new URLSearchParams(location.hash.slice(1)).get("code");
 if (fromLink) { code = fromLink; history.replaceState(null, "", location.pathname); }
 
-async function api(frames, path = "/api/check") {
+const base64 = (dataUrl) => dataUrl.slice(dataUrl.indexOf(",") + 1);
+const reason = (e) => e.name === "TimeoutError" ? "The model took too long to answer"
+  : e.status || here() ? e.message : navigator.onLine ? "Could not reach the server" : "No internet";
+
+async function server(frames, path = "/api/check") {
   const r = await fetch(path, {
     method: "POST", signal: AbortSignal.timeout(path === "/api/report" ? 90000 : 45000),
     headers: { "content-type": "application/json", "x-access-code": code },
@@ -30,12 +36,23 @@ async function api(frames, path = "/api/check") {
   return body;
 }
 
-const showModel = (id) => { $("model").textContent = `Model: ${id.split("/").pop()}`; };
+// The server when it can be reached, this device when it cannot or when the user prefers it.
+const here = () => ready() && ($("here").checked || !navigator.onLine);
+async function api(shots, path = "/api/check") {
+  if (here()) return checkHere(shots, path);
+  try { return await server(shots.map(base64), path); } catch (e) {
+    if (e.status || e.name === "TimeoutError" || !ready()) throw e;
+    return checkHere(shots, path);
+  }
+}
+
+const showModel = (id) => { $("model").textContent = here() ? "Checking on this device" : navigator.onLine ? `Online. Model: ${id.split("/").pop()}` : "No internet"; };
 
 async function unlock(message = "") {
+  if (here() || !navigator.onLine) { showModel(""); return; }
   if (code) {
     try {
-      const { model } = await api([]);
+      const { model } = await server([]);
       localStorage.setItem("hazard-code", code);
       showModel(model);
       if ($("gate").open) $("gate").close();
@@ -60,7 +77,7 @@ function stop() {
   $("report").hidden = true; $("log").hidden = false; kept = [];
   $("empty").hidden = false; $("stop").hidden = true; $("full").hidden = true; $("camera-pick").hidden = true;
   for (const b of document.querySelectorAll(".sources [aria-pressed]")) b.removeAttribute("aria-pressed");
-  show("idle", "Not watching", "Pick a photo, video or link to start");
+  show("idle", "Not watching", "Choose a photo or video to start");
 }
 
 async function start(next) {
@@ -114,12 +131,17 @@ $("src-screen").onclick = async () => {
 $("src-file").onclick = () => $("file").click();
 $("file").onchange = (e) => {
   const f = e.target.files[0]; e.target.value = "";
-  if (f) { const objectUrl = URL.createObjectURL(f); start({ kind: "file", name: f.name, url: objectUrl, objectUrl }); }
+  if (f) openVideo(f);
 };
+const openVideo = (f) => { const objectUrl = URL.createObjectURL(f); start({ kind: "file", name: f.name, url: objectUrl, objectUrl }); };
 $("src-photo").onclick = () => $("photo-file").click();
-$("photo-file").onchange = async (e) => {
-  const f = e.target.files[0]; e.target.value = "";
-  if (!f) return;
+$("photo-file").onchange = (e) => { const f = e.target.files[0]; e.target.value = ""; if (f) openPhoto(f); };
+const openAny = (f) => { if (f?.type.startsWith("image/")) openPhoto(f); else if (f?.type.startsWith("video/")) openVideo(f); };
+addEventListener("dragover", (e) => { if (e.dataTransfer.types.includes("Files")) { e.preventDefault(); document.body.classList.add("dropping"); } });
+addEventListener("dragleave", (e) => { if (!e.relatedTarget) document.body.classList.remove("dropping"); });
+addEventListener("drop", (e) => { document.body.classList.remove("dropping"); if (e.dataTransfer.files.length) { e.preventDefault(); openAny(e.dataTransfer.files[0]); } });
+addEventListener("paste", (e) => { if (e.clipboardData.files.length) openAny(e.clipboardData.files[0]); });
+async function openPhoto(f) {
   stop();
   const objectUrl = URL.createObjectURL(f);
   const mine = source = { kind: "photo", name: f.name, objectUrl };
@@ -136,7 +158,7 @@ $("photo-file").onchange = async (e) => {
   $("stop").textContent = "Clear photo"; $("stop").hidden = false;
   $("src-photo").setAttribute("aria-pressed", "true");
   report([grab(photo, photo.naturalWidth, photo.naturalHeight, 1600)]);
-};
+}
 $("link-form").onsubmit = (e) => {
   e.preventDefault();
   const url = $("link").value.trim().replace(/^(?!https?:)/, "https://");
@@ -194,28 +216,28 @@ function grab(from = video, w = video.videoWidth, h = video.videoHeight, longest
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------- full report ----------
-const base64 = (dataUrl) => dataUrl.slice(dataUrl.indexOf(",") + 1);
 
 async function report(shots) {
   const from = source;
   const photo = from.kind === "photo";
   $("full").disabled = true; $("full").textContent = "Writing report";
-  if (photo) show("idle", "Checking", "Reading the photo", "This takes up to 20 seconds.");
+  if (photo) show("idle", "Checking", "Reading the photo", here() ? "This device is slower than the online check." : "This takes up to 20 seconds.");
   try {
-    const r = await api(shots.map(base64), "/api/report");
+    const r = await api(shots, "/api/report");
     if (source !== from) return;
     showModel(r.model);
     drawReport(r);
     if (photo) {
       const top = r.findings[0];
       if (top) show(riskLevel(top.risk).state, `${riskLevel(top.risk).level} risk`, top.title, top.action);
-      else show("none", "No hazard seen", "Nothing to report in this photo");
+      else show("none", "No hazard seen", r.fiveS.length ? "Nothing to report in this photo" : "None of the offline questions found a problem", r.fiveS.length ? "" : "The online check looks for much more.");
     }
   } catch (e) {
     if (source !== from) return;
     if (e.status === 401) unlock(e.message);
-    const why = e.name === "TimeoutError" ? "The model took too long to answer" : e.status ? e.message : "Could not reach the server";
-    if (photo) show("error", "Not checked", why, "Upload the photo again to retry.");
+    const why = reason(e);
+    if (photo && !navigator.onLine && !ready()) { from.waiting = shots; show("error", "Not checked yet", "No internet", "Keep this page open. The photo is checked as soon as you are back online."); }
+    else if (photo) show("error", "Not checked", why, "Choose the photo again to retry.");
     else { drawReport({ summary: `The report failed: ${why}`, findings: [], fiveS: [], good: [] }); }
   } finally { $("full").disabled = false; $("full").textContent = "Full report now"; }
 }
@@ -246,6 +268,12 @@ function drawReport(r) {
     const fix = el("p", "");
     fix.append(el("b", "Fix: "), f.action);
     li.append(fix);
+    if (GUIDE[f.aspect]) {
+      const [rule, body, url] = GUIDE[f.aspect];
+      const p = el("p", `${rule} `, "rule");
+      p.append(Object.assign(el("a", `${body} guidance`), { href: url, target: "_blank", rel: "noopener" }));
+      li.append(p);
+    }
     return li;
   }));
   $("five-s").replaceChildren(...r.fiveS.map((s) => {
@@ -289,7 +317,7 @@ async function tick() {
     const at = from.stream ? now : video.currentTime * 1000;
     const shots = [grab()];
     if ($("motion").checked) for (let i = 0; i < 2; i++) { await wait(500); if (source !== from) return; shots.push(grab()); }
-    const result = await api(shots.map(base64));
+    const result = await api(shots);
     if (source !== from) return;
     showModel(result.model);
     checked++; lastOk = Date.now(); lastThumb = print;
@@ -309,7 +337,7 @@ async function tick() {
   } catch (e) {
     if (source !== from) return;
     if (e.status === 401) unlock(e.message);
-    show("error", "Not checking", e.name === "TimeoutError" ? "The model took too long to answer" : e.status ? e.message : "Could not reach the server", "Trying again at the next check.");
+    show("error", "Not checking", reason(e), "Trying again at the next check.");
   } finally { busy = false; }
 }
 new Worker("tick.js").onmessage = tick;
@@ -380,5 +408,42 @@ function beep() {
     o.start(audio.currentTime + t); o.stop(audio.currentTime + t + 0.15);
   }
 }
+
+$("print").onclick = () => print();
+$("guide-5s").href = GUIDE_5S;
+
+// ---------- offline ----------
+async function offlinePanel(note = "") {
+  const done = ready();
+  $("here-pick").hidden = !done;
+  $("offline-bar").hidden = true;
+  $("offline-go").disabled = false;
+  $("offline-go").hidden = !done && !await supported();
+  $("offline-go").textContent = done ? "Remove offline checks" : "Set up offline checks";
+  $("offline-text").textContent = note || (done
+    ? "Ready. Without internet, photos and videos are checked on this device against a short list of common hazards."
+    : $("offline-go").hidden
+      ? "This page opens without internet. A photo added offline waits here and is checked when you are back online. Checking on the device itself needs a computer with a graphics chip and a recent Chrome or Edge."
+      : "This page opens without internet. To check photos offline too, download a small AI model once (about 1.8 GB, so use Wi-Fi, and a computer: phones may run out of memory). It looks for a short list of common hazards and is less accurate than the online check.");
+}
+$("offline-go").onclick = async () => {
+  if (ready()) { $("here").checked = false; localStorage.removeItem("always-here"); await remove(); unlock(); return offlinePanel(); }
+  $("offline-go").disabled = true; $("offline-bar").hidden = false; $("offline-bar").value = 0;
+  const say = (percent) => { $("offline-bar").value = percent; $("offline-text").textContent = percent < 100 ? `Downloading: ${Math.floor(percent)}%. Keep this page open.` : "Starting the model."; };
+  say(0);
+  try { await setUp(say); offlinePanel(); } catch (e) { offlinePanel(`Offline checks were not set up. ${e.message}`); }
+};
+$("here").onchange = () => {
+  localStorage.setItem("always-here", $("here").checked ? "1" : "");
+  if (here()) showModel(""); else unlock();
+};
+addEventListener("offline", () => showModel(""));
+addEventListener("online", async () => {
+  await unlock();
+  if (source?.waiting) { const shots = source.waiting; source.waiting = undefined; report(shots); }
+});
+$("here").checked = localStorage.getItem("always-here") === "1";
+navigator.serviceWorker?.register("sw.js");
+offlinePanel();
 
 unlock();

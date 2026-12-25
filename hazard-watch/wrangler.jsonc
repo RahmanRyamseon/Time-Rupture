@@ -4,6 +4,8 @@
   "main": "src/worker.js",
   "preview_urls": false,
   "compatibility_date": "2026-12-24",
+  // Puts the on-device AI runtime in public/vendor. See build.mjs.
+  "build": { "command": "npm ci && node build.mjs" },
   "assets": { "directory": "public", "run_worker_first": ["/api/*"] },
   "ai": { "binding": "AI" },
   // Per visitor address, so a leaked access code or a guessing script stays slow.
