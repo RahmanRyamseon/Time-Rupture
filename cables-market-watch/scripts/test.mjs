@@ -33,7 +33,6 @@ assert.equal(news[0].stage, "Award");
 
 assert.deepEqual(detectRegions("price averaged US$3,382/t, let us see"), []);
 assert.deepEqual(marketsOf(detectRegions("U.S. grid order")), ["USA"]);
-assert.ok(mergeNews([], [{ title: "Midal Cables expands rod line", url: "u", description: "", published: "2026-11-03T00:00:00Z", category: "competitors" }], Date.parse("2026-11-04"))[0].categories.includes("midal"));
 
 // Deal stage and value
 assert.equal(detectStage("Kahramaa tenders $200m of grid works for Dukhan solar plant"), "Tender");
@@ -276,7 +275,7 @@ const ftsD = parseFTS({ releases: [{ id: "1-2026", tag: ["tender"], date: "2026-
 assert.equal(ftsD[0].deadline, "2026-11-25T13:00:00.000Z");
 assert.equal(merge2([], wbD, Date.parse("2026-11-05"))[0].deadline, "2026-12-15T00:00:00.000Z");
 
-// Macro: FRED CSV parsing skips blank days; signals say whether a move helps or hurts Midal.
+// Macro: FRED CSV parsing skips blank days; signals say whether a move helps or hurts GCC conductor makers.
 const fred = parseFredCsv("observation_date,DCOILBRENTEU\n2026-11-14,95.10\n2026-11-17,.\n2026-11-18,\n2026-12-15,83.33\n");
 assert.deepEqual(fred, [{ date: "2026-11-14", v: 95.1 }, { date: "2026-12-15", v: 83.33 }]);
 const def = (k) => MACRO_SERIES.find((m) => m.key === k);

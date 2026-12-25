@@ -1,0 +1,125 @@
+@font-face { font-family: Barlow; font-weight: 400; src: url(fonts/barlow-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Barlow; font-weight: 600; src: url(fonts/barlow-latin-600-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2"); font-display: swap; }
+
+/* Colours are the safety-sign standards: RAL 3001 red, RAL 1003 yellow, RAL 5005 blue, RAL 6032 green,
+   ANSI Z535 orange. They only ever mean what they mean on a sign. */
+:root {
+  color-scheme: light dark;
+  --red: #9b2423; --orange: #f0750f; --yellow: #f9a800; --blue: #005387; --green: #237f52;
+  --black: #16201e;
+  --ground: light-dark(#dfe3e2, #101514);
+  --plate: light-dark(#ffffff, #1b2221);
+  --ink: light-dark(#16201e, #e9eeec);
+  --soft: light-dark(#4d5a57, #a3afac);
+  --line: light-dark(#b9c1bf, #37423f);
+  --focus: light-dark(#005387, #7fc0ea);
+  --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1rem/1.45 Barlow, system-ui, sans-serif; }
+h1, h2, p, ol { margin: 0; padding: 0; }
+h1, h2 { font-family: var(--cond); font-weight: 700; line-height: 1.1; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 16px 24px 0; }
+.top h1 { font-size: 1.5rem; }
+.top p { color: var(--soft); font-size: .875rem; overflow-wrap: anywhere; text-align: right; }
+
+main { display: grid; gap: 16px 24px; padding: 16px 24px 32px; grid-template-columns: minmax(0, 1fr) 400px;
+  grid-template-areas: "view placard" "view side"; grid-template-rows: auto 1fr; max-width: 1720px; margin: 0 auto; }
+.placard { grid-area: placard; } .view { grid-area: view; } .side { grid-area: side; }
+
+/* The placard is built like an ANSI Z535 sign: signal-word band over a message plate. */
+.placard { border: 2px solid var(--black); border-radius: 6px; overflow: hidden; background: var(--plate); }
+.band { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 8px 16px;
+  background: #c9cfcd; color: var(--black); }
+.band strong { font: 700 2.25rem/1 var(--cond); }
+.band span { font-size: .875rem; font-variant-numeric: tabular-nums; text-align: right; }
+.plate { display: flex; gap: 16px; align-items: center; padding: 16px; min-height: 104px; }
+.headline { font: 600 1.375rem/1.2 var(--cond); }
+.detail { color: var(--soft); margin-top: 4px; overflow-wrap: anywhere; }
+.placard[data-state="none"] .band { background: #fff; border-bottom: 2px solid var(--black); }
+.placard[data-state="low"] .band { background: var(--yellow); }
+.placard[data-state="medium"] .band { background: var(--orange); }
+.placard[data-state="high"] .band { background: var(--red); color: #fff; }
+.placard[data-state="error"] .band { background: repeating-linear-gradient(-45deg, var(--yellow) 0 18px, var(--black) 18px 36px); }
+.placard[data-state="error"] .band > * { background: var(--black); color: #fff; padding: 6px 10px; }
+.placard[data-state="error"] .band span:empty { display: none; }
+
+.sign { flex: none; width: 64px; height: 64px; }
+.sign svg { display: block; width: 100%; height: 100%; }
+
+.stage { position: relative; background: #000; border-radius: 6px; overflow: hidden; aspect-ratio: 16 / 9; max-height: 74vh; width: 100%; }
+.stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; color: #d5dcda; text-align: center; background: #1b2221; }
+.empty { align-content: center; gap: 12px; } .empty p { max-width: 46ch; margin: 0; }
+
+button, select, input:not([type="checkbox"]) { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 4px; background: var(--plate); min-height: 44px; padding: 0 14px; }
+button { font-weight: 600; cursor: pointer; white-space: nowrap; }
+button:hover:not(:disabled) { border-color: var(--ink); }
+button:disabled { opacity: .5; cursor: default; }
+.sources { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.sources button[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.full, .stop { margin-left: auto; } .full + .stop { margin-left: 0; }
+.link { margin-bottom: 12px; } .link div { display: flex; gap: 8px; margin-top: 4px; } .link input { flex: 1; min-width: 0; }
+.settings { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 12px; }
+.settings label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.settings select { max-width: 220px; }
+input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--blue); margin: 0; }
+.notice { margin-top: 12px; color: var(--soft); font-size: .875rem; max-width: 80ch; }
+
+.report { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 2px solid var(--ink); }
+.report h2 { font-size: 1.375rem; margin-bottom: 6px; } .report h3 { font: 600 1.125rem/1.2 var(--cond); margin: 20px 0 6px; }
+#findings { list-style: none; }
+#findings li { border-top: 1px solid var(--line); padding: 12px 0; margin-top: 12px; overflow-wrap: anywhere; }
+#findings li + li { margin-top: 0; }
+#findings .title { font: 600 1.125rem/1.2 var(--cond); }
+#findings .risk { display: inline-block; font-weight: 600; font-size: .8125rem; padding: 1px 8px; border-radius: 3px; border: 1px solid var(--black); background: #fff; color: var(--black); margin: 4px 8px 4px 0; }
+#findings .risk[data-level="Medium"] { background: var(--yellow); }
+#findings .risk[data-level="High"] { background: var(--orange); }
+#findings .risk[data-level="Very high"] { background: var(--red); color: #fff; }
+#findings .meta { font-size: .8125rem; color: var(--soft); }
+#five-s { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 4px 12px; margin: 0; }
+#five-s > div { display: contents; } #five-s dt { font-weight: 600; } #five-s dd { margin: 0; }
+#five-s dd + dd { color: var(--soft); }
+#good { margin: 0; padding-left: 20px; }
+
+.loghead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.loghead h2 { font-size: 1.375rem; }
+.tally, .none { color: var(--soft); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.none { padding: 16px 0; border-top: 1px solid var(--line); margin-top: 12px; }
+#events { list-style: none; margin-top: 12px; }
+#events li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+#events img { width: 112px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px; background: #000; display: block; }
+#events .what { display: flex; gap: 8px; align-items: flex-start; font: 600 1.125rem/1.2 var(--cond); }
+#events .what .sign { width: 26px; height: 26px; margin-top: -2px; }
+#events .meta { font-size: .8125rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+#events .why { grid-column: 1 / -1; overflow-wrap: anywhere; }
+#events .verdict { grid-column: 1 / -1; display: flex; gap: 8px; }
+#events .verdict button { min-height: 36px; padding: 0 12px; font-size: .875rem; }
+#events .verdict button[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+#events li[data-verdict="wrong"] .what { text-decoration: line-through; }
+
+dialog { border: 2px solid var(--black); border-radius: 6px; padding: 24px; width: min(400px, calc(100vw - 32px)); background: var(--plate); color: var(--ink); }
+dialog::backdrop { background: rgb(0 0 0 / .6); }
+dialog form { display: grid; gap: 8px; } dialog h2 { font-size: 1.5rem; margin-bottom: 8px; }
+dialog button { margin-top: 8px; background: var(--ink); color: var(--ground); }
+.error { color: light-dark(#9b2423, #ff9c94); min-height: 1.45em; }
+
+/* The YouTube player is captured from the screen, so it has to stay visible while the log scrolls. */
+@media (min-width: 981px) { .view { position: sticky; top: 16px; align-self: start; } }
+
+@media (max-width: 980px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "placard" "view" "side"; grid-template-rows: none; padding: 12px 16px 32px; }
+  .top { padding: 12px 16px 0; }
+  .placard { position: sticky; top: 8px; z-index: 2; }
+  .band { min-height: 52px; } .band strong { font-size: 1.75rem; }
+  .plate { min-height: 84px; padding: 10px 16px; } .sign { width: 48px; height: 48px; }
+  .stage { max-height: 60vh; }
+  .sources button { flex: 1 1 calc(50% - 4px); padding: 0 8px; } .full, .stop { margin-left: 0; }
+}

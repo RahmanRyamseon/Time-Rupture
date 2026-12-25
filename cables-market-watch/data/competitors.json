@@ -322,7 +322,7 @@
       "name": "CTC Global",
       "hq": "USA",
       "market": "USA",
-      "segment": "ACCC conductors (Midal is a licensee)",
+      "segment": "ACCC conductors (licensed to conductor makers)",
       "match": "ctc global|\\baccc(?:®|\\s+conductor)|composite[- ]core conductor",
       "search": "\"CTC Global\" OR \"ACCC conductor\"",
       "sources": [

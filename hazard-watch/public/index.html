@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hazard Watch</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Hazard Watch</h1>
+  <p id="model"></p>
+</header>
+
+<main>
+  <section class="placard" id="placard" data-state="idle" aria-live="polite">
+    <div class="band"><strong id="signal">Not watching</strong><span id="age"></span></div>
+    <div class="plate">
+      <span class="sign" id="sign" hidden></span>
+      <div>
+        <p class="headline" id="headline">Pick a photo, video or link to start</p>
+        <p class="detail" id="detail"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" aria-label="Video">
+    <form id="link-form" class="link">
+      <label for="link">YouTube, live stream or video link</label>
+      <div><input id="link" type="text" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=" required><button>Watch</button></div>
+    </form>
+    <div class="stage" id="stage">
+      <video id="video" playsinline muted></video>
+      <img id="photo" alt="The photo being checked" hidden>
+      <div class="empty" id="empty">
+        <p>Upload a photo for a full safety, 5S and risk report. Upload a video or paste a link to watch it for hazards as it plays.</p>
+        <p>For a YouTube link, choose Allow when the browser asks to share this tab, so the tool can see the video.</p>
+      </div>
+    </div>
+
+    <div class="sources" role="group" aria-label="Video source">
+      <button type="button" id="src-photo">Upload photo</button>
+      <button type="button" id="src-file">Upload video</button>
+      <button type="button" id="src-camera">Use camera</button>
+      <button type="button" id="src-screen">Share tab or screen</button>
+      <button type="button" id="full" class="full" hidden>Full report now</button>
+      <button type="button" id="stop" class="stop" hidden>Stop watching</button>
+      <input type="file" id="file" accept="video/*" hidden>
+      <input type="file" id="photo-file" accept="image/*" hidden>
+    </div>
+
+    <div class="settings">
+      <label id="camera-pick" hidden>Camera <select id="camera"></select></label>
+      <label>Check every <select id="interval">
+        <option value="2">2 seconds</option><option value="3" selected>3 seconds</option>
+        <option value="5">5 seconds</option><option value="10">10 seconds</option><option value="30">30 seconds</option>
+      </select></label>
+      <label title="Sends three frames from one second. Better for moving vehicles, about three times the cost."><input type="checkbox" id="motion"> Judge motion (3 frames)</label>
+      <label><input type="checkbox" id="sound"> Sound on new hazard</label>
+    </div>
+    <p class="notice">Accuracy is not proven yet, so have a competent person confirm every result. Pictures go to the AI model and are not stored by this tool. Use public or licensed footage only: private cameras need face blurring first.</p>
+  </section>
+
+  <div class="side">
+  <section class="report" id="report" aria-label="Full report" hidden>
+    <h2>Full report</h2>
+    <p id="report-summary"></p>
+    <ol id="findings"></ol>
+    <div id="report-rest">
+      <h3>5S score</h3>
+      <dl id="five-s"></dl>
+      <h3 id="good-head">Done well</h3>
+      <ul id="good"></ul>
+    </div>
+  </section>
+
+  <section class="log" id="log" aria-label="Hazard log">
+    <div class="loghead">
+      <h2>Hazard log</h2>
+      <button type="button" id="csv" class="quiet" disabled>Download CSV</button>
+    </div>
+    <p class="tally" id="tally">Checked 0 frames.</p>
+    <ol id="events"></ol>
+    <p class="none" id="none">Hazards appear here as they are seen. Mark each one right or wrong to track how often the alarms are correct.</p>
+  </section>
+  </div>
+</main>
+
+<dialog id="gate">
+  <form id="gate-form">
+    <h2>Enter your access code</h2>
+    <label for="code">Access code</label>
+    <input id="code" type="password" autocomplete="current-password" required>
+    <p class="error" id="gate-error" role="alert"></p>
+    <button>Continue</button>
+  </form>
+</dialog>
+</body>
+</html>
