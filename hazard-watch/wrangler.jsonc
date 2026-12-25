@@ -1,0 +1,16 @@
+// Hazard Watch: static page in public/, model call in src/worker.js.
+{
+  "name": "hazard-watch",
+  "main": "src/worker.js",
+  "preview_urls": false,
+  "compatibility_date": "2026-12-24",
+  "assets": { "directory": "public", "run_worker_first": ["/api/*"] },
+  "ai": { "binding": "AI" },
+  // Per visitor address, so a leaked access code or a guessing script stays slow.
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "7301", "simple": { "limit": 60, "period": 60 } }],
+  // To run on Claude: load AI Gateway credits (or store an Anthropic key on the "default" gateway),
+  // then set MODEL to "anthropic/claude-sonnet-5.6".
+  "vars": { "MODEL": "@cf/google/gemma-4-26b-a4b-it", "FALLBACK_MODEL": "@cf/qwen/qwen3.8-27b" },
+  // ACCESS_CODE is a secret set on the Worker, never here.
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}

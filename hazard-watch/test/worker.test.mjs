@@ -1,0 +1,76 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { webcrypto } from "node:crypto";
+import worker, { SYSTEM, HAZARDS, buildInput, parseReview } from "../src/worker.js";
+
+webcrypto.subtle.timingSafeEqual ??= (a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b)) === 0; // Workers-only API
+
+const GOOD = '{"hazards":[{"class":"spill","severity":"low","evidence":"liquid on floor"}],"scene":"aisle"}';
+const chat = (content, finish_reason = "stop") => ({ choices: [{ message: { content }, finish_reason }] });
+const env = (over = {}) => ({ MODEL: "@cf/x", ACCESS_CODE: "s3cret", LIMITER: { limit: async () => ({ success: true }) },
+  AI: { run: async () => chat(GOOD) }, ...over });
+const post = (body, code = "s3cret", e = env()) => {
+  const text = JSON.stringify(body);
+  return worker.fetch(new Request("https://x/api/check", { method: "POST", body: text,
+    headers: { "x-access-code": code, "content-length": String(text.length) } }), e);
+};
+
+test("prompt and classes match the bench", () => {
+  const out = execFileSync("python3", ["-c", "import json,hazard_bench as b; print(json.dumps([b.SYSTEM,b.HAZARDS]))"],
+    { cwd: new URL("../bench", import.meta.url), env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" } });
+  assert.deepEqual(JSON.parse(out), [SYSTEM, HAZARDS]);
+});
+
+test("reads answers from both model families", () => {
+  assert.equal(parseReview(chat(GOOD)).hazards[0].class, "spill");
+  assert.equal(parseReview(chat("```json\n" + GOOD + "\n```")).scene, "aisle");
+  assert.equal(parseReview({ stop_reason: "end_turn", content: [{ type: "thinking", thinking: "" }, { type: "text", text: GOOD }] }).hazards.length, 1);
+});
+
+test("an unusable answer throws instead of reading as no hazard", () => {
+  for (const bad of [chat("sorry"), chat(GOOD, "length"), chat('{"scene":"x"}'), chat(null), {},
+    chat('{"hazards":[{"class":"ghost","severity":"low"}]}'),
+    { stop_reason: "refusal", content: [] }, { stop_reason: "max_tokens", content: [{ type: "text", text: GOOD }] }]) {
+    assert.throws(() => parseReview(bad));
+  }
+});
+
+test("access, limits and input checks", async () => {
+  assert.equal((await post({ frames: [] })).status, 200);
+  assert.equal((await post({ frames: [] }, "wrong")).status, 401);
+  assert.equal((await post({ frames: [] }, "", env({ ACCESS_CODE: undefined }))).status, 503);
+  assert.equal((await post({ frames: [] }, "s3cret", env({ LIMITER: { limit: async () => ({ success: false }) } }))).status, 429);
+  assert.equal((await post({ frames: ["<svg>"] })).status, 400);
+  assert.equal((await post({ frames: Array(4).fill("/9j/x") })).status, 400);
+  assert.equal((await post({})).status, 400);
+});
+
+test("a check returns the review, a model failure returns an error", async () => {
+  const ok = await (await post({ frames: ["/9j/x"] })).json();
+  assert.equal(ok.hazards[0].evidence, "liquid on floor");
+  const quiet = console.error; console.error = () => {};
+  const bad = await post({ frames: ["/9j/x"] }, "s3cret", env({ AI: { run: async () => chat("sorry") } }));
+  const spent = await post({ frames: ["/9j/x"] }, "s3cret", env({ AI: { run: async () => { throw new Error("4006: you have used up your daily free allocation of 10,000 neurons"); } } }));
+  console.error = quiet;
+  assert.equal(bad.status, 502);
+  assert.equal((await bad.json()).hazards, undefined);
+  assert.match((await spent.json()).error, /00:00 UTC/);
+});
+
+test("a busy model falls back to the second one and says which answered", async () => {
+  const quiet = console.error; console.error = () => {};
+  const AI = { run: async (m) => { if (m === "@cf/x") throw new Error("3040: Capacity temporarily exceeded"); return chat(GOOD); } };
+  const r = await (await post({ frames: ["/9j/x"] }, "s3cret", env({ AI, FALLBACK_MODEL: "@cf/y" }))).json();
+  console.error = quiet;
+  assert.equal(r.model, "@cf/y");
+});
+
+test("Claude requests keep frames out of the gateway log", async () => {
+  let seen;
+  await post({ frames: ["/9j/x", "/9j/y"] }, "s3cret", env({ MODEL: "anthropic/claude-sonnet-5.6",
+    AI: { run: async (...a) => { seen = a; return { stop_reason: "end_turn", content: [{ type: "text", text: GOOD }] }; } } }));
+  assert.equal(seen[2].gateway.collectLog, false);
+  assert.equal(seen[1].messages[0].content.filter((c) => c.type === "image").length, 2);
+  assert.match(buildInput("@cf/x", ["/9j/x"]).messages[1].content[0].image_url.url, /^data:image\/jpeg;base64,/);
+});
