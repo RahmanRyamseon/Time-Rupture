@@ -9,5 +9,7 @@
     "directory": "telugu-rachabanda/dist",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "single-page-application"
-  }
+  },
+  // Pull requests run `npx wrangler preview`, which needs this block even when it is empty.
+  "previews": {}
 }

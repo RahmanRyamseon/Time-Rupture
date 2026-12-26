@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Compliance Screener: sanctions, PEP and watchlist search</title>
+<meta name="description" content="Search sanctions, politically exposed person, wanted, debarment and regulator lists by one word, or run a full check on a person or company. Free, no sign-in." />
+<meta property="og:title" content="Compliance Screener" />
+<meta property="og:description" content="Search sanctions, PEP, wanted, debarment and regulator lists by one word. Free, no sign-in." />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="fonts.css" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#search"><span class="mark" aria-hidden="true"></span>Compliance Screener</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#search" data-nav="search">Search</a>
+      <a href="#check" data-nav="check">Full check</a>
+      <a href="#upload" data-nav="upload">Upload</a>
+      <a href="#history" data-nav="history">History</a>
+      <a href="#sources" data-nav="sources">Sources</a>
+    </nav>
+    <a class="live" id="livePill" href="#sources"><span class="dot"></span><span class="txt">Connecting…</span></a>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+
+  <!-- ============ SEARCH ============ -->
+  <section id="searchView" class="view">
+    <div class="intro" id="searchIntro">
+      <h1>Is this name on a list?</h1>
+      <p>One word is enough: a surname, part of a company name, a ship, or an ID number.</p>
+    </div>
+    <form class="finder" id="findForm" role="search" autocomplete="off">
+      <div class="finder-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+        <input type="text" id="findInput" maxlength="100" placeholder="Try Rosneft" aria-label="Name, part of a name, or ID number" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" spellcheck="false" enterkeyhint="search" />
+        <button type="button" class="clear" id="findClear" aria-label="Clear search" hidden>&times;</button>
+        <button type="submit" class="btn">Search</button>
+      </div>
+      <ul class="suggest" id="suggest" role="listbox" aria-label="Suggestions" hidden></ul>
+      <fieldset class="modes">
+        <legend class="vh">How to match</legend>
+        <label><input type="radio" name="mode" value="smart" checked /><span>Any part, any spelling</span></label>
+        <label><input type="radio" name="mode" value="starts" /><span>Words starting with</span></label>
+        <label><input type="radio" name="mode" value="exact" /><span>Exact name</span></label>
+      </fieldset>
+    </form>
+
+    <div id="searchHome">
+      <div class="recent" id="recentBox" hidden></div>
+      <h2 class="h-sec">What gets searched</h2>
+      <div class="cover" id="cover"></div>
+      <div class="ways">
+        <a href="#check"><strong>Full check on one name</strong><span>Lists, political links, company owners and news together, with a record you can export.</span></a>
+        <a href="#upload"><strong>Check a whole spreadsheet</strong><span>Upload Excel or CSV and get a sorted risk table back.</span></a>
+      </div>
+    </div>
+
+    <div id="searchResults" class="found" hidden>
+      <aside class="facets" id="facets" aria-label="Filters"></aside>
+      <div class="found-main">
+        <div class="found-head"><p id="foundCount" role="status"></p><button class="btn ghost" id="fullCheckBtn" type="button"></button></div>
+        <ol class="recs" id="recs"></ol>
+        <button class="btn ghost wide" id="moreBtn" type="button" hidden>Show more</button>
+        <p class="fine">A search shows what is on the lists. It does not clear anyone: run a full check before you decide.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FULL CHECK ============ -->
+  <section id="checkView" class="view" hidden>
+    <div class="intro"><h1>Full check</h1><p>Only the name is needed. A birth date or country helps rule out people who share it.</p></div>
+    <form class="panel form" id="checkForm" autocomplete="off">
+      <div class="field grow"><label for="ckName">Name</label><input type="text" id="ckName" maxlength="200" required placeholder="Person or company" /></div>
+      <div class="row3">
+        <div class="field"><label for="ckType">Type</label>
+          <select id="ckType"><option value="">Not sure</option><option value="Person">Person</option><option value="Company">Company</option></select></div>
+        <div class="field"><label for="ckDob">Birth date or year</label><input type="text" id="ckDob" inputmode="numeric" maxlength="10" placeholder="1975 or 1975-03-21" /></div>
+        <div class="field"><label for="ckCountry">Country</label><select id="ckCountry"><option value="">Any</option></select></div>
+      </div>
+      <div id="optHome1"></div>
+      <button class="btn big" type="submit">Run full check</button>
+    </form>
+  </section>
+
+  <!-- ============ UPLOAD ============ -->
+  <section id="uploadView" class="view" hidden>
+    <div class="intro"><h1>Check a list of names</h1><p>One column of names is enough. Columns called type, birth date and country are used if present.</p></div>
+    <div class="panel">
+      <div class="drop" id="dropzone">
+        <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden />
+        <strong>Drop an Excel or CSV file here</strong>
+        <div><button class="btn" id="browseBtn" type="button">Choose file</button></div>
+        <button class="link" id="sampleBtn" type="button">Download a sample file</button>
+      </div>
+      <div class="field"><label for="pasteBox">Or paste names, one per line</label><textarea id="pasteBox" rows="5" placeholder="Rosneft&#10;Viktor Bout&#10;Siemens AG"></textarea></div>
+      <div id="optHome2"></div>
+      <button class="btn big" id="pasteBtn" type="button">Check pasted names</button>
+    </div>
+  </section>
+
+  <!-- ============ PROGRESS ============ -->
+  <section id="progressView" class="view" hidden>
+    <div class="panel progress"><h1>Checking the lists</h1><p id="progressText" role="status">Preparing…</p><div class="bar" id="progressBar"><div></div></div></div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section id="resultsView" class="view" hidden>
+    <div class="res-head">
+      <div><h1>Results</h1><p class="run-meta" id="runMeta"></p></div>
+      <div class="acts">
+        <button class="btn ghost" id="exportCsvBtn" type="button">CSV</button>
+        <button class="btn ghost" id="exportXlsxBtn" type="button">Excel record</button>
+        <button class="btn" id="newBtn" type="button">New check</button>
+      </div>
+    </div>
+    <div id="sourceBanner" class="notice" hidden></div>
+    <div class="tally" id="tally" role="group" aria-label="Filter by risk">
+      <button type="button" data-risk="all"><b id="statTotal">0</b>All</button>
+      <button type="button" data-risk="High" class="high"><b id="statHigh">0</b>High risk</button>
+      <button type="button" data-risk="Review" class="review"><b id="statReview">0</b>Needs review</button>
+      <button type="button" data-risk="Medium" class="med"><b id="statMed">0</b>Medium</button>
+      <button type="button" data-risk="Low" class="low"><b id="statLow">0</b>Low</button>
+    </div>
+    <div class="tools"><input type="text" id="searchInput" placeholder="Filter these results" aria-label="Filter these results" /><span id="resultCount" class="fine"></span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Overall</th><th>Sanctions</th><th>Watchlists</th><th>PEP</th><th>News</th><th>Best match</th><th>Decision</th></tr></thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ HISTORY ============ -->
+  <section id="historyView" class="view" hidden>
+    <div class="res-head">
+      <div><h1>History</h1><p>Every full check run in this browser. <span id="logCount"></span></p></div>
+      <div class="acts"><button class="btn ghost danger" id="clearLogBtn" type="button">Clear</button><button class="btn" id="exportLogBtn" type="button">Download all (Excel)</button></div>
+    </div>
+    <div id="logBody"></div>
+  </section>
+
+  <!-- ============ SOURCES ============ -->
+  <section id="sourcesView" class="view" hidden>
+    <div class="intro"><h1>Sources</h1><p id="srcSummary">Loading the lists…</p></div>
+    <div class="tools"><input type="text" id="srcFilter" placeholder="Filter by list, authority or country" aria-label="Filter lists" /><select id="srcGroup" aria-label="Kind of list"></select><span class="fine" id="srcCount"></span></div>
+    <div class="table-wrap"><table class="src-table"><thead><tr><th>List</th><th>Kind</th><th>Published by</th><th class="num">Records</th></tr></thead><tbody id="srcBody"></tbody></table></div>
+
+    <div class="prose">
+      <h2>Checked live in a full check</h2>
+      <ul>
+        <li><strong>Political links:</strong> <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> offices held, family and associates up to two steps away, then <a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a> and news.</li>
+        <li><strong>Company owners and officers:</strong> Wikidata and the <a href="https://www.gleif.org/" target="_blank" rel="noopener">GLEIF</a> company register (LEI). Each owner, officer, parent and subsidiary found is checked too.</li>
+        <li id="recordSources"><strong>News:</strong> Google News, or GDELT if it does not answer.</li>
+        <li><strong>Background records:</strong> <a href="https://offshoreleaks.icij.org/" target="_blank" rel="noopener">ICIJ Offshore Leaks</a> (Panama, Paradise and Pandora Papers), US SEC filings, the French company register and its officers, and the Norwegian company register. These add context and never change the risk level.</li>
+      </ul>
+      <h2>How a name is matched</h2>
+      <p>Spelling differences, sound-alikes, word order and non-Latin scripts are all compared. 92% and above is a match. 84 to 92% is "possible" and needs a person to look. You can move that lower limit in the check options.</p>
+      <p>Names found only on counter-sanctions, wanted, debarment or regulator lists are always "possible", because those lists hold many common names. A birth date that differs from the listed one lowers a match to "possible"; it never clears it.</p>
+      <p>If the UN, US OFAC, EU or UK list is missing, no name is marked clear.</p>
+      <h2>Limits</h2>
+      <p>This tool supports a human decision and is not legal advice. Open data misses many private-company owners and family links, so "nothing found" is not a guarantee. The list data comes from <a href="https://www.opensanctions.org/" target="_blank" rel="noopener">OpenSanctions</a> and is free for non-commercial use; commercial use needs <a href="https://www.opensanctions.org/licensing/" target="_blank" rel="noopener">their licence</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Supports a human decision. Not legal advice.</span>
+  <span><a href="guide.html">Automation guide</a> <a href="privacy.html">Privacy</a> <span class="visitor-pill" id="visitorPill"><span id="visitorCount"></span> visits</span></span>
+</footer>
+
+<!-- shared by the full check and upload forms -->
+<template id="optTpl">
+  <details class="opts">
+    <summary>Options</summary>
+    <div class="opts-in">
+      <div class="field"><label>How close must a name be?
+        <select data-opt="min"><option value="0.92">Close matches only (92% and up)</option><option value="0.84" selected>Normal (84% and up)</option><option value="0.7">Wide, more false alarms (70% and up)</option></select></label></div>
+      <fieldset><legend>Also check</legend>
+        <label class="tick"><input type="checkbox" data-opt="pep" checked /> Political links (Wikidata, Wikipedia)</label>
+        <label class="tick"><input type="checkbox" data-opt="own" checked /> Company owners and officers</label>
+        <label class="tick"><input type="checkbox" data-opt="news" checked /> Negative news</label>
+        <label class="tick"><input type="checkbox" data-opt="rec" checked /> Offshore leaks, US filings, French and Norwegian registers</label>
+      </fieldset>
+      <p class="fine">Sanctions, watchlists and PEP registers are always checked.</p>
+    </div>
+  </details>
+</template>
+
+<div class="backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerName" inert>
+  <div class="drawer-head"><div><h2 id="drawerName"></h2><p id="drawerMeta"></p></div><button class="x" id="drawerClose" type="button" aria-label="Close details">&times;</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<script src="vendor/xlsx.full.min.js" defer></script>
+<script src="data.js" defer></script>
+<script src="sources.js" defer></script>
+<script src="app.js" defer></script>
+<script src="visitors.js" defer></script>
+</body>
+</html>
