@@ -35,8 +35,8 @@
       <video id="video" playsinline muted></video>
       <img id="photo" alt="The photo being checked" hidden>
       <div class="empty" id="empty">
-        <p class="lead">Add a photo or video</p>
-        <p>You get a list of the hazards, how serious each one is, and what to do about it.</p>
+        <p class="lead">Add a photo or video from your plant</p>
+        <p>For factories, workshops and warehouses. You get a list of the violations, how serious each one is, and what to do about it.</p>
       </div>
     </div>
 
@@ -57,6 +57,12 @@
       <p class="hint">For YouTube, choose Allow when the browser asks to share this tab. That is how the tool sees the video.</p>
     </form>
     <label id="camera-pick" hidden>Camera <select id="camera"></select></label>
+    <details class="settings" id="rules"><summary>Your site's rules</summary><div>
+      <label><input type="checkbox" id="rule-hats" checked> Hard hats required</label>
+      <label><input type="checkbox" id="rule-vests"> Hi-vis vests required</label>
+      <label><input type="checkbox" id="rule-walkways"> Stay on marked walkways</label>
+      <label>Forklift stack, at most <input type="number" id="rule-stack" min="1" max="9" value="2" required> high</label>
+    </div></details>
     <details class="settings"><summary>Settings</summary><div>
       <label>Check every <select id="interval">
         <option value="2">2 seconds</option><option value="3" selected>3 seconds</option>
@@ -64,15 +70,17 @@
       </select></label>
       <label title="Sends three frames from one second. Better for moving vehicles, about three times the cost."><input type="checkbox" id="motion"> Better for moving vehicles (slower)</label>
       <label><input type="checkbox" id="sound"> Sound on new hazard</label>
+      <label id="google-pick" hidden><input type="checkbox" id="google"> When the free checks run out, use Google's free AI. Google may keep these pictures and its staff may see them, so no confidential photos</label>
       <label id="here-pick" hidden><input type="checkbox" id="here"> Always check on this device</label>
     </div></details>
+    <details class="settings" id="looks-for"><summary>What it looks for</summary><div id="violations"></div></details>
     <section class="offline" id="offline" aria-label="Offline use">
       <h2>Use it without internet</h2>
       <p id="offline-text"></p>
       <progress id="offline-bar" max="100" value="0" aria-label="Download progress" hidden></progress>
       <button type="button" id="offline-go" hidden>Set up offline checks</button>
     </section>
-    <p class="notice">Accuracy is not proven yet, so have a competent person confirm every result. Online checks send pictures to the AI model and this tool does not store them. Use public or licensed footage only: private cameras need face blurring first.</p>
+    <p class="notice">Accuracy is not proven yet, so have a competent person confirm every result. Online checks send pictures to the AI model and this tool never stores them. Findings are stored, as text, only when you turn on saving. Use public or licensed footage only: private cameras need face blurring first.</p>
   </section>
 
   <div class="side">
@@ -91,11 +99,25 @@
   <section class="log" id="log" aria-label="Hazard log">
     <div class="loghead">
       <h2>Hazard log</h2>
-      <button type="button" id="csv" class="quiet" disabled>Download CSV</button>
     </div>
     <p class="tally" id="tally">Checked 0 frames.</p>
     <ol id="events"></ol>
     <p class="none" id="none">Hazards appear here as they are seen. Mark each one right or wrong to track how often the alarms are correct.</p>
+  </section>
+
+  <section class="saved" aria-label="Findings list">
+    <h2>Findings list</h2>
+    <label><input type="checkbox" id="save"> Save findings and learn from my marks</label>
+    <p id="saved-text" role="status"></p>
+    <form id="missed">
+      <label for="missed-what">Did it miss something? Add it</label>
+      <div><input id="missed-what" type="text" maxlength="200" autocomplete="off" placeholder="Missing guard on the press" required><button>Add</button></div>
+    </form>
+    <div class="sources">
+      <button type="button" id="xlsx" disabled>Download Excel</button>
+      <button type="button" id="csv" disabled>Download CSV</button>
+      <button type="button" id="wipe" hidden>Delete saved findings</button>
+    </div>
   </section>
   </div>
 </main>

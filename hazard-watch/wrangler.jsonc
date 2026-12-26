@@ -8,11 +8,15 @@
   "build": { "command": "npm ci && node build.mjs" },
   "assets": { "directory": "public", "run_worker_first": ["/api/*"] },
   "ai": { "binding": "AI" },
+  // The findings people choose to save. Text only. Table: schema.sql.
+  "d1_databases": [{ "binding": "DB", "database_name": "hazard-watch", "database_id": "1be96fe4-2397-4542-a99b-d98eae1a194e" }],
   // Per visitor address, so a leaked access code or a guessing script stays slow.
   "ratelimits": [{ "name": "LIMITER", "namespace_id": "7301", "simple": { "limit": 60, "period": 60 } }],
   // To run on Claude: load AI Gateway credits (or store an Anthropic key on the "default" gateway),
   // then set MODEL to "anthropic/claude-sonnet-5.6".
-  "vars": { "MODEL": "@cf/google/gemma-4-26b-a4b-it", "FALLBACK_MODEL": "@cf/qwen/qwen3.8-27b" },
-  // ACCESS_CODE is a secret set on the Worker, never here.
+  // GOOGLE_MODELS: the free backup, in order. Gemma has the larger daily limit but was mostly overloaded when tested.
+  "vars": { "MODEL": "@cf/google/gemma-4-26b-a4b-it", "FALLBACK_MODEL": "@cf/qwen/qwen3.8-27b", 
+    "GOOGLE_MODELS": "gemini-3.5-flash-lite,gemma-4-26b-a4b-it" },
+  // ACCESS_CODE and the optional GEMINI_API_KEY are secrets set on the Worker, never here.
   "observability": { "enabled": true, "traces": { "enabled": true } }
 }

@@ -1,6 +1,6 @@
 // Keeps the page itself working offline. The network wins when it is there, so updates show at once.
 // The AI model is not here: transformers.js keeps it in its own cache.
-const SHELL = ["/", "/app.js", "/logic.js", "/signs.js", "/guide.js", "/checklist.js", "/on-device.js", "/ai-worker.js", "/tick.js", "/style.css", "/icon.svg", "/manifest.webmanifest",
+const SHELL = ["/", "/app.js", "/logic.js", "/sheet.js", "/signs.js", "/guide.js", "/violations.js", "/checklist.js", "/on-device.js", "/ai-worker.js", "/tick.js", "/style.css", "/icon.svg", "/manifest.webmanifest",
   "/fonts/barlow-latin-400-normal.woff2", "/fonts/barlow-latin-600-normal.woff2",
   "/fonts/barlow-condensed-latin-600-normal.woff2", "/fonts/barlow-condensed-latin-700-normal.woff2"];
 
