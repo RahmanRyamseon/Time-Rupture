@@ -43,7 +43,7 @@ async function post(path, body) {
   if (!r.ok) throw Object.assign(new Error(answer.error ?? `The server answered ${r.status}.`), { status: r.status });
   return answer;
 }
-const server = (frames, path = "/api/check") => post(path, { frames, rules: rules(), learn: $("save").checked });
+const server = (frames, path = "/api/check") => post(path, { frames, rules: rules(), learn: $("save").checked, google: $("google").checked });
 
 // The server when it can be reached, this device when it cannot or when the user prefers it.
 const here = () => ready() && ($("here").checked || !navigator.onLine);
@@ -61,7 +61,8 @@ async function unlock(message = "") {
   if (here() || !navigator.onLine) { showModel(""); return; }
   if (code) {
     try {
-      const { model } = await server([]);
+      const { model, google } = await server([]);
+      $("google-pick").hidden = !google;
       localStorage.setItem("hazard-code", code);
       showModel(model);
       if ($("gate").open) $("gate").close();
@@ -465,8 +466,8 @@ async function saveNow() {
 function drawSaved(problem) {
   const on = $("save").checked;
   $("saved-text").textContent = problem ?? (on
-    ? counts ? `${counts.total} saved, ${counts.marked} marked. Your marks guide the next checks. Everyone with this access code shares this list.` : "Connecting to the database."
-    : "Off: findings stay on this page until you close it. When on, the text of each finding is stored in your database, never the picture. Marks teach the next checks what to look for and what was a false alarm.");
+    ? counts ? `${counts.total} saved, ${counts.marked} marked. False alarms you mark guide the next checks. Everyone with this access code shares this list.` : "Connecting to the database."
+    : "Off: findings stay on this page until you close it. When on, the text of each finding is stored in your database, never the picture. Marking a false alarm tells the next checks to be careful about it.");
   $("wipe").hidden = !on || !counts?.total;
   $("xlsx").disabled = $("csv").disabled = !list.size && !(on && counts?.total);
 }
@@ -567,6 +568,8 @@ addEventListener("online", async () => {
   await unlock();
   if (source?.waiting) { const shots = source.waiting; source.waiting = undefined; report(shots); }
 });
+$("google").checked = localStorage.getItem("hazard-google") === "1";
+$("google").onchange = () => localStorage.setItem("hazard-google", $("google").checked ? "1" : "");
 $("here").checked = localStorage.getItem("always-here") === "1";
 navigator.serviceWorker?.register("sw.js");
 offlinePanel();

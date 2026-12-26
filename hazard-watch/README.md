@@ -43,9 +43,11 @@ the browser by `public/sheet.js`.
 D1 database `hazard-watch` (table in `schema.sql`), shared by everyone with the access code. Findings that cannot be sent wait in the
 browser. "Delete saved findings" empties the table.
 
-Learning means this: people mark findings Right or False alarm, or add what was missed, and up to 8 of the newest of each are added to
-the next request as notes. It does not retrain the AI model, and it never switches off a site rule. How much the notes improve
-results has not been measured. "Always check on this device" does not use them.
+Learning means this: up to 8 of the newest findings marked False alarm are added to the next request as notes. It does not retrain
+the AI model, and it never switches off a site rule. Marks for Right and Missed are kept in the list but not sent: tested on
+26 December 2026, sending all three made the model report 3 of 3 closed machines as open, against 0 of 3 without notes. False-alarm
+notes alone caused none in 12 and hid no real one (7 of 12 open panels found either way). They have not yet been shown to reduce
+false alarms. "Always check on this device" does not use them.
 
 A YouTube link plays in YouTube's own player inside the page, and the browser captures that part of the tab after the
 user allows it. Nothing is downloaded. This needs Chrome or Edge on a computer, and the player must stay on screen.
@@ -92,6 +94,16 @@ The access code is the Worker secret `ACCESS_CODE`; without it the API refuses e
 `MODEL` in `wrangler.jsonc`, with `FALLBACK_MODEL` used when it fails. Both defaults run inside Cloudflare's free
 allowance of 10,000 neurons a day: measured on 25 December 2026, a check costs about 6 on Gemma and 48 on Qwen, so
 roughly 1,700 checks a day. The free models are shared, and Gemma was briefly full during testing.
+Cloudflare says the allowance resets at 00:00 UTC, but on 26 December it came back between 14:48 and 17:12 instead.
+
+Free backup: with a Google AI Studio key stored as the Worker secret `GEMINI_API_KEY`, Settings shows a box that lets Google's free
+API answer when Cloudflare's models cannot, using `GOOGLE_MODELS` in order. The box is off by default because Google may use
+pictures sent to its free service to improve its products, and its staff may see them. Google says not to send it confidential or
+personal content, and does not allow the free service for apps used by people in the EEA, UK or Switzerland. Gemma is
+the same model as `MODEL`. Google publishes no daily limits; others report 14,400 requests a day for Gemma (30 a minute, 16,000 tokens
+a minute) and 500 for Flash-Lite. A quick check is one request and a full report two. A Google AI Plus, Pro or Ultra plan does not
+raise these limits.
+
 To use Claude, set `anthropic/claude-sonnet-5.6`. That is a paid model: it needs AI Gateway credits or your own
 Anthropic key stored on the `default` gateway. This path has unit tests but has not been run live.
 

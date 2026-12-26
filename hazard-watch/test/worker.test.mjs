@@ -91,7 +91,39 @@ test("a check returns the review, a model failure returns an error", async () =>
   console.error = quiet;
   assert.equal(bad.status, 502);
   assert.equal((await bad.json()).hazards, undefined);
-  assert.match((await spent.json()).error, /00:00 UTC/);
+  assert.match((await spent.json()).error, /within 24 hours/);
+});
+
+test("Google answers only when the box is ticked, a key is set and Cloudflare could not", async () => {
+  const quiet = console.error, real = globalThis.fetch, sent = [];
+  console.error = () => {};
+  globalThis.fetch = async (url, init) => { sent.push({ url, ...init, body: JSON.parse(init.body) }); return Response.json(chat(GOOD)); };
+  try {
+    const tried = [];
+    const AI = { run: async (m) => { tried.push(m); throw new Error("4006: you have used up your daily free allocation of 10,000 neurons"); } };
+    const set = { AI, FALLBACK_MODEL: "@cf/y", GOOGLE_MODELS: "gemma-x,gemini-x", GEMINI_API_KEY: "k" };
+    const ask = (extra, over = {}) => post({ frames: ["/9j/x"], ...extra }, "s3cret", env({ ...set, ...over }));
+
+    assert.match((await (await ask({})).json()).error, /tick the Google backup/);
+    assert.doesNotMatch((await (await ask({ google: true }, { GEMINI_API_KEY: undefined })).json()).error, /Google/);
+    await ask({ google: true }, { AI: { run: async () => chat(GOOD) } });
+    assert.equal(sent.length, 0);
+
+    tried.length = 0;
+    assert.equal((await (await ask({ google: true })).json()).model, "gemma-x");
+    assert.deepEqual(tried, ["@cf/x"]); // the second Cloudflare model shares the spent allowance
+    assert.equal(sent[0].headers.authorization, "Bearer k");
+    assert.equal(sent[0].body.chat_template_kwargs, undefined);
+    assert.equal(sent[0].body.messages[1].content[0].type, "image_url");
+
+    globalThis.fetch = async (url, init) => JSON.parse(init.body).model === "gemma-x" ? new Response("quota", { status: 429 }) : Response.json(chat(GOOD));
+    assert.equal((await (await ask({ google: true })).json()).model, "gemini-x"); // each has its own limit
+
+    globalThis.fetch = async () => new Response("quota", { status: 429 });
+    const both = await ask({ google: true });
+    assert.equal(both.status, 429);
+    assert.match((await both.json()).error, /backup did not answer/);
+  } finally { console.error = quiet; globalThis.fetch = real; }
 });
 
 test("a busy model falls back to the second one and says which answered", async () => {
@@ -170,9 +202,9 @@ test("marks reach the next check only when saving is on, and never stop one", as
   const ask = async (learn, D = DB) => { let text; const AI = { run: async (_, i) => { text = JSON.stringify(i); return chat(GOOD); } };
     assert.equal((await post({ frames: ["/9j/x"], learn }, "s3cret", env({ AI, DB: D }))).status, 200); return text; };
   const on = await ask(true);
-  assert.match(on, /Missed before[^:]*:\\n- Missing guard.*False alarms[^:]*:\\n- Open panel: left side/);
-  assert.doesNotMatch(on, /Never marked/);
-  assert.doesNotMatch(await ask(undefined), /Missing guard/);
+  assert.match(on, /False alarms[^:]*:\\n- Open panel: left side/);
+  assert.doesNotMatch(on, /Never marked|Missing guard/); // only false alarms are sent
+  assert.doesNotMatch(await ask(undefined), /Open panel: left side/);
   await ask(true, { prepare: () => { throw new Error("down"); } });
   assert.equal(lessonsFrom([]), "");
 });
