@@ -14,9 +14,9 @@
   "ratelimits": [{ "name": "LIMITER", "namespace_id": "7301", "simple": { "limit": 60, "period": 60 } }],
   // To run on Claude: load AI Gateway credits (or store an Anthropic key on the "default" gateway),
   // then set MODEL to "anthropic/claude-sonnet-5.6".
-  // GOOGLE_MODELS: the free backup, in order. Gemma is the same model as MODEL, so results stay alike.
+  // GOOGLE_MODELS: the free backup, in order. Gemma has the larger daily limit but was mostly overloaded when tested.
   "vars": { "MODEL": "@cf/google/gemma-4-26b-a4b-it", "FALLBACK_MODEL": "@cf/qwen/qwen3.8-27b", 
-    "GOOGLE_MODELS": "gemma-4-26b-a4b-it,gemini-3.5-flash-lite" },
+    "GOOGLE_MODELS": "gemini-3.5-flash-lite,gemma-4-26b-a4b-it" },
   // ACCESS_CODE and the optional GEMINI_API_KEY are secrets set on the Worker, never here.
   "observability": { "enabled": true, "traces": { "enabled": true } }
 }
