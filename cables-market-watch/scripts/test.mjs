@@ -1,6 +1,7 @@
 // Offline checks for the collector's parsers and merge logic: node cables-market-watch/scripts/test.mjs
 import assert from "node:assert/strict";
-import { parsePriceTable, mergeSeries, parseItems, mergeNews, detectRegions, detectStage, detectValue, classify, marketsOf, detectActor, COMPETITORS, parseTED, tedRelevant, parseCanadaBuys, parseCSV, mergeNews as merge2, fetchWithRetry, isPaused, buildSources, PAUSE_AFTER, summarize, parseFTS, parseWB, parseWBDate, parseSAM, fetchSAM, parseSitemap, titleFromSlug, isNoise, scoreItem, groupSimilar, parseFredCsv, toYoY, macroSignal, MACRO_SERIES, detectDrivers } from "./update.mjs";
+import { parsePriceTable, mergeSeries, parseItems, mergeNews, detectRegions, detectStage, detectValue, classify, marketsOf, detectActor, COMPETITORS, parseTED, tedRelevant, parseCanadaBuys, parseCSV, mergeNews as merge2, fetchWithRetry, isPaused, buildSources, PAUSE_AFTER, summarize, parseFTS, parseWB, parseWBDate, parseSAM, fetchSAM, parseSitemap, titleFromSlug, isNoise, scoreItem, groupSimilar, parseFredCsv, toYoY, macroSignal, MACRO_SERIES, detectDrivers, headlinePeriod, newsTone, PULSE_NOISE, pulseHeadlines, hasNewResults, isResultsHeadline, detectThemes } from "./update.mjs";
+import { readFileSync } from "node:fs";
 
 const table = `<table><thead><tr class="shaded"><th>date</th><th>cash</th><th>3-month</th><th>stock</th></tr></thead><tbody>
 <tr>\n<td>03. November 2026</td>\n<td>3,082.00</td>\n<td>3,042.00</td>\n<td class="last">229,475</td>\n</tr>
@@ -293,5 +294,44 @@ assert.deepEqual(detectDrivers({ title: "US tariff measures shift as Section 232
 assert.deepEqual(detectDrivers({ title: "China's aluminium output hits record as property demand slumps", categories: ["aluminium"] }), ["china", "growth"]);
 assert.deepEqual(detectDrivers({ title: "Chinese firm wins 400kV line contract", categories: ["projects"] }), [], "grid news is not macro");
 assert.ok(classify("Oil prices slide, putting Gulf budgets and projects under pressure").categories.includes("macro"));
+
+// Industry pulse: which reporting period a results headline is about, so "new results" only shows
+// once a company reports a quarter later than the figures on the page.
+const IN = { end: 3, named: "end" };
+assert.equal(headlinePeriod("Prysmian Q4 2026 results beat estimates", undefined, "2027-02-26").end, "2026-12-31");
+assert.equal(headlinePeriod("APAR Q3 FY27 results: net profit up 40%", IN, "2027-01-28").end, "2026-12-31");
+assert.equal(headlinePeriod("APAR Q2FY27 results", IN, "2026-10-30").end, "2026-09-30");
+assert.equal(headlinePeriod("Sumitomo Electric: FY2024 set new profit records", { end: 3, named: "start" }, "2026-12-25").end, "2025-03-31");
+assert.equal(headlinePeriod("Siemens Energy Q1 FY2027 orders jump", { end: 9, named: "end" }, "2027-02-10").end, "2026-12-31");
+assert.equal(headlinePeriod("Alcoa third-quarter profit rises", undefined, "2026-11-01").end, "2026-09-30");
+assert.equal(headlinePeriod("Alcoa fourth-quarter results", undefined, "2027-01-22").end, "2026-12-31");
+assert.equal(headlinePeriod("Prysmian to buy fibre unit", undefined, "2026-12-28"), null);
+assert.equal(isResultsHeadline("Alcoa Schedules Fourth Quarter 2026 Earnings Release and Conference Call"), false, "a results date is not results");
+assert.equal(newsTone("Quanta Services backlog hits record"), "positive");
+assert.equal(newsTone("Alba Q3 profit plunges 72.5%"), "negative");
+assert.equal(newsTone("Nexans convenes shareholders' meeting"), "neutral");
+assert.ok(PULSE_NOISE.test("KEI Industries Ltd is Rated Hold by MarketsMOJO"));
+assert.ok(PULSE_NOISE.test("Polycab India Share Price"));
+assert.deepEqual(detectThemes("LS Cable lines at five-year high on AI data centre orders"), ["datacentres"]);
+const co = { match: "\\balcoa\\b", periodEnd: "2026-09-30" };
+const heads = pulseHeadlines(co, [
+  { title: "Alcoa fourth-quarter profit jumps on restarts", url: "u1", publisher: "R", published: "2027-01-22T21:00:00.000Z" },
+  { title: "Alcoa (AA) stock chart", url: "u2", publisher: "X", published: "2027-01-21T21:00:00.000Z" },
+  { title: "Century Aluminum Q4 results", url: "u3", publisher: "X", published: "2027-01-21T21:00:00.000Z" },
+], Date.parse("2027-01-23"));
+assert.equal(heads.length, 1, "stock noise and other companies are dropped");
+assert.equal(heads[0].period, "2026-12-31");
+assert.equal(heads[0].tone, "positive");
+assert.equal(hasNewResults(co, heads), true);
+assert.equal(hasNewResults(co, [{ title: "x", period: "2026-09-30" }]), false);
+const baseline = JSON.parse(readFileSync(new URL("../data/pulse-baseline.json", import.meta.url), "utf8"));
+for (const c of baseline.companies) {
+  for (const k of ["key", "name", "group", "period", "periodEnd", "q", "match", "tone", "metrics", "summary", "impact", "themes", "source"]) assert.ok(c[k] !== undefined, `${c.key} has ${k}`);
+  assert.ok(baseline.groups[c.group], `${c.key} group`);
+  assert.ok(["positive", "cautious", "negative"].includes(c.tone), `${c.key} tone`);
+  for (const t of c.themes) assert.ok(baseline.themes[t], `${c.key} theme ${t}`);
+  new RegExp(c.match, "i");
+}
+assert.equal(new Set(baseline.companies.map((c) => c.key)).size, baseline.companies.length, "unique keys");
 
 console.log("all checks passed");

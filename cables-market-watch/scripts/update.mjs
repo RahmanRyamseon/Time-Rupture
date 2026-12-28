@@ -1402,6 +1402,135 @@ async function updateMacro(prevById, records) {
   return ok;
 }
 
+// ================================================================ industry pulse (company results)
+// Figures come from a hand-curated file refreshed each results season (data/pulse-baseline.json).
+// Once a day the collector adds each company's latest results headlines, so the panel shows when
+// new results are out before the figures are refreshed.
+
+export const PULSE_BASELINE_FILE = join(here, "..", "data", "pulse-baseline.json");
+export const PULSE_FILE = join(here, "..", "data", "pulse.json");
+export const PULSE_EVERY_MS = 20 * 3_600_000; // once a day (the crawl runs every 3 hours)
+const RESULTS_WORDS = '(results OR earnings OR profit OR revenue OR guidance OR outlook OR backlog OR "order book" OR orders)';
+export const pulseQuery = (c) => `${c.q} ${RESULTS_WORDS}`;
+
+const POS = /\b(?:record|surg(?:e|es|ed|ing)|soar(?:s|ed|ing)?|jump(?:s|ed)?|ris(?:e|es|ing)|rose|beat(?:s)?|tops?|upgrade[sd]?|strong(?:er)?|robust|boost(?:s|ed)?|doubles?|climb(?:s|ed)?|gains?|wins?|bags|secures?|expands?|raises?(?= .{0,25}(?:guidance|forecast|outlook|target)))\b/i;
+const NEG = /\b(?:plung(?:e|es|ed)|slump(?:s|ed)?|fall(?:s|ing)?|fell|drop(?:s|ped)?|declin(?:e|es|ed|ing)|miss(?:es|ed)?|weak(?:er|ness)?|loss(?:es)?|strike|halt(?:s|ed)?|downgrade[sd]?|warns?|slowdown|disrupt\w*|curtail\w*|cuts?(?= .{0,25}(?:guidance|forecast|outlook|target|output|jobs))|lowers?(?= .{0,25}(?:guidance|forecast|outlook|target)))\b/i;
+export function newsTone(title) {
+  const s = (POS.test(title) ? 1 : 0) - (NEG.test(title) ? 1 : 0);
+  return s > 0 ? "positive" : s < 0 ? "negative" : "neutral";
+}
+// Announcements of a results date or previews are not results.
+const PREVIEW = /schedul|\bto (?:report|announce|release|publish)\b|will (?:report|announce|release|publish)|ahead of|preview|what to expect|expected to report|conference call|webcast|\bdate\b/i;
+export const isResultsHeadline = (title) =>
+  !PREVIEW.test(title) && /\b(?:results?|earnings|profit|revenue|q[1-4]|h[12]|quarter|nine months|9m|half[- ]year|guidance|outlook)\b/i.test(title);
+
+// Headlines about share prices, ratings and meetings rather than the business.
+export const PULSE_NOISE = /\bstock\b|share price|shares? (?:rise|fall|jump|slip|gain|drop)|market cap|\bchart\b|\bquote\b|rated (?:hold|buy|sell)|\brating\b|competitors|fair value|price target|target price|analysts?\b|dividend|seasonal returns|valuation|bull case|bear case|zacks|motley|should you|is it time|buy or sell|undervalued|overvalued|e-voting|\begm\b|\bagm\b|shareholders'? meeting|insider|short interest|options? (?:activity|traders)|etf\b|top \d+|\bpicks?\b|\bvs\.?\s|linebacker|football|basketball/i;
+
+// The reporting period a results headline is about, as the last day of that quarter.
+// fy: when the company's financial year ends (month) and whether "FY27" names the year it
+// ends in (India, Siemens) or starts in (Japan).
+const ORD = { first: 1, second: 2, third: 3, fourth: 4 };
+const yr = (s) => (s ? (s.length === 2 ? 2000 + Number(s) : Number(s)) : null);
+const monthEnd = (y, m) => new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+function quarterEnd(q, label, fy) {
+  if (fy.end === 12) return monthEnd(label, q * 3);
+  const endYear = fy.named === "start" ? label + 1 : label;
+  let m = fy.end - (4 - q) * 3, y = endYear;
+  if (m <= 0) { m += 12; y -= 1; }
+  return monthEnd(y, m);
+}
+export function headlinePeriod(title, fy = { end: 12, named: "end" }, published = new Date().toISOString()) {
+  let q = null, y = null, m;
+  if ((m = title.match(/\bQ([1-4])(?:\s*|-)(?:(?:FY|fiscal)\s*-?\s*)?'?(20\d{2}|\d{2})?(?!\d)/i))) [q, y] = [Number(m[1]), yr(m[2])];
+  else if ((m = title.match(/\b([1-4])Q\s*'?(20\d{2}|\d{2})?(?!\d)/))) [q, y] = [Number(m[1]), yr(m[2])];
+  else if ((m = title.match(/\b(first|second|third|fourth)[- ]quarter\b(?:\s+(?:of\s+)?(?:(?:fiscal|FY)\s*)?(20\d{2}))?/i))) [q, y] = [ORD[m[1].toLowerCase()], yr(m[2])];
+  else if ((m = title.match(/\b(?:H([12])|(first|second)[- ]half|half[- ]year(?:ly)?)\b\s*(?:(?:FY|fiscal)\s*)?'?(20\d{2}|\d{2})?(?!\d)/i))) [q, y] = [m[1] === "2" || /second/i.test(m[2] ?? "") ? 4 : 2, yr(m[3])];
+  else if ((m = title.match(/\b(?:9M|nine[- ]months?)\b\s*(?:(?:FY|fiscal)\s*)?'?(20\d{2}|\d{2})?(?!\d)/i))) [q, y] = [3, yr(m[1])];
+  else if ((m = title.match(/\b(?:full[- ]year|annual results?)\b\s*(?:(?:FY|fiscal)\s*)?'?(20\d{2}|\d{2})?(?!\d)/i))) [q, y] = [4, yr(m[1])];
+  else if ((m = title.match(/\bFY\s*'?(20\d{2}|\d{2})(?!\d)/i))) [q, y] = [4, yr(m[1])];
+  if (!q) return null;
+  let end;
+  if (y) end = quarterEnd(q, y, fy);
+  else {
+    // No year given: the most recent such period that had ended by the time of the headline.
+    const pub = published.slice(0, 10), py = Number(pub.slice(0, 4));
+    end = [py + 1, py, py - 1].map((l) => quarterEnd(q, l, fy)).find((e) => e <= pub) ?? null;
+  }
+  return end && { q, end };
+}
+
+export const PULSE_THEMES = {
+  datacentres: /data ?cent(?:er|re)s?|hyperscal|\bai\b/i,
+  grid: /\bgrid\b|transmission|substation|utilit|electrification/i,
+  hvdc: /hvdc|subsea|submarine|offshore wind|interconnector/i,
+  capacity: /new (?:plant|factory|line|mill|facility)|capacity|expan(?:d|ds|sion)|investment/i,
+  metal: /\blme\b|alumin(?:i)?um price|copper price|metal price|premium/i,
+  middleeast: /middle east|\bgulf\b|\biran\b|red sea|hormuz/i,
+  tariffs: /tariff|section 232|anti-?dumping|\bdut(?:y|ies)\b|trade war/i,
+  energycost: /energy cost|power price|gas price|electricity cost|coal/i,
+  india: /\bindia/i,
+  restarts: /restart|new smelter|smelter (?:expansion|project)|potline/i,
+};
+export const detectThemes = (text) => Object.keys(PULSE_THEMES).filter((k) => PULSE_THEMES[k].test(text));
+
+// New results are out when a results headline names a period that ended after the baseline's.
+export function hasNewResults(company, headlines) {
+  return headlines.some((h) => h.period && h.period > company.periodEnd);
+}
+
+export function pulseHeadlines(company, items, now = Date.now()) {
+  const re = new RegExp(company.match, "i");
+  const seen = new Set();
+  return items
+    .filter((i) => i.title && re.test(i.title) && !isNoise(i.title) && !PULSE_NOISE.test(i.title) && now - Date.parse(i.published) < 45 * 86_400_000)
+    .filter((i) => { const k = keyOf(i.title); if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => Date.parse(b.published) - Date.parse(a.published))
+    .slice(0, 5)
+    .map((i) => {
+      const p = isResultsHeadline(i.title) ? headlinePeriod(i.title, company.fy, i.published) : null;
+      return { title: i.title, url: i.url, publisher: i.publisher, published: i.published, tone: newsTone(i.title), themes: detectThemes(i.title), ...(p ? { period: p.end } : {}) };
+    });
+}
+
+export function pulseSummary(companies) {
+  const all = companies.flatMap((c) => c.headlines ?? []);
+  const tone = { positive: 0, neutral: 0, negative: 0 };
+  for (const h of all) tone[h.tone] += 1;
+  const themes = {};
+  for (const h of all) for (const t of h.themes) themes[t] = (themes[t] ?? 0) + 1;
+  return { headlines: all.length, tone, themes, newResults: companies.filter((c) => c.newResults).map((c) => c.key) };
+}
+
+async function updatePulse(prevById, records, { force = false } = {}) {
+  const baseline = await readJson(PULSE_BASELINE_FILE, null);
+  if (!baseline?.companies?.length) return 0;
+  const stored = await readJson(PULSE_FILE, null);
+  if (!force && stored?.generatedAt && Date.now() - Date.parse(stored.generatedAt) < PULSE_EVERY_MS) {
+    log("INFO", `[pulse] skipped: refreshed ${stored.generatedAt}, next after ${new Date(Date.parse(stored.generatedAt) + PULSE_EVERY_MS).toISOString()}`);
+    return 0;
+  }
+  const prevBy = new Map((stored?.companies ?? []).map((c) => [c.key, c]));
+  const out = [];
+  let ok = 0;
+  for (const c of baseline.companies) {
+    const src = { id: `pulse:${c.key}`, kind: "pulse", label: `Results news: ${c.name}`, url: feedUrl(pulseQuery(c), "en", "30d"), run: async (url) => parseItems(await get(url)) };
+    const { items, record } = await runSource(src, prevById.get(src.id), Date.now());
+    let headlines = prevBy.get(c.key)?.headlines ?? [];
+    if (record.status !== "failed") {
+      headlines = pulseHeadlines(c, items);
+      ok += 1;
+      record.note = `${headlines.length} results headlines`;
+    }
+    records.push(record);
+    log(record.status === "failed" ? "WARN" : "INFO", `[pulse ${c.key}] ${record.status}${record.error ? `: ${record.error}` : ` · ${record.note}`}`);
+    out.push({ key: c.key, newResults: hasNewResults(c, headlines), headlines });
+    await jitter();
+  }
+  if (ok) await writeJsonAtomic(PULSE_FILE, { generatedAt: new Date().toISOString(), baselineUpdated: baseline.updated, summary: pulseSummary(out), companies: out }, true);
+  return ok;
+}
+
 async function updateNews(prevById, records, { resume }) {
   const existing = (await readJson(NEWS_FILE, {})).items ?? [];
   const now = Date.now();
@@ -1495,6 +1624,7 @@ async function main() {
 
   const prices = args.has("--news-only") ? 0 : await updatePrices(prevById, priceRecords);
   if (!args.has("--news-only")) await updateMacro(prevById, priceRecords);
+  if (!args.has("--news-only")) await updatePulse(prevById, priceRecords, { force: args.has("--pulse") });
   const news = args.has("--prices-only") || stopping ? { ok: 0, stopped: stopping } : await updateNews(prevById, newsRecords, { resume });
   if (news.stopped) process.exit(130);
 
