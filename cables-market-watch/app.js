@@ -31,13 +31,15 @@ const load = (f) => fetch(f, { cache: "no-cache" }).then((r) => (r.ok ? r.json()
 // (e.g. a plain static server), the page falls back to the snapshot the collector commits.
 const LIVE_URL = "api/live";
 const REFRESH_MS = 10 * 60 * 1000;
-const [live0, projectsData, watch, competitorsData, runReport, macro] = await Promise.all([
+const [live0, projectsData, watch, competitorsData, runReport, macro, pulseBase, pulse] = await Promise.all([
   load(LIVE_URL),
   load("data/projects.json"),
   load("data/watchlist.json"),
   load("data/competitors.json"),
   load("data/run-report.json"),
   load("data/macro.json"),
+  load("data/pulse-baseline.json"),
+  load("data/pulse.json"),
 ]);
 let liveMeta = live0?.news ? live0.live : null;
 let news = live0?.news ?? (await load("data/news.json"));
@@ -129,6 +131,13 @@ function brief() {
   if (moved.length) {
     const tw = moved.filter((m) => m.signal.effect === "tailwind").length;
     out.push(`<strong>Macro:</strong> ${tw} tailwind${tw === 1 ? "" : "s"}, ${moved.length - tw} headwind${moved.length - tw === 1 ? "" : "s"} for GCC conductor makers over the last month — ${moved.slice(0, 4).map((m) => `${esc(m.label)} ${macroMove(m)} (${m.signal.effect})`).join(", ")}. <a href="#macro-h">See macro drivers</a>.`);
+  }
+
+  const pc = pulseBase?.companies ?? [];
+  if (pc.length) {
+    const up = pc.filter((c) => c.tone === "positive").length;
+    const fresh = pc.filter((c) => (pulse?.companies ?? []).find((x) => x.key === c.key)?.newResults);
+    out.push(`<strong>Industry pulse:</strong> ${up} of ${pc.length} cable, aluminium and grid companies upbeat in their latest results${fresh.length ? `; new results out from ${fresh.map((c) => esc(c.name)).join(", ")}` : ""}. <a href="#pulse-h">See company results</a>.`);
   }
 
   if (al.length > 1) {
@@ -607,8 +616,84 @@ $("markets").addEventListener("click", (e) => {
   renderAll();
 });
 
+// ================================================================ industry pulse
+
+// What company results say about the industry. Figures: data/pulse-baseline.json (refreshed each
+// results season). Results headlines: data/pulse.json (refreshed daily by the collector).
+const TONE = { positive: ["Upbeat", "tailwind"], cautious: ["Cautious", "watch"], negative: ["Negative", "headwind"] };
+const ARROW = { up: ["▲", "up"], down: ["▼", "down"], flat: ["■", ""] };
+const pulseNews = new Map((pulse?.companies ?? []).map((c) => [c.key, c]));
+let pulseGroup = store.get("cmw:pulseGroup") || "";
+
+function pulseRead(list) {
+  const out = [];
+  const t = (k) => list.filter((c) => c.tone === k).length;
+  const byGroup = Object.entries(pulseBase.groups).map(([g, label]) => {
+    const cs = list.filter((c) => c.group === g);
+    return cs.length ? `${esc(label.toLowerCase())} ${cs.filter((c) => c.tone === "positive").length} of ${cs.length}` : "";
+  }).filter(Boolean);
+  out.push(`<strong>Tone of latest results:</strong> ${t("positive")} upbeat, ${t("cautious")} cautious, ${t("negative")} negative (upbeat: ${byGroup.join("; ")}).`);
+  const bl = list.filter((c) => c.backlog);
+  if (bl.length) {
+    const up = bl.filter((c) => c.backlog.dir === "up");
+    out.push(`<strong>Order backlogs:</strong> rising at ${up.length} of ${bl.length} companies that report one${up.length ? ` (${up.slice(0, 6).map((c) => `${esc(c.name)} ${esc(c.backlog.value)}`).join(", ")})` : ""}.`);
+  }
+  const themes = {};
+  for (const c of list) for (const th of c.themes) themes[th] = (themes[th] ?? 0) + 1;
+  const top = Object.entries(themes).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  if (top.length) out.push(`<strong>What management keeps mentioning:</strong> ${top.map(([k, n]) => `${esc(pulseBase.themes[k])} (${n})`).join(", ")}.`);
+  const heads = list.flatMap((c) => pulseNews.get(c.key)?.headlines ?? []).filter((h) => Date.parse(h.published) >= since(30));
+  if (heads.length) {
+    const n = (k) => heads.filter((h) => h.tone === k).length;
+    out.push(`<strong>Company news, last 30 days:</strong> ${heads.length} headlines — ${n("positive")} positive, ${n("negative")} negative, the rest neutral.`);
+  }
+  const fresh = list.filter((c) => pulseNews.get(c.key)?.newResults);
+  out.push(fresh.length
+    ? `<strong>New results out:</strong> ${fresh.map((c) => esc(c.name)).join(", ")} — the figures below are from the previous quarter until the next refresh.`
+    : `<strong>Next results:</strong> ${esc(pulseBase.nextSeason ?? "")} The panel flags each company as soon as its new results appear in the news.`);
+  return out;
+}
+
+function renderPulse() {
+  const all = pulseBase?.companies ?? [];
+  if (!all.length) {
+    $("pulse").innerHTML = '<p class="muted">Company results load after the next data update.</p>';
+    return;
+  }
+  const list = all.filter((c) => !pulseGroup || c.group === pulseGroup);
+  $("pulse-read").innerHTML = pulseRead(list).map((l) => `<li>${l}</li>`).join("");
+  $("pulse-groups").innerHTML = [["", "All companies"], ...Object.entries(pulseBase.groups)]
+    .map(([g, l]) => `<button data-group="${g}" aria-pressed="${g === pulseGroup}">${esc(l)}<span class="n">${all.filter((c) => !g || c.group === g).length}</span></button>`)
+    .join("");
+  $("pulse").innerHTML = list.map((c) => {
+    const [toneLabel, toneCls] = TONE[c.tone];
+    const pn = pulseNews.get(c.key);
+    const h = pn?.headlines?.[0];
+    const metric = (m) => { const [a, cls] = ARROW[m.dir] ?? ARROW.flat; return `<li><span>${esc(m.label)}</span><b class="${cls}">${a} ${esc(m.value)}</b></li>`; };
+    return `<article class="tile pulse-card eff-${toneCls}">
+      <div class="mc-head"><span class="k">${esc(c.name)} <small>${esc(c.country)} · ${esc(c.period)}</small></span><b class="eff ${toneCls}">${toneLabel}</b></div>
+      ${pn?.newResults ? '<span class="badge-new">● New results out</span>' : ""}
+      <ul class="pm">${c.metrics.map(metric).join("")}${c.backlog ? metric({ label: c.backlog.label, value: c.backlog.value, dir: c.backlog.dir }) : ""}</ul>
+      ${c.backlog?.note ? `<p class="bl-note muted">${esc(c.backlog.label)}: ${esc(c.backlog.note)}</p>` : ""}
+      <p class="mc-note">${esc(c.summary)}</p>
+      <p class="impact"><b>For GCC makers:</b> ${esc(c.impact)}</p>
+      ${h ? `<p class="ph"><span class="muted">Latest news (${shortDate(h.published)}):</span> <a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.title)}</a></p>` : ""}
+      <div class="tags">${c.themes.map((t) => `<span class="tag t-driver">${esc(pulseBase.themes[t])}</span>`).join("")}</div>
+      <div class="mc-foot muted"><a href="${esc(c.source)}" target="_blank" rel="noopener">Results source</a>${c.reported ? ` · reported ${shortDate(c.reported)}` : ""}</div>
+    </article>`;
+  }).join("");
+  $("pulse-foot").innerHTML = `${esc(pulseBase.season)} Figures reviewed ${fmtDate(pulseBase.updated)}${pulse?.generatedAt ? `; company news checked daily, last ${fmtDate(pulse.generatedAt, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}` : ""}. ${esc(pulseBase.note)}`;
+}
+$("pulse-groups").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  pulseGroup = b.dataset.group;
+  store.set("cmw:pulseGroup", pulseGroup);
+  renderPulse();
+});
+
 function renderAll() {
-  renderMarkets(); brief(); renderMacro(); renderDeals(); projectsHint(); renderProjects(); renderCompetitors(); renderCats(); renderItems(); renderCompanies();
+  renderMarkets(); brief(); renderMacro(); renderPulse(); renderDeals(); projectsHint(); renderProjects(); renderCompetitors(); renderCats(); renderItems(); renderCompanies();
 }
 renderAll();
 tiles(); charts(); priceTable(); renderWatch(); renderHealth();

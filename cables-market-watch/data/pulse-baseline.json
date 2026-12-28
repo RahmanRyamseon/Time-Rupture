@@ -1,0 +1,788 @@
+{
+  "updated": "2026-12-28",
+  "season": "Q3 2026 (Jul–Sep) results, reported Oct–Nov 2026. Indian companies: Q2 FY27, the same quarter. Siemens Energy: Q4 of its year to September.",
+  "nextSeason": "Q4 2026 and full-year results arrive from late January to early March 2027.",
+  "note": "Figures are taken from each company's results release or presentation; the 'Impact' line is a rule of thumb, not a forecast. Refreshed each results season.",
+  "groups": {
+    "cable": "Cable and conductor makers",
+    "aluminium": "Aluminium producers",
+    "grid": "Grid contractors and equipment"
+  },
+  "themes": {
+    "datacentres": "Data centres / AI load",
+    "grid": "Grid and transmission spending",
+    "hvdc": "Subsea and HVDC",
+    "capacity": "New plant capacity",
+    "metal": "Metal prices",
+    "middleeast": "Middle East conflict",
+    "tariffs": "Tariffs and trade",
+    "energycost": "Energy and input costs",
+    "india": "Indian demand",
+    "restarts": "Smelter restarts / new supply"
+  },
+  "companies": [
+    {
+      "key": "prysmian",
+      "name": "Prysmian",
+      "group": "cable",
+      "country": "Italy",
+      "period": "Q3 2026",
+      "reported": "2026-10-29",
+      "q": "Prysmian",
+      "match": "prysmian",
+      "tone": "positive",
+      "metrics": [
+        {
+          "label": "Organic growth",
+          "value": "+13.1%",
+          "dir": "up"
+        },
+        {
+          "label": "Adj. EBITDA",
+          "value": "€851m, +32%",
+          "dir": "up"
+        },
+        {
+          "label": "EBITDA margin",
+          "value": "16.8% (14.8%)",
+          "dir": "up"
+        },
+        {
+          "label": "Transmission growth",
+          "value": "+23.1% organic",
+          "dir": "up"
+        }
+      ],
+      "backlog": null,
+      "summary": "Best quarter on record; 2026 guidance raised again; approved a second copper rod mill in Texas.",
+      "themes": [
+        "grid",
+        "datacentres",
+        "capacity"
+      ],
+      "source": "https://www.prysmian.com/sites/www.prysmian.com/files/media/documents/PR_Q326_ENGLISH.pdf",
+      "periodEnd": "2026-09-30",
+      "impact": "Demand for grid and data-centre cable is strong enough that the leader is adding rod capacity — supportive for conductor and rod pricing, and a sign of more vertical integration."
+    },
+    {
+      "key": "nexans",
+      "name": "Nexans",
+      "group": "cable",
+      "country": "France",
+      "period": "Q3 2026",
+      "reported": "2026-10-22",
+      "q": "Nexans",
+      "match": "nexans",
+      "tone": "positive",
+      "metrics": [
+        {
+          "label": "Q3 organic growth",
+          "value": "+9.0%",
+          "dir": "up"
+        },
+        {
+          "label": "9M sales",
+          "value": "€4.95bn, +10.1%",
+          "dir": "up"
+        },
+        {
+          "label": "Electrification Q3",
+          "value": "+7.1% organic",
+          "dir": "up"
+        }
+      ],
+      "backlog": {
+        "label": "Transmission backlog",
+        "value": "€7.8bn",
+        "dir": "flat",
+        "note": "+0.7% vs June"
+      },
+      "summary": "Grid and building-wire demand drove growth; acquisitions in the US, Canada and Spain added 5.6%.",
+      "themes": [
+        "grid",
+        "capacity"
+      ],
+      "source": "https://www.nexans.com/regulated-informations/9m-2026-financial-information-press-release/",
+      "periodEnd": "2026-09-30",
+      "impact": "Steady grid demand in Europe and North America; Nexans keeps buying wire makers, so competition in North American conductor is consolidating."
+    },
+    {
+      "key": "nkt",
+      "name": "NKT",
+      "group": "cable",
+      "country": "Denmark",
+      "period": "Q3 2026",
+      "q": "NKT cable",
+      "match": "\\bnkt\\b",
+      "tone": "cautious",
+      "metrics": [
+        {
+          "label": "Revenue",
+          "value": "€966m",
+          "dir": "up"
+        },
+        {
+          "label": "Operational EBITDA",
+          "value": "€111m, −7%",
+          "dir": "down"
+        },
+        {
+          "label": "EBITDA margin",
+          "value": "16.6%",
+          "dir": "flat"
+        }
+      ],
+      "backlog": {
+        "label": "Transmission backlog",
+        "value": "€12.4bn",
+        "dir": "down",
+        "note": "from €13.0bn in June, as projects are delivered"
+      },
+      "summary": "Solid execution; 2026 EBITDA expected at the top of guidance; backlog easing as big HV projects are delivered.",
+      "themes": [
+        "hvdc",
+        "grid"
+      ],
+      "source": "https://investors.nkt.com/financial-reports/nkt-as-interim-report-q1-q3-2026-continued-solid-financial-and-operational-execution/",
+      "periodEnd": "2026-09-30",
+      "impact": "Subsea/HVDC backlogs are being worked down rather than refilled at the same pace — watch European HV tender awards in 2027."
+    },
+    {
+      "key": "lscable",
+      "name": "LS Cable & System",
+      "group": "cable",
+      "country": "South Korea",
+      "period": "Q3 2026",
+      "q": "\"LS Cable\"",
+      "match": "ls cable",
+      "tone": "positive",
+      "metrics": [
+        {
+          "label": "Operating profit",
+          "value": "KRW130.3bn, +62.5%",
+          "dir": "up"
+        }
+      ],
+      "backlog": {
+        "label": "Order backlog",
+        "value": "≈KRW10 trillion",
+        "dir": "up",
+        "note": "record"
+      },
+      "summary": "Production lines at a five-year high on data-centre and grid orders.",
+      "themes": [
+        "datacentres",
+        "grid",
+        "hvdc"
+      ],
+      "source": "https://mbiz.heraldcorp.com/article/10940776",
+      "periodEnd": "2026-09-30",
+      "impact": "Asian HV makers are running full — less spare capacity to undercut Gulf tenders in the near term."
+    },
+    {
+      "key": "sumitomo",
+      "name": "Sumitomo Electric",
+      "group": "cable",
+      "country": "Japan",
+      "period": "H1 FY2026 (to Sep)",
+      "reported": "2026-11-12",
+      "q": "\"Sumitomo Electric\"",
+      "match": "sumitomo electric",
+      "tone": "positive",
+      "metrics": [
+        {
+          "label": "H1 net profit",
+          "value": "record, +63%",
+          "dir": "up"
+        },
+        {
+          "label": "Full-year op. profit forecast",
+          "value": "raised to ¥500bn",
+          "dir": "up"
+        },
+        {
+          "label": "Energy segment op. profit",
+          "value": "¥33.2bn, −¥1.3bn",
+          "dir": "down"
+        }
+      ],
+      "backlog": null,
+      "summary": "Data-centre communications drove the record; the energy and power-cable segment was flat to slightly down.",
+      "themes": [
+        "datacentres",
+        "grid",
+        "metal"
+      ],
+      "source": "https://finance.biggo.com/news/JP_5802.T_2026-11-12",
+      "periodEnd": "2026-09-30",
+      "impact": "Growth is in data-centre fibre more than power cable; energy-infrastructure demand described as robust.",
+      "fy": {
+        "end": 3,
+        "named": "start"
+      }
+    },
+    {
+      "key": "apar",
+      "name": "APAR Industries",
+      "group": "cable",
+      "country": "India",
+      "period": "Q2 FY27 (Jul–Sep)",
+      "q": "\"APAR Industries\"",
+      "match": "\\bapar\\b",
+      "tone": "positive",
+      "metrics": [
+        {
+          "label": "Revenue",
+          "value": "₹6,931cr, +21%",
+          "dir": "up"
+        },
+        {
+          "label": "EBITDA margin",
+          "value": "11.4% (8.7%)",
+          "dir": "up"
+        },
+        {
+          "label": "Conductor volume",
+          "value": "57,137t, −9%",
+          "dir": "down"
+        }
+      ],
+      "backlog": {
+        "label": "Conductor order book",
+        "value": "₹12,025cr",
+        "dir": "up",
+        "note": "record, +67% y/y; about half export"
+      },
+      "summary": "Record conductor order book with large US, Europe and data-centre orders; US cable sales fell sharply.",
+      "themes": [
+        "grid",
+        "datacentres",
+        "tariffs"
+      ],
+      "source": "https://apar.com/wp-content/uploads/2026/10/Earnings-Call-Update-Q2FY27.pdf",
+      "periodEnd": "2026-09-30",
+      "impact": "One of the fastest-growing conductor exporters — 51% of its order book is export, so expect it in the same international tenders as Gulf makers.",
+      "fy": {
+        "end": 3,
+        "named": "end"
+      }
+    },
+    {
+      "key": "kei",
+      "name": "KEI Industries",
+      "group": "cable",
+      "country": "India",
+      "period": "Q2 FY27 (Jul–Sep)",
+      "q": "\"KEI Industries\"",
+      "match": "\\bkei\\b",
+      "tone": "positive",
+      "metrics": [
+        {
+          "label": "Revenue",
+          "value": "+38%",
+          "dir": "up"
+        },
+        {
+          "label": "EBITDA",
+          "value": "₹401cr, +29%",
+          "dir": "up"
+        },
+        {
+          "label": "EBITDA margin",
+          "value": "10.6%",
+          "dir": "down"
+        }
+      ],
+      "backlog": {
+        "label": "Export order book",
+        "value": "₹991cr",
+        "dir": "up"
+      },
+      "summary": "Guides 25%+ revenue growth for FY27; margins squeezed by metal costs but expected to improve.",
+      "themes": [
+        "india",
+        "metal"
+      ],
+      "source": "https://finance.yahoo.com/markets/stocks/articles/kei-industries-ltd-bom-517569-110400925.html",
+      "periodEnd": "2026-09-30",
+      "impact": "Indian cable demand is booming; KEI is building exports, including to the Gulf.",
+      "fy": {
+        "end": 3,
+        "named": "end"
+      }
+    },
+    {
+      "key": "polycab",
+      "name": "Polycab",
+      "group": "cable",
+      "country": "India",
+      "period": "Q2 FY27 (Jul–Sep)",
+      "q": "Polycab",
+      "match": "polycab",
+      "tone": "positive",
+      "metrics": [
+        {
+          "label": "Revenue",
+          "value": "₹9,899cr, +53%",
+          "dir": "up"
+        },
+        {
+          "label": "EBITDA margin",
+          "value": "14.4%",
+          "dir": "up"
+        },
+        {
+          "label": "Wires & cables volume",
+          "value": "mid–high single digit",
+          "dir": "up"
+        }
+      ],
+      "backlog": null,
+      "summary": "Record quarter; most of the 47% cable revenue growth came from higher metal prices passed through.",
+      "themes": [
+        "india",
+        "metal"
+      ],
+      "source": "https://finance.yahoo.com/markets/stocks/articles/polycab-india-ltd-bom-542652-190105336.html",
+      "periodEnd": "2026-09-30",
+      "impact": "Revenue growth is mostly price, not volume — high LME lifts sales figures without lifting tonnes.",
+      "fy": {
+        "end": 3,
+        "named": "end"
+      }
+    },
+    {
+      "key": "riyadhcables",
+      "name": "Riyadh Cables",
+      "group": "cable",
+      "country": "Saudi Arabia",
+      "period": "Q3 2026",
+      "q": "\"Riyadh Cables\"",
+      "match": "riyadh cables",
+      "tone": "positive",
+      "metrics": [
+        {
+          "label": "Operating profit",
+          "value": "SAR401.7m, +20.5%",
+          "dir": "up"
+        },
+        {
+          "label": "Net profit",
+          "value": "+15.5%",
+          "dir": "up"
+        }
+      ],
+      "backlog": null,
+      "summary": "Profit growth on Saudi grid and giga-project demand.",
+      "themes": [
+        "grid"
+      ],
+      "source": "https://maaal.com/en/news/details/riyadh-cables-group-q3-ne/",
+      "periodEnd": "2026-09-30",
+      "impact": "Saudi grid demand, the largest market for Gulf conductor makers, is still growing at the biggest local cable maker."
+    },
+    {
+      "key": "elsewedy",
+      "name": "Elsewedy Electric",
+      "group": "cable",
+      "country": "Egypt",
+      "period": "9M 2026",
+      "q": "\"Elsewedy Electric\"",
+      "match": "elsewedy",
+      "tone": "positive",
+      "metrics": [
+        {
+          "label": "9M revenue",
+          "value": "EGP263bn, +32%",
+          "dir": "up"
+        },
+        {
+          "label": "9M net profit",
+          "value": "EGP15.3bn, +21%",
+          "dir": "up"
+        },
+        {
+          "label": "Cables segment",
+          "value": "+33%",
+          "dir": "up"
+        }
+      ],
+      "backlog": {
+        "label": "Backlog",
+        "value": "large in cables, transformers and projects",
+        "dir": "up"
+      },
+      "summary": "Cables carry the group; transformers and meters growing fastest.",
+      "themes": [
+        "grid"
+      ],
+      "source": "https://ir.elsewedyelectric.com/en/investment-case",
+      "periodEnd": "2026-09-30",
+      "impact": "A major MEA competitor with a full order book — strong regional demand, but also a well-funded rival in Gulf and African tenders."
+    },
+    {
+      "key": "alba",
+      "name": "Alba",
+      "group": "aluminium",
+      "country": "Bahrain",
+      "period": "Q3 2026",
+      "reported": "2026-11-17",
+      "q": "Alba aluminium",
+      "match": "\\balba\\b|aluminium bahrain",
+      "tone": "negative",
+      "metrics": [
+        {
+          "label": "Q3 profit",
+          "value": "BHD18.5m, −72.5%",
+          "dir": "down"
+        },
+        {
+          "label": "9M profit",
+          "value": "BHD158.7m, +44%",
+          "dir": "up"
+        },
+        {
+          "label": "9M sales volume",
+          "value": "800,792t, −33%",
+          "dir": "down"
+        }
+      ],
+      "backlog": null,
+      "summary": "Regional conflict and shipping problems cut output by 41%; value-added products prioritised.",
+      "themes": [
+        "middleeast",
+        "metal"
+      ],
+      "source": "https://www.alcircle.com/news/alba-q3-2026-profit-plunges-72-5-to-49-3-million-as-production-disruptions-weigh-121999",
+      "periodEnd": "2026-09-30",
+      "impact": "Gulf rod and conductor makers rely on Alba metal: lower output and logistics disruption mean tighter local supply and higher premiums."
+    },
+    {
+      "key": "hydro",
+      "name": "Norsk Hydro",
+      "group": "aluminium",
+      "country": "Norway",
+      "period": "Q3 2026",
+      "q": "\"Norsk Hydro\"",
+      "match": "norsk hydro|\\bhydro\\b",
+      "tone": "positive",
+      "metrics": [
+        {
+          "label": "Adj. EBITDA",
+          "value": "NOK9.1bn, +52%",
+          "dir": "up"
+        },
+        {
+          "label": "Primary output",
+          "value": "503kt (522kt)",
+          "dir": "down"
+        },
+        {
+          "label": "3M LME in quarter",
+          "value": "$3,076 → $3,170",
+          "dir": "up"
+        }
+      ],
+      "backlog": null,
+      "summary": "Higher metal and alumina prices; says the Middle East crisis pushed aluminium prices up again in Q3.",
+      "themes": [
+        "middleeast",
+        "metal",
+        "energycost"
+      ],
+      "source": "https://www.hydro.com/en/global/media/news/2026/hydros-third-quarter-2026-solid-results-and-strong-performance/",
+      "periodEnd": "2026-09-30",
+      "impact": "Producers see the Middle East conflict as a price driver — supports LME but raises metal cost for conductor makers."
+    },
+    {
+      "key": "hindalco",
+      "name": "Hindalco",
+      "group": "aluminium",
+      "country": "India",
+      "period": "Q2 FY27 (Jul–Sep)",
+      "q": "Hindalco",
+      "match": "hindalco|novelis",
+      "tone": "positive",
+      "metrics": [
+        {
+          "label": "EBITDA",
+          "value": "₹13,869cr, +52%",
+          "dir": "up"
+        },
+        {
+          "label": "India upstream margin",
+          "value": "52%",
+          "dir": "up"
+        },
+        {
+          "label": "Cost of production",
+          "value": "+5% q/q",
+          "dir": "down"
+        }
+      ],
+      "backlog": null,
+      "summary": "Record India results, but says aluminium demand outside China fell 2% y/y (Europe, Middle East and North America soft; India growing).",
+      "themes": [
+        "india",
+        "metal",
+        "tariffs",
+        "energycost"
+      ],
+      "source": "https://finance.yahoo.com/markets/stocks/articles/hindalco-industries-ltd-fra-hid-030940354.html",
+      "periodEnd": "2026-09-30",
+      "impact": "Useful demand signal: weak ex-China demand outside India, while Indian demand keeps growing — expect Indian producers to push exports into the Gulf.",
+      "fy": {
+        "end": 3,
+        "named": "end"
+      }
+    },
+    {
+      "key": "vedanta",
+      "name": "Vedanta Aluminium",
+      "group": "aluminium",
+      "country": "India",
+      "period": "Q2 FY27 (Jul–Sep)",
+      "reported": "2026-10-30",
+      "q": "\"Vedanta Aluminium\"",
+      "match": "vedanta",
+      "tone": "positive",
+      "metrics": [
+        {
+          "label": "Revenue",
+          "value": "₹22,066cr, +41%",
+          "dir": "up"
+        },
+        {
+          "label": "EBITDA",
+          "value": "₹10,192cr, +83%",
+          "dir": "up"
+        },
+        {
+          "label": "Output",
+          "value": "record 649kt",
+          "dir": "up"
+        }
+      ],
+      "backlog": null,
+      "summary": "Record output and profit doubled on high LME.",
+      "themes": [
+        "india",
+        "metal",
+        "restarts"
+      ],
+      "source": "https://www.businesswire.com/news/home/20261030574879/en/Vedanta-Aluminiums-Q2FY27-Profit-doubles-to-INR-6187-Cr-EBITDA-rises-83-YoY",
+      "periodEnd": "2026-09-30",
+      "impact": "India's largest primary producer is at record output — more Indian rod and ingot available for export.",
+      "fy": {
+        "end": 3,
+        "named": "end"
+      }
+    },
+    {
+      "key": "alcoa",
+      "name": "Alcoa",
+      "group": "aluminium",
+      "country": "USA",
+      "period": "Q3 2026",
+      "q": "Alcoa",
+      "match": "alcoa",
+      "tone": "cautious",
+      "metrics": [
+        {
+          "label": "Revenue",
+          "value": "$3.7bn, −7% q/q",
+          "dir": "down"
+        },
+        {
+          "label": "Adj. EBITDA",
+          "value": "$789m, −$112m q/q",
+          "dir": "down"
+        },
+        {
+          "label": "Aluminium output",
+          "value": "649kt, +2% (Alumar restart)",
+          "dir": "up"
+        }
+      ],
+      "backlog": null,
+      "summary": "Lower aluminium prices and shipments offset better costs; expects higher raw-material costs in Q4.",
+      "themes": [
+        "restarts",
+        "metal",
+        "energycost"
+      ],
+      "source": "https://news.alcoa.com/press-releases/press-release-details/2026/Alcoa-Corporation-Reports-Third-Quarter-2026-Results/default.aspx",
+      "periodEnd": "2026-09-30",
+      "impact": "Smelter restarts are adding supply while realised prices slip — a sign the price peak may be behind us."
+    },
+    {
+      "key": "century",
+      "name": "Century Aluminum",
+      "group": "aluminium",
+      "country": "USA",
+      "period": "Q3 2026",
+      "reported": "2026-11-05",
+      "q": "\"Century Aluminum\"",
+      "match": "century aluminum",
+      "tone": "cautious",
+      "metrics": [
+        {
+          "label": "Adj. EBITDA",
+          "value": "$332m",
+          "dir": "up"
+        },
+        {
+          "label": "Shipments",
+          "value": "173.5kt, +33% q/q",
+          "dir": "up"
+        },
+        {
+          "label": "Q4 guide",
+          "value": "$275–300m (lower LME)",
+          "dir": "down"
+        }
+      ],
+      "backlog": null,
+      "summary": "All plants at full capacity; US Midwest premium $2,450/t, European premium up to $520/t; expects lagged LME near $3,150/t in Q4.",
+      "themes": [
+        "tariffs",
+        "metal",
+        "restarts"
+      ],
+      "source": "https://investors.centuryaluminum.com/news-events/press-releases/press-release-details/2026/Century-Aluminum-Company-Reports-Third-Quarter-2026-Results/default.aspx",
+      "periodEnd": "2026-09-30",
+      "impact": "US tariffs keep the Midwest premium very high; European premium rising. Q4 guidance assumes LME about $250 lower."
+    },
+    {
+      "key": "quanta",
+      "name": "Quanta Services",
+      "group": "grid",
+      "country": "USA",
+      "period": "Q3 2026",
+      "reported": "2026-10-29",
+      "q": "\"Quanta Services\"",
+      "match": "quanta services",
+      "tone": "positive",
+      "metrics": [
+        {
+          "label": "Revenue",
+          "value": "$12.0bn, +57%",
+          "dir": "up"
+        },
+        {
+          "label": "Adj. EBITDA",
+          "value": "$1.4bn, +69%",
+          "dir": "up"
+        },
+        {
+          "label": "2026 revenue guide",
+          "value": "raised to $41.3–41.6bn",
+          "dir": "up"
+        }
+      ],
+      "backlog": {
+        "label": "Backlog",
+        "value": "$63.7bn",
+        "dir": "up",
+        "note": "record, +$10bn in the quarter"
+      },
+      "summary": "Broad-based growth in transmission, generation and large-load (data-centre) work; says it can only capture 25–30% of the work in front of it.",
+      "themes": [
+        "grid",
+        "datacentres",
+        "tariffs"
+      ],
+      "source": "https://investors.quantaservices.com/news-events/press-releases/detail/407/quanta-services-reports-third-quarter-2026-results",
+      "periodEnd": "2026-09-30",
+      "impact": "US transmission build-out is accelerating (765kV lines in Texas, Ohio, MISO) — strong conductor demand, though US tariffs limit imports."
+    },
+    {
+      "key": "siemensenergy",
+      "name": "Siemens Energy",
+      "group": "grid",
+      "country": "Germany",
+      "period": "Q4 FY2026 (Jul–Sep)",
+      "q": "\"Siemens Energy\"",
+      "match": "siemens energy",
+      "tone": "positive",
+      "metrics": [
+        {
+          "label": "Orders",
+          "value": "€14.8bn, +5%",
+          "dir": "up"
+        },
+        {
+          "label": "Grid Technologies orders",
+          "value": "€5.65bn, −19% (big HVDC year before)",
+          "dir": "down"
+        },
+        {
+          "label": "Grid profit",
+          "value": "nearly doubled, margin +5pt",
+          "dir": "up"
+        }
+      ],
+      "backlog": {
+        "label": "Group backlog",
+        "value": "€164bn",
+        "dir": "up",
+        "note": "record; book-to-bill 1.16"
+      },
+      "summary": "Record year; transformers led grid revenue; targets 20–22% margin by 2030.",
+      "themes": [
+        "grid",
+        "hvdc"
+      ],
+      "source": "https://www.siemens-energy.com/us/en/home/press-releases/earnings-release-q4-fy-2026--siemens-energy-reports-a-record-yea.html",
+      "periodEnd": "2026-09-30",
+      "impact": "Grid equipment is sold out years ahead and pricing is rising — projects need conductor on the same timelines.",
+      "fy": {
+        "end": 9,
+        "named": "end"
+      }
+    },
+    {
+      "key": "gevernova",
+      "name": "GE Vernova",
+      "group": "grid",
+      "country": "USA",
+      "period": "Q3 2026",
+      "reported": "2026-10-28",
+      "q": "\"GE Vernova\"",
+      "match": "ge vernova",
+      "tone": "positive",
+      "metrics": [
+        {
+          "label": "Orders",
+          "value": "$29.3bn, +96%",
+          "dir": "up"
+        },
+        {
+          "label": "Electrification margin",
+          "value": "19.1%, +4.7pt",
+          "dir": "up"
+        },
+        {
+          "label": "Electrification equipment backlog",
+          "value": "$42bn, +60%",
+          "dir": "up"
+        }
+      ],
+      "backlog": {
+        "label": "Total backlog",
+        "value": "$197bn",
+        "dir": "up",
+        "note": "+$20bn in the quarter"
+      },
+      "summary": "Orders nearly doubled; buying Trench Group (high-voltage equipment) for $9bn; guidance raised.",
+      "themes": [
+        "grid",
+        "datacentres",
+        "hvdc"
+      ],
+      "source": "https://www.gevernova.com/news/ge-vernova-reports-strong-third-quarter-2026-financial-performance",
+      "periodEnd": "2026-09-30",
+      "impact": "Utilities are ordering grid equipment at record pace — the conductor and cable orders follow 12–24 months behind."
+    }
+  ]
+}

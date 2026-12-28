@@ -11,6 +11,7 @@ government and utility plans, demand drivers, export markets, the aluminium mark
 | **Market selector** | Middle East, Asia, Africa, Europe, Canada, USA, Latin America, Oceania — filters every section below | Market tags on news and projects |
 | **Today's brief** | Deal counts for the week and the top awards and tenders, the most active competitors, new government plans, and a one-line metals summary | Computed from the data below |
 | **Macro drivers** | Nine indicators (Brent, US dollar index, Fed funds rate, US 10-year yield, yuan and rupee against the dollar, European gas, IMF aluminium price, US inflation), each with its 1- and 3-month move, a tailwind / headwind badge for GCC conductor makers and a note on what the move means. Below: macro news (rates, currencies, oil and GCC budgets, China, energy costs, trade, freight, growth, government budgets) with what each driver means for GCC conductor makers | FRED (St. Louis Fed) public CSVs, in `data/macro.json`; news tagged by the collector |
+| **Industry pulse** | Latest results of 19 listed companies that set the market — cable and conductor makers (Prysmian, Nexans, NKT, LS Cable, Sumitomo Electric, APAR, KEI, Polycab, Riyadh Cables, Elsewedy), aluminium producers (Alba, Norsk Hydro, Hindalco, Vedanta, Alcoa, Century) and grid companies (Quanta, Siemens Energy, GE Vernova): key figures, backlog, tone, the themes management stresses and what it means for GCC conductor makers. A summary reads across all of them. Each company's results news is checked once a day, and a card is flagged when a newer quarter's results come out | Figures hand-curated from results releases in `data/pulse-baseline.json` (refresh each results season); daily headlines from Google News in `data/pulse.json` |
 | **Deal flow** | Tenders, awards, construction, commissioning and plans from the last 60 days, with value, region, companies and bid closing date. Filter by source (official tender databases or news) and to tenders still open; sort by newest, relevance or closing soonest. Reports of the same event are grouped ("+N similar") | Official tender databases and news items, with stage and value read from the headline |
 | **Project tracker** | 28 major grid and power projects across all eight markets, with owner, value, scope, parties, why each matters, and a source | `data/projects.json`, curated by hand from web research |
 | **Competitors** | 33 rod, conductor and cable makers with base, segment, news mentions over 30 days, the latest headline, and the market research that named them. Below the table: other companies seen winning cable or conductor work that are not on the list yet | `data/competitors.json`, built from web searches; news matches |
@@ -200,3 +201,11 @@ this is merged to `master`. To run it by hand, use **Actions → Cables market w
   (for example "China's Sinohydro") also gets that market.
 - The data in this commit is a seed: LME data from 3 Aug to 3 Nov 2026, 41 verified news items,
   and 38 tracked projects (6 in Europe, 7 in Canada). The first workflow run looks back 30 days and fills the feeds.
+
+## Refreshing the industry pulse
+
+`data/pulse-baseline.json` holds each company's latest reported figures. When a card shows
+"New results out", update that company's `period`, `periodEnd`, `reported`, `metrics`, `backlog`,
+`tone`, `summary`, `impact`, `themes` and `source` from its results release, and move `updated`,
+`season` and `nextSeason` on. The collector refreshes `data/pulse.json` (headlines) once a day;
+run `node scripts/update.mjs --pulse` to force it.

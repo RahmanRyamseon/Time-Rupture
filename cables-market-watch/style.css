@@ -288,3 +288,21 @@ b.official { color: var(--accent); font-weight: 600; }
 .macro-news .chips { margin: 8px 0; }
 .items.compact li h3 { font-size: 0.95rem; }
 .impact { font-size: 0.85rem; color: var(--ink-2); margin: 2px 0 4px; }
+
+/* industry pulse */
+.pulse-read { margin-bottom: 10px; }
+.pulse-read ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.pulse-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.pulse-card { display: flex; flex-direction: column; gap: 6px; border-left-width: 4px; }
+.pulse-card.eff-tailwind { border-left-color: var(--up); }
+.pulse-card.eff-headwind { border-left-color: var(--down); }
+.pulse-card.eff-watch { border-left-color: var(--new); }
+.pulse-card .k small { display: block; font-weight: 500; color: var(--muted); font-size: 0.78rem; }
+.pulse-card .badge-new { align-self: flex-start; }
+.pm { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 0.86rem; }
+.pm li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--line); padding: 2px 0; }
+.pm li span { color: var(--muted); }
+.pm li b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.pulse-card .ph { margin: 0; font-size: 0.84rem; }
+.pulse-card .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.pulse-card .bl-note { font-size: 0.75rem; margin: 0; }
