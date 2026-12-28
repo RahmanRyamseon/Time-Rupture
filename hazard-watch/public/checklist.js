@@ -22,7 +22,7 @@ export const CHECKS = [
     title: "Wires look loose or damaged", likelihood: 3, severity: 5, action: "Keep people away and have an electrician make it safe." },
 ];
 
-/** The live view needs only its six hazard classes, plus the person question those lean on. */
+/** The live view needs only its hazard classes, plus the person question those lean on. */
 export const liveChecks = CHECKS.filter((c) => c.class || !c.title);
 
 /** One set of scores for several moments of a video: the highest per question. */
@@ -43,5 +43,5 @@ export function toReport(scores) {
   const findings = problems(scores).map(({ aspect, title, likelihood, severity, action }) =>
     ({ aspect, title, likelihood, severity, action, risk: likelihood * severity, evidence: NOTE })).sort((a, b) => b.risk - a.risk);
   return { findings, fiveS: [], good: [],
-    summary: `Quick offline check of ${CHECKS.length - 1} common hazards only. It does not look for vehicles near people. Risk scores are typical values, not judged from this photo. Check again online for the full report and 5S score.` };
+    summary: `Quick offline check of a few common hazards only. It does not look for open machines, forklift loads or vehicles near people. Risk scores are typical values, not judged from this photo. Check again online for the full report and 5S score.` };
 }

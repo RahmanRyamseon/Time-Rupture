@@ -1,9 +1,13 @@
 // Pure logic, kept free of the DOM so test/logic.test.mjs can run it in Node.
 
 export const CLASSES = {
-  vehicle_pedestrian: "Vehicle near a person",
+  machine_unsafe: "Machine open or unguarded",
+  unsafe_load: "Unsafe load or storage",
+  outside_walkway: "Outside the walkway",
+  vehicle_pedestrian: "Person too close to a vehicle",
   ppe_missing: "Missing protective gear",
-  blocked_exit: "Blocked exit",
+  blocked_exit: "Blocked exit, aisle or panel",
+  electrical: "Damaged or exposed wiring",
   spill: "Spill on the floor",
   working_at_height: "Unsafe work at height",
   fire_smoke: "Fire or smoke",
@@ -44,17 +48,6 @@ export function record(events, hazards, at, extra = {}, gapMs = 45000) {
     }
   }
   return fresh;
-}
-
-const cell = (v) => {
-  let s = String(v);
-  if (/^[=+\-@]/.test(s)) s = "'" + s; // model text must not run as a spreadsheet formula
-  return `"${s.replaceAll('"', '""')}"`;
-};
-export function toCsv(events, when) {
-  const rows = [["first_seen", "last_seen", "times_seen", "class", "severity", "evidence", "source", "verdict"]];
-  for (const e of [...events].reverse()) rows.push([when(e, e.first), when(e, e.last), e.seen, e.class, e.severity, e.evidence, e.source, e.verdict]);
-  return rows.map((r) => r.map(cell).join(",")).join("\r\n");
 }
 
 export const clock = (ms) => {
