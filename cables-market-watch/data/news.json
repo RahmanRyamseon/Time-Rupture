@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T22:55:17.980Z",
+  "generatedAt": "2026-12-29T23:34:49.202Z",
   "retentionDays": 120,
   "categories": {
     "projects": "Grid projects & awards",
@@ -395,6 +395,55 @@
   "count": 3000,
   "items": [
     {
+      "id": "bd278dae5183",
+      "title": "Pone CFE en operación cuatro subestaciones eléctricas en Sinaloa con inversión de 556.19 mdp",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQZTZWYWpOMkJlSzBjNW5iRWJMNmFvbDZudkNmamZCa0ctS25Xd183b3pLZWtkV09uSEY0YUh0bVVvY2pVSElYSUdNTHM3WWVlLXVxeTVoVmdsQkRPRjIxc29Mdkl3Y2RwUGt1ZDFRMWszbnRQZDl3T1c5NVViV3hvVVpveklTcFpTX25TVFpSUmMyeWVCRkE5Y3pxVXU4X0V2aGExcVJqay13OE5WTkd6REswdF9sV2tnaFBOMnB6aWRxNGxXUzJBMmJQcl9xZnV1V1dFcktn?oc=5",
+      "publisher": "Los Noticieristas",
+      "publisherUrl": "https://losnoticieristas.com",
+      "published": "2026-12-29T23:27:00.000Z",
+      "description": "",
+      "categories": [
+        "projects"
+      ],
+      "regions": [
+        "Latin America"
+      ],
+      "markets": [
+        "Latin America"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-29T23:34:48.243Z",
+      "score": 0,
+      "similar": 3
+    },
+    {
+      "id": "425e65dd3028",
+      "title": "COMMENTARY: A year of thrills and spills leaves LME metals floored",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUERuSjM5dHdhNFdaV2ZlaE03NVZ1M0d5X3NOcG4yRkpFMmxvWk15MmRKeHdFVkFJRmJ2OUN4V0d0OUloVndXWGRKTmE2ZmMwRW10cnhKNy1MbE1jXzIyaFlxVVhCZnVtQUVIdVpFbjdNMldjXzg0ZzYzNnlnd0ZlSmFZTGZlVXFNUnhHV3FhU1RXNjgtVGZQS3k1TV9ObGZKZEY5LXNKWVNIbzhSR3ZoUGFDbkM?oc=5",
+      "publisher": "Reuters",
+      "publisherUrl": "https://www.reuters.com",
+      "published": "2026-12-29T23:18:36.000Z",
+      "description": "",
+      "categories": [
+        "metals"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-29T23:34:48.243Z",
+      "score": 0
+    },
+    {
       "id": "0e5b4ed9312d",
       "title": "Oil prices dip despite Gulf tanker attacks and Strait tensions",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcTRKbzM3b2RBbzdGOWJ4Rmwtc2J4eTBvTmJDODB1UTRGR3JndzFzVEt3akRSVjR5RFdDcG84V2xvSWxJZTAtckFRZThKSjctNnF2LWZFMmZmWDRNZ2drM213X3JHclJmQVpuYXJuMHBPUFpiZWY0R0VyUVR5c2h1TDBjTHFqd191SXJVTjYyTC1HbWlJMmNjeFFOT3hERFllN1BmakVrUDBiSjRRSHFWTXhB?oc=5",
@@ -444,7 +493,7 @@
       "deadline": null,
       "firstSeen": "2026-12-29T22:55:16.367Z",
       "score": 0,
-      "similar": 2
+      "dupOf": "bd278dae5183"
     },
     {
       "id": "85d72a7e5cc8",
@@ -520,6 +569,29 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-24T18:46:39.853Z",
+      "score": 0,
+      "similar": 2
+    },
+    {
+      "id": "e022e501f23e",
+      "title": "Aluminium price hits 18-month low as squeeze eases",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBGTWNPS3VFenFaUHpoZEJGRTlOQXozcHhBNnFubjQwQVFLRkVwNlNqTnVvVUVRTjEtd0tQeVExLVZaNlVwaU5tR3Q2NUJhTHJZM01GcUFfUDRpSm9ncHhHbTBWUGRucGt5NHNWUzNmb3hVU1pOTlAxbk12azE2Zw?oc=5",
+      "publisher": "Mining.com.au",
+      "publisherUrl": "https://mining.com.au",
+      "published": "2026-12-29T21:05:44.000Z",
+      "description": "",
+      "categories": [
+        "aluminium"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-29T22:55:16.367Z",
       "score": 0,
       "similar": 2
     },
@@ -845,29 +917,6 @@
       "deadline": null,
       "firstSeen": "2026-12-29T22:55:16.367Z",
       "score": 2
-    },
-    {
-      "id": "e022e501f23e",
-      "title": "Aluminium price hits 18-month low as squeeze eases",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBGTWNPS3VFenFaUHpoZEJGRTlOQXozcHhBNnFubjQwQVFLRkVwNlNqTnVvVUVRTjEtd0tQeVExLVZaNlVwaU5tR3Q2NUJhTHJZM01GcUFfUDRpSm9ncHhHbTBWUGRucGt5NHNWUzNmb3hVU1pOTlAxbk12azE2Zw?oc=5",
-      "publisher": "Mining.com.au",
-      "publisherUrl": "https://mining.com.au",
-      "published": "2026-12-29T18:36:44.000Z",
-      "description": "",
-      "categories": [
-        "aluminium"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-12-29T22:55:16.367Z",
-      "score": 0,
-      "similar": 2
     },
     {
       "id": "d6cb0c5560a1",
@@ -3975,6 +4024,30 @@
       "score": 2
     },
     {
+      "id": "93aa038d553d",
+      "title": "الادعاء السويدي يؤكد تمسكه بأمر اعتقال مؤسس \"ويكيليكس\"",
+      "url": "https://news.google.com/rss/articles/CBMirgNBVV95cUxPbl9tX1o4RTR4ZnhGNEdMZVVqZzNTem1paHg2aDEyNEFSNHNIc2o1Q29MblhEem42aE05a1U4VUR1Y3VoUmFyaHRvdjBJV3hyd2djLWhkMnVxWXh3bHNiY2Z1Y2w0dGNTSG1uaUpvVlJ6R29wWXFWRWtQM0tKdmk5ZjhYWHFBanRtSHNNMTlreXVNbjdGRFV2dVFLRS1ZajRnTkJaWUYtTWtLY3lMOEtZbm5XRGMyNkRNRVlFWGJvMGxJb0c4VHBibjY5NG9sQjEya1VzamxNejVOMWpRRzNwM2pPUGJpQlQ4WXl3Qmd6djdTRk9FRXN3dXJ3VUFZSFNrdHlkU2czOEVnNjdVSVFyTzd4MlVwSE9fM2hRTk9FZ28zUE9HWks0QUhleXpTb25TckFNNGVrVWN3dklrcHFqRGZTZkVXeTNCTjBqVlBfMU5CU3BXQkVDUkRQQkZzX0hETVlkUTliU2NoMjdwalJ4SnNoOGJKOW9ZTVlOSnhVMVFwWU5jUlVjZFV6QU9zSkxXM09NVV9uTUJwWG4xZjlrNXNzSDBuSzVtallrc0t3?oc=5",
+      "publisher": "أمد للإعلام",
+      "publisherUrl": "https://amad.ps",
+      "published": "2026-12-29T05:16:35.000Z",
+      "description": "",
+      "categories": [
+        "competitors"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [
+        "Elsewedy Electric"
+      ],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "ar",
+      "deadline": null,
+      "firstSeen": "2026-12-29T23:34:48.243Z",
+      "score": 2
+    },
+    {
       "id": "cb31092673fa",
       "title": "أخبار المحافظات - محافظ أبين يدشّن استكمال مشروع الربط الكهربائي للمحفد بجهد 33 كيلو فولت بعد عقود من الانتظار",
       "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1Zb2J5QVZQS21KSTNUdl9BcjZMUW0wRGZxWS1rSndvUmJJRDcyRDY2U1dCMlE2YVFib0dnQUZFYzhGVU1RUUVlMmJR?oc=5",
@@ -4020,6 +4093,28 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-29T07:04:25.794Z",
+      "score": 0
+    },
+    {
+      "id": "60a3ffa6f1ee",
+      "title": "إصدار سياسات عاجلة لدعم الأسر التي تقوم بتركيب أنظمة الطاقة الشمسية في يناير 2027.",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRzVndUdFamd6TlE1Z2hoWlBqaXRVUHFCbDdySm94X1ZHdk5OdlZOQjBTZGlCMjkycE9hUndEeFRpV1lwRWRoU1RwbDFmbFhBM0JNaDFPZzJTTXlqZ1BkZktHQ252QTEyallEOU1MT1ZERzJ4YXJwVkxQYlV5YXFvQ3h3VWp2dEZiUTdtcWI2dmpveFdjekxwRFlVaHhsUWdtdEtEdVZEZ05vLU40dDNkM3R1Z0xOalhvWXBtRUJR?oc=5",
+      "publisher": "Vietnam.vn",
+      "publisherUrl": "https://www.vietnam.vn",
+      "published": "2026-12-29T05:09:51.000Z",
+      "description": "",
+      "categories": [
+        "demand"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "ar",
+      "deadline": null,
+      "firstSeen": "2026-12-29T23:34:48.243Z",
       "score": 0
     },
     {
@@ -4701,7 +4796,7 @@
       "deadline": null,
       "firstSeen": "2026-12-29T01:20:48.495Z",
       "score": 0,
-      "dupOf": "0e7dea2cbd97"
+      "dupOf": "bd278dae5183"
     },
     {
       "id": "c5651002f346",
@@ -5070,7 +5165,7 @@
       "deadline": null,
       "firstSeen": "2026-12-29T01:20:48.495Z",
       "score": 0,
-      "dupOf": "0e7dea2cbd97"
+      "dupOf": "bd278dae5183"
     },
     {
       "id": "e934937fd251",
@@ -5239,6 +5334,36 @@
       "deadline": null,
       "firstSeen": "2026-12-29T01:20:48.495Z",
       "score": 3
+    },
+    {
+      "id": "c8f42f637679",
+      "title": "Saudi IMF representative Mohamed Alrashed named chair of the fund’s evaluation committee",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPOEpXWDNTd2c0and4RjRfbmkwdmJyTG0zZml1dGRISm1DSUFCRGowOEROcG0tRjRtT2NadjN4U18yTGpTTjNxck5wWU9fcVRJSEFYajZFaDZqQTMwdUc2Mjc1ZGVfamVPcnBrU2JiemhWQW9sdFZseDRJbHpVb1NfZUtVTVpibHNzTmo2emJyRGE4RmI4d2RVV1g4ZlNHUlY2OENPaWdYNWgydnZIdk1RanMzS3RvcXdGMXVuRkRSLTQyQVVFakgw?oc=5",
+      "publisher": "EnterpriseAM",
+      "publisherUrl": "https://enterpriseam.com",
+      "published": "2026-12-28T22:00:00.000Z",
+      "description": "",
+      "categories": [
+        "macro"
+      ],
+      "regions": [
+        "Saudi"
+      ],
+      "markets": [
+        "Middle East"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-29T23:34:48.243Z",
+      "score": 2,
+      "drivers": [
+        "growth"
+      ],
+      "similar": 1
     },
     {
       "id": "55e29a5b3eab",
@@ -8109,7 +8234,7 @@
       "deadline": null,
       "firstSeen": "2026-12-29T17:16:56.409Z",
       "score": 3,
-      "similar": 2
+      "similar": 3
     },
     {
       "id": "76924cec26d9",
@@ -10407,7 +10532,8 @@
       "score": 2,
       "drivers": [
         "growth"
-      ]
+      ],
+      "dupOf": "c8f42f637679"
     },
     {
       "id": "1dfb9d839e20",
@@ -11729,6 +11855,31 @@
       "firstSeen": "2026-12-28T22:26:13.995Z",
       "score": 4,
       "similar": 1
+    },
+    {
+      "id": "c872feb04c18",
+      "title": "Hoàn thành nâng công suất Trạm biến áp 220kV Phù Mỹ (Bình Định)",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNd05EUncxZzdzQndUSm5VNjJKQjloUUNmd2NQYjEwZlEyTFNDTFRGT1Q5a0ZhTXFHbG5JSXBORGRlT19ja3pEZF9sb2FKY0VuRnc4dHZ6SDNiWUxidlVnZHlrOWUzdmxkRXdkTVljemZJcDNvdTlLNFlOR0U0b2pXVDBDUFlfVFNmYVA3WGZFREUxaDdOLTNVSXRsMUFwTHliREpPc3Bqbw?oc=5",
+      "publisher": "Tập đoàn Điện lực Việt Nam (EVN)",
+      "publisherUrl": "https://evn.com.vn",
+      "published": "2026-12-27T08:00:00.000Z",
+      "description": "",
+      "categories": [
+        "projects"
+      ],
+      "regions": [],
+      "markets": [
+        "Asia"
+      ],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-29T23:34:48.243Z",
+      "score": 3,
+      "dupOf": "988b5d6b47fc"
     },
     {
       "id": "17aae5ab98ef",
@@ -17418,7 +17569,7 @@
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQVWpSLWViMjhWcU1Nc0Q3T3NNUkxwQmxCaWJzVUk5SVR2RTVjMnZ0RVhZdjNsamZxSkk2dUMtb1lFZFVIYVE1a0VGOVAwU2dGcFpkMThDaXNBMFhiaEZBdHhTd2VzVVczblJSNlJCZHlaMzRVd1R4UnN6N0dHZ0FwTGpVSjBpb1B2LU5GX2VSS0FwUUktRzBYVQ?oc=5",
       "publisher": "TradeArabia",
       "publisherUrl": "https://tradearabia.com",
-      "published": "2026-12-24T22:51:23.000Z",
+      "published": "2026-12-24T22:51:24.000Z",
       "description": "",
       "categories": [
         "demand"
@@ -25054,28 +25205,6 @@
       "score": 2
     },
     {
-      "id": "f326612de5c5",
-      "title": "Why Copper Could Be 2027’s Best-Performing Commodity",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNSDFxemdFajFoQWVXeUF4azJjVVlzN25BREU2azZQMDFmOTdzOTNhRk1sZF9ZLXBHejVDOTRVUElEb2taQWZ1Yldna2tRN09SaXJEOXZKa3NHZUZIUUhvZ09JUTdlRERaZXQzT2xiSXNDV3dhQU1Wb0tmVFUwZDZCUzJva0NLSXQ1NnhSNnl2NHljQ3l1RkprTXNZUTFwb2h0VlNPV25iVDZYR0NQV3pERi1mYVNicWt1TFJWcUFBajN6YlhNQm0xRUZlbkN4eThTdk5hQw?oc=5",
-      "publisher": "The Globe and Mail",
-      "publisherUrl": "https://www.theglobeandmail.com",
-      "published": "2026-12-23T15:38:14.000Z",
-      "description": "",
-      "categories": [
-        "metals"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-12-23T20:44:31.351Z",
-      "score": 0
-    },
-    {
       "id": "ecc25cdec4ad",
       "title": "Vistra, Amazon eye 960-MW X-energy SMR deployment in Pennsylvania",
       "url": "https://www.utilitydive.com/news/vistra-amazon-eye-960-mw-x-energy-smr-deployment-in-pennsylvania/886568/",
@@ -25100,6 +25229,28 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-24T01:28:55.318Z",
+      "score": 0
+    },
+    {
+      "id": "f326612de5c5",
+      "title": "Why Copper Could Be 2027’s Best-Performing Commodity",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE4zZHRxVm1aR05sVGR0M3d1eVlkd05rVGVtNDFqS1hGSGx0cFJIR1Q5MGlvSXlzOTF5N09GT1RWajlxdEM0dEJVcm1kSnNOeW1QamRnbDdxNW1NZzVuOFpqcnM1Z2ZVWWpkX01kNHBMT2QtZzRFMVBYZ1Bn?oc=5",
+      "publisher": "AOL.com",
+      "publisherUrl": "https://www.aol.com",
+      "published": "2026-12-23T15:28:02.000Z",
+      "description": "",
+      "categories": [
+        "metals"
+      ],
+      "regions": [],
+      "markets": [],
+      "companies": [],
+      "actor": null,
+      "stage": null,
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-23T20:44:31.351Z",
       "score": 0
     },
     {
@@ -25133,7 +25284,7 @@
       "id": "199ec99dcdea",
       "title": "Aluminum Spot Premiums Ease After Weeks of Extreme Tightness",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOUGNoeDBmbUdxQUp3aFcweW9icmlEdWg3MVJCejFCMVVEamNqNDhIRTEzNnY4NDV4TEJUNzJPMmZfdmFVMTRWOVpOYXl0c0xEMjNGNTgwVi1UV2ViTW90RGVCc1JZckVKckNWUm9mVFVwRXV3WmZ5SXZZcGFOTFdrN1FCdTRkUHZKLXBucFo4b1UxekFGNVZIbDVaRXJrR2VSejRPTjFlZ09vMW00OEVIVQ?oc=5",
-      "publisher": "Bloomberg.com",
+      "publisher": "Bloomberg",
       "publisherUrl": "https://www.bloomberg.com",
       "published": "2026-12-23T15:07:25.000Z",
       "description": "",
@@ -27786,6 +27937,33 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-29T07:04:25.794Z",
+      "score": 0
+    },
+    {
+      "id": "7947a29eba5f",
+      "title": "Red Eléctrica de España completes the construction of 50 MW BESS as a transmission asset and expects it to come online in 2027\"",
+      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPNXIwWU9OcndvTHJmWTBxdUdMVDAzLTFzNmlGSUhLU1dXc1ItR1h1N3dvVi1wNmRFVzVQeTVrYW9NRVQ1Um44d2Y3azJKSV9qS09YdjZHY014S0VsbjVRMlpTcXR0ZG5JR1ZCU3d6TUpQNWs1bHNQN2xhbTZQaUplaTVPck1tZDdpeDFwQUVZclhKQWpaQzBmd215emV2LUR4M09MM21jVDlCNkRRMWVQT3VSOEJiNlVsbUt4ZHpRTklQLVMyUDN2azlIenJmYnFEaHNzalhYUHpZOUZzZ3pudFNHQUhkeXpMWHNWeFgzN2ZreWxNcnM0?oc=5",
+      "publisher": "Energía Estratégica",
+      "publisherUrl": "https://www.energiaestrategica.com",
+      "published": "2026-12-23T08:00:00.000Z",
+      "description": "",
+      "categories": [
+        "projects",
+        "demand"
+      ],
+      "regions": [],
+      "markets": [
+        "Europe"
+      ],
+      "companies": [
+        "TenneT / EU TSOs"
+      ],
+      "actor": null,
+      "stage": "Construction",
+      "value": null,
+      "lang": "en",
+      "deadline": null,
+      "firstSeen": "2026-12-29T23:34:48.243Z",
       "score": 0
     },
     {
@@ -61522,7 +61700,7 @@
       "deadline": null,
       "firstSeen": "2026-12-19T12:00:26.551Z",
       "score": 0,
-      "similar": 6
+      "similar": 5
     },
     {
       "id": "eb8687e5ed02",
@@ -69236,8 +69414,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-16T17:11:30.400Z",
-      "score": 4,
-      "dupOf": "d1d07600d12e"
+      "score": 4
     },
     {
       "id": "199b064ff401",
@@ -70368,8 +70545,7 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-17T19:47:57.041Z",
-      "score": 0,
-      "similar": 1
+      "score": 0
     },
     {
       "id": "58a93082f102",
@@ -70396,7 +70572,7 @@
       "deadline": null,
       "firstSeen": "2026-12-17T21:34:53.904Z",
       "score": 1,
-      "similar": 5
+      "similar": 1
     },
     {
       "id": "d5637988df42",
@@ -73287,34 +73463,6 @@
       "lang": "en",
       "deadline": null,
       "firstSeen": "2026-12-16T08:14:35.372Z",
-      "score": 0
-    },
-    {
-      "id": "d611fe5efe67",
-      "title": "Koeberg Nuclear Power Plant Restores 946MW Unit 2 Capacity After Major Eskom Maintenance",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPX0tHNlduN2lMVG1kQzVnUjBvOTlTWF9hc3ZCM3FEU2tzMVpkaEVEX09TUWJ2eWV2WEhPUC1lSm5NQlBOajNFQmNGaFBNd0FJc09JQXVPelBDbWZCN252Q3dvc2tDbFltU212WFJzem5Za05aZVV6aU50MjZ2ck9RLVJwekpZN2FXYXR0V2xJQkZybW0yMzdKU0Vlb09oRnZwUHM2V2lVVWgwZ2dWQ19VYjRYdHVGYlFIRExyTVZEU050eEFC?oc=5",
-      "publisher": "Construction Review",
-      "publisherUrl": "https://constructionreviewonline.com",
-      "published": "2026-12-15T21:25:04.000Z",
-      "description": "",
-      "categories": [
-        "demand"
-      ],
-      "regions": [
-        "South Africa"
-      ],
-      "markets": [
-        "Africa"
-      ],
-      "companies": [
-        "Eskom / NTCSA"
-      ],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-12-16T05:59:22.316Z",
       "score": 0
     },
     {
@@ -76794,8 +76942,7 @@
       "lang": "ar",
       "deadline": null,
       "firstSeen": "2026-12-15T12:03:46.683Z",
-      "score": 2,
-      "similar": 3
+      "score": 2
     },
     {
       "id": "badc97d1abb6",
@@ -77311,8 +77458,7 @@
       "lang": "ar",
       "deadline": null,
       "firstSeen": "2026-12-15T12:03:46.683Z",
-      "score": 0,
-      "similar": 1
+      "score": 0
     },
     {
       "id": "40b2928d03f7",
@@ -77365,159 +77511,6 @@
       "firstSeen": "2026-12-15T12:03:46.683Z",
       "score": 2,
       "dupOf": "5b51c23bcbaf"
-    },
-    {
-      "id": "55bcabe23cfd",
-      "title": "Copper Finds Its Footing After Hitting A One-Year Low",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQU3Exa2kxdF9oOGF5Qlg3cm5YT1Y4TzFwZVFHTnFCZG4tUWVtQUR1a0dlMnlva0kwU09pdW1mUzctMHBMUUVHQ0tEcGJlamFmdHVhcU5IakJWa21jeXVwSmg5WC1aUzA1MFBmXzRDTmpWZVpRM1c3cWNlYTZhSzIxcDRZbDlBa2JnWHc?oc=5",
-      "publisher": "Finimize",
-      "publisherUrl": "https://finimize.com",
-      "published": "2026-12-15T09:14:49.000Z",
-      "description": "",
-      "categories": [
-        "metals"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-12-16T05:59:22.316Z",
-      "score": 0,
-      "dupOf": "f3f1c63213e2"
-    },
-    {
-      "id": "1ba738d4c3c7",
-      "title": "وزير النقل: رفع الطاقة الاستيعابية لميناء نويبع إلى 1.7 مليون راكب سنويًا بعد التطوير",
-      "url": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxOald1R0ZGSEs5YUJjMnZPc1AzcUhCN1JvWnF4SDNlR3BxaWZYTzZfM1VZNUJNaF9PWlVFLUpUXzd6QlJiTEhHM0lkNDFkRll1eEctVWVlQVdmX2dxd3Q2Q3R1UC05cU11SjB4Qzh1S3Y2MVpoYmhuZDZIeWdoak5VNXMyNDhKYXpnREM0WnUtTlhDbXN2TzI5bGI3VWR4TGFESXBfRmtiaFMwOTV0aHNCZHZWdVNzUXVJeDdSQXJ1ZlRZQmZmWGl0QVFRYlNWUVBRdUs5QUJIVjNMSWo3ZTNqYjYzWE1MWWh0YWhNRFJmaWZzQVY0UktCek5UMkNzNURhMmRSOWcxZzNrTDMxNUdXZmVLcXlES29PRWI2LWxmbjR6VEk0dlBPSm5OU2o5NnRTbXlwSXZUMnBKSjgyV1FTMmhJWlQ3bHlrbXZxWU9PNVpoQlk?oc=5",
-      "publisher": "أموال الغد",
-      "publisherUrl": "https://amwalalghad.com",
-      "published": "2026-12-15T09:11:21.000Z",
-      "description": "",
-      "categories": [
-        "government"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "ar",
-      "deadline": null,
-      "firstSeen": "2026-12-15T12:03:46.683Z",
-      "score": 0
-    },
-    {
-      "id": "b4ae4ddb936b",
-      "title": "WATCH: Nexans Electra departs US with cable for second Malta-Italy link",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWjQtMUxiRWJIY2NXcjNKbjZFZXJBZ3AwY21CSmFXb2xicm9UZXJmcGZ3T3pocE01SkF2RFlpb0ZoTHBIcU5PY2NldkktMWd2THVqYS1QcVVEN0FPS1pTWmdSTVhwM01qY0tpQnM0Qy1qQUNrVmZWcVRDMDNkNng4eTc0VEdyWHE2R3NxQ1VtRXp6eXlwSUNGWUFmbmZuVmNvS1ZEQmlfY255UUVzRndXSWROZw?oc=5",
-      "publisher": "Offshore Energy",
-      "publisherUrl": "https://www.offshore-energy.biz",
-      "published": "2026-12-15T09:09:47.000Z",
-      "description": "",
-      "categories": [
-        "competitors"
-      ],
-      "regions": [
-        "Western Europe",
-        "USA"
-      ],
-      "markets": [
-        "Europe",
-        "USA"
-      ],
-      "companies": [
-        "Nexans"
-      ],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-12-15T12:03:46.683Z",
-      "score": 3
-    },
-    {
-      "id": "8aa3fbc460cb",
-      "title": "India weighs copper producers' requests for import tariffs, source and documents say",
-      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOM1FDb2NnZGN2a0JRNEc1ak14TUJGaG5Cb2dGalM4MVItX0xpM1d1dUJaSzBOWGQ2SF9XM0NyaWNQOTd1c1l1b0dHUTg1d0pjUUhpYWVxSDBkTzVXVnczMWhCd2hIVWdWVV9Ed3p1S3BIVUp0eEc3U3BIakdSb0luem82UXBEdnVta0I0WnpENjhITkJYcGRIYm4xVmo4S3M4b3ExeWQ0b1Z1RHR2X0lfS212NFY3b1hOQ3N4R000Y2FEZlhNUXZ0MXVvMk84S1pfOXRkOGg3VS1tQWdMOUkwWkNxTlp6MzEtNXFuSlhhVTdiT3JpcDc4QmM2ZDB1NDF0RTdzTdIBigJBVV95cUxPU1pwWGxzVHdRSDNRWUp1bEdrV0JIUi1YSEEwamJVWlFTTHp2R3UtRGVoc0FDa080R24zUFdZU3dNTno4a0hJYUk3NG12YXYtX0d3bllnZml3eENVNkxqSVh5Ui1mTTl1bUoxbE12V3c3T3BSTGFneUdrdW9jZnFUVVZfbXE3Q0V0MGE3WTNjdENOcEVVS1pnZ3Y2dmxfTTVWWGVETmJHc1dZZmI4YkUyaUxuVjFLY3JnRmg4blVfSjVGbUMzd0JGZkZpSk5PTGtFT01IVGd2UmRUVktJcEhQeXYxOW9teERhWkNUR0ZqQ3JCXzF3TmsxWDlydURXaVBEYkwzUGJSdnlZZw?oc=5",
-      "publisher": "The Economic Times",
-      "publisherUrl": "https://m.economictimes.com",
-      "published": "2026-12-15T09:01:47.000Z",
-      "description": "",
-      "categories": [
-        "metals",
-        "policy"
-      ],
-      "regions": [
-        "India"
-      ],
-      "markets": [
-        "Asia"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-12-15T12:03:46.683Z",
-      "score": 0,
-      "drivers": [
-        "trade"
-      ]
-    },
-    {
-      "id": "604846804fcb",
-      "title": "Shanghai Electric develops solid-state transformers for AI data centre power demands",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPVGR4ZkNfNDZkVU5DTGxXSzJUZXVkbm9QS2hXZklwTjlHNldpN3FDVkdsVU1RVy1VMy1YYTRMcU1rLUEydHl0dXVfMFpXaVBaUU5wamN0bklDeklBYUV6ZEFRTGdBNEpVSWVWeWFfVUlhdnZMWGwwTFdLSHozU2R0RHVBSUJ0Rko1bE81Njk0RGxjYXlpRDMyY2xuNFg1YUtVSFd5dU1DUlYtZklJN0lLeDJGZnJYWmhmMUJvVG03TEpwQQ?oc=5",
-      "publisher": "Data Centre Solutions",
-      "publisherUrl": "https://datacentre.solutions",
-      "published": "2026-12-15T08:59:21.000Z",
-      "description": "",
-      "categories": [
-        "demand"
-      ],
-      "regions": [
-        "China"
-      ],
-      "markets": [
-        "Asia"
-      ],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-12-22T06:42:17.869Z",
-      "score": 0
-    },
-    {
-      "id": "d3bbca9d8077",
-      "title": "ACCC demands crackdown on port giants over ‘market failure’",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQNm5kVll1SHJFTk83NHB3N3I4OU9FWlZUUW9fUlhUaVBVT1g2dUVXUTBfc1RuWTNSNGlnRDVOaHpxNlJSdFh5TEh6NkNHS1BhLU9RclkydHBRVWdEdUJ3RkIyMEkxcTB5UERqU0thX3hoSXVlTVU4NEVvd1F5UTFzSlBkQzFUbGlDNWtDZTJ1MkUwNFBOM0EyVmZjbnBIN0VkRGNpaW43d3FUNnNwX0tCRHZ4NE9aclJTcTJkdmk3S1dBY2RSdFI1ZzBQYzJCM1gweDc2X29RNU1WTGRXUlFqS3FB?oc=5",
-      "publisher": "The Australian",
-      "publisherUrl": "https://www.theaustralian.com.au",
-      "published": "2026-12-15T08:58:00.000Z",
-      "description": "",
-      "categories": [
-        "competitors"
-      ],
-      "regions": [],
-      "markets": [],
-      "companies": [],
-      "actor": null,
-      "stage": null,
-      "value": null,
-      "lang": "en",
-      "deadline": null,
-      "firstSeen": "2026-12-15T12:03:46.683Z",
-      "score": 0
     }
   ]
 }
