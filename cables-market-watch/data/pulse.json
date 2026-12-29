@@ -1,19 +1,21 @@
 {
-  "generatedAt": "2026-12-28T09:15:39.823Z",
+  "generatedAt": "2026-12-29T06:59:19.590Z",
   "baselineUpdated": "2026-12-28",
   "summary": {
-    "headlines": 73,
+    "headlines": 78,
     "tone": {
-      "positive": 12,
-      "neutral": 61,
-      "negative": 0
+      "positive": 10,
+      "neutral": 67,
+      "negative": 1
     },
     "themes": {
-      "tariffs": 2,
-      "india": 4,
-      "capacity": 3,
+      "tariffs": 1,
       "grid": 2,
-      "datacentres": 2
+      "hvdc": 1,
+      "datacentres": 2,
+      "india": 6,
+      "capacity": 3,
+      "restarts": 1
     },
     "newResults": []
   },
@@ -21,17 +23,58 @@
     {
       "key": "prysmian",
       "newResults": false,
-      "headlines": []
+      "headlines": [
+        {
+          "title": "Prysmian to Buy TKH’s Optical Fiber Business for $240M",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5GSlZWaGFBTTFvblBOcVppSEdiVWdMb3k0V2k1Tk5XSXQ1S1BxVWFLWHJ4dVdWYkprMS1hcUtrc2R2MGh2VmU2bm1jT2R4WGJiMGJqTE5yRVJwYmZabGZhaGRDalFlaldFekxDN0c2MWx2UGZkZGVLOENPU3Y?oc=5",
+          "publisher": "the Electrical Distributor magazine",
+          "published": "2026-12-28T17:21:58.000Z",
+          "tone": "neutral",
+          "themes": []
+        },
+        {
+          "title": "Prysmian to acquire TKH Group's optical fibre business for $240 million",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNDBtcFI5OUE0YWR3V0xWaHh0VGlObXlMSHNQUS1wWURjanI4ZEh4UGNhaEZYM084LWlTMkg0eEpPSFNfME1hMDg3YnZuNk1FT2thQkxpX1QteFByUjNndVh4THVPd19McEN1MU9jajVpU3dBNTl4WnpWZTJCVGJnM3N1OVQxaFVYNzlMSkdfbXlyODR6U0d2dlRLYkVuMTZJY09mY2U1ZUwwdm1rMGc?oc=5",
+          "publisher": "Reuters",
+          "published": "2026-12-28T16:43:28.000Z",
+          "tone": "neutral",
+          "themes": []
+        },
+        {
+          "title": "Prysmian to Buy TKH Fibre Business for €225 Million",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQd3NYVy1rSGFWWWpEZ0xSVEQ0OFNmb1Y2WnZGVTJWMXNROVVJQW9TU2dhSmV2THotdDRuWmZkUXlsQVNPTFNKdjJRRHhxZlRtT2ZiSTE1VjdXelhHSnlpQ3prUlJXTl9ZUE5oVzZPcU5DdEJjSVhQMk5QNFV2R0t5UDhndnRJWlE?oc=5",
+          "publisher": "TechnoSports Media Group",
+          "published": "2026-12-28T15:21:52.000Z",
+          "tone": "neutral",
+          "themes": []
+        },
+        {
+          "title": "Prysmian strengthens its optical fiber business through an acquisition",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNTEdBMVRYWmlZdjhuUWN6YnlOa3lMcVVMb1pFdmJ1V2ExTjlzdEJDOVFUeG5Xd3d2YXdpMm1ZRXp6Znh3WTdSU2JvX1BmTGFfNUYyaEtLX0F3ZmFzejRGNWJZZklPcmo5YlJ6WTBhdkZzd2VoaWx0elFoVnZuT1R0NlBxT1pEUElvb1MyQ0lLYzlZc2RubDVESWJxZm0ySzhJYnB4SW5pcnBvWnZKcW1XVGFNN2lRa2tib1BXbUtCSHE?oc=5",
+          "publisher": "marketscreener.com",
+          "published": "2026-12-28T13:48:00.000Z",
+          "tone": "neutral",
+          "themes": []
+        },
+        {
+          "title": "Prysmian To Acquire TKH Group’s Optical Fiber Business For €225 Million",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNSW53bHU5TjNuVlYwNHdmVjBsc01yakhVWGM0cXpueTl3aklXMFNPOHh6NUYydE10Um1DOEV5VTY5RnV2S0NsYnozaHNtbUoxamJqN0VtbzhnNjRuTE5MNldydWJ3cl83VXM1UXB5bEkyYkpsTVFraUEwNTU3a0ZGRnZiRUw0NTR4eVpic1dNSkFEUnE4?oc=5",
+          "publisher": "Pulse 2.0",
+          "published": "2026-12-28T12:09:25.000Z",
+          "tone": "neutral",
+          "themes": []
+        }
+      ]
     },
     {
       "key": "nexans",
       "newResults": false,
       "headlines": [
         {
-          "title": "Nexans shares hold above their €98.60 floor, two weeks after Viakable",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPSHQtd0RKV24tUThPdVZXdU5vV0dGdHdfSERrZmhPLXZuNlBwX09kM21oVVVXdEQwb3VnNkdjVHNoclh4WjNucElfVmNfenBaXy02LWthVDlvZUIzMHVRdlhPNlV3MWVSbGpScWJGZFFyWG5KaV9MWFhNME01bjNRVmxLYThKT2F3ZS03QXB2a2VaRzBOT2dEeXNVak5LYTVTQ21HSmN2TEJoOHp6WEM0Rk5KRG5RN0lWNVNRQzdSU0lrRzJoZC02YQ?oc=5",
-          "publisher": "Idéal Investisseur",
-          "published": "2026-12-23T12:30:00.000Z",
+          "title": "WATCH: Nexans Electra arrives in Malta with cable for second link to Italy",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSWpSOVlIMG5STVN3bU1jVThiWlRmRzQ3Qm4wa1RveE9oQ2lCbFlEdlljck8wRDFpRWl6TGJGMmx3R0tJaGlIQW9hSThZUFdTMXFJSl9RZUd0VGpDa0pmQmg2QzRzZHVIejN3UnVmbkpvaTBIcGJJSUpWRmtUNzF5aVVmV3hFZ1FLRlowdzdlYW5QVUtUN0pidWhpVGl3cEI3VWN0Y3czSmYxMjZfZTFYa19mYURqVmc?oc=5",
+          "publisher": "Offshore Energy",
+          "published": "2026-12-28T07:59:48.000Z",
           "tone": "neutral",
           "themes": []
         },
@@ -60,10 +103,10 @@
           "themes": []
         },
         {
-          "title": "Nexans shares recover slightly but still shed 18.5% over one month",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQS0FIZktvQndDamNTRjRJakNzZUNNQ1VUeXhzMzdwVHVjOUhxYmM5RHJLSDRRa0lldC1hS1FVeGpoZ3FQLXBDbnhOTlNFeXlRSmt2R1J3OXpaOEROS0dqcUFTaElxUXRHZVZ0clhCNW9Gd1J2azhneTFmU2lUaTFtenQwdDNBb2FoTnZTUFBxN0tKR0lSN09GaGVkajNlODdXRHUwY3Ixa3A3WWR6TkR6b0ZYOEZrQ2IyUG42eXBLaEgwUQ?oc=5",
+          "title": "Nexans shares slide toward their post-Viakable floor of €98.60",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQUXFid0xQQmVoWVBIR0czTTY5bnl2TXhZb0hhRF9yWTg3QndJU0NmOVJ5YXRLNFJMU1FMYzRQd3h2aGU4cUVOOGlUOFFGYkJjUWluRHlMU09fSW1EREhESzhYdV8xWTltT3lsLUxiaXlLSHpCMmNzcUQxdmN2UGpmLXpnNEd2aFdkVGdvMllYOGkxYzBTSzJ5R2JxczJRd3ZRWjAybGFVcmlRWndOM1RjVHliVzBXZXg2RDlPU01TSUo?oc=5",
           "publisher": "Idéal Investisseur",
-          "published": "2026-12-14T08:00:00.000Z",
+          "published": "2026-12-11T08:00:00.000Z",
           "tone": "neutral",
           "themes": []
         }
@@ -120,12 +163,25 @@
           "period": "2025-03-31"
         },
         {
-          "title": "Sumitomo Electric Industries : Thank You for Your Support This Year",
-          "url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxPNk5CamJYRkhZSWR4eVV4LTJveXpaY1pJMDAxZFc2bDJRZjdjOEVMV3d4QTlVTUZiRm5rZ2JHVDVpYVZZTFhIRVcxaVNXVnA1UkpYOGtvZDNNallfekl6bGNPNGFyN29CSjNkSVB5QURNNkxvT3J0TE80WHBmRnhTT2JJWHpZSXpKTnczYzNRMHhXUzNLMmhSWHZTbHRPdW5Yc2hfT1NNTUo5VXFhRW9uUnVpaXplamptSl83NTA4RFZlUHVkYjRVNnRhb2duRHZtQzVqX1BTWmRJZlVjWFljRHFHVDhZLV9mYkRrYlhwV1V6M0wzd01wNWhNVEZLT01kSF9TVDJ3MVI2eElrNW5XLXp5TEtJakhOUnRwWWN1UzJCaEVlQzc5OFNTSGdlZVZUN21LM21hWjM2aUE?oc=5",
-          "publisher": "www.marketscreener.com",
-          "published": "2026-12-25T03:19:03.000Z",
+          "title": "Sumitomo Electric Receives Grid Innovation of the Year 2026 award at PTDT —Technology for Early Anomaly Detection in 600-km-Long HVDC Submarine Cables",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0yUXRPOTV1NGxVR0JXOXFKX2VKRHVDUkY2dkNNcGJZaHl5MjN0dXozU0x0X0xzdS0xV25MNHJMaWZzc01OYmhVWm5lTmkxajduVjNLai1ESk53c1lHZnc?oc=5",
+          "publisher": "Sumitomo Electric",
+          "published": "2026-12-22T09:31:15.000Z",
           "tone": "neutral",
-          "themes": []
+          "themes": [
+            "grid",
+            "hvdc"
+          ]
+        },
+        {
+          "title": "Yomiuri: Sumitomo Electric Weighs New Optical Fiber Plant to Feed Demand by AI Data Centers",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOazNXUTBydWdoU3ExaEV0WWZ0cmViS3luUVlzWVdzU1dNb0NiTU96dEdPUUI0Si10WDJMUzFnN3lNN21IOHV3YXFFTGhCMkxSdXhGOF9PM0Vxa3hZZmtOTzlZTnlJYW1KbXFnVXVWR1AxOHh3ZHNhdjVMMUFjUzN2SC1IcE5McXFJcEdwNjZtQ3AtY1djZGV6R3Z2a0pGV0tXMjFNcU81RVR2SHdjemlLR0tfdHo4N0p2eVB4cG9KeDNNVmNiYTVaTVZvUFBZQQ?oc=5",
+          "publisher": "MarketWatch",
+          "published": "2026-12-08T08:00:00.000Z",
+          "tone": "neutral",
+          "themes": [
+            "datacentres"
+          ]
         }
       ]
     },
@@ -229,6 +285,24 @@
       "newResults": false,
       "headlines": [
         {
+          "title": "Polycab India Trader Analysis | StockIQ",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNTVZsNUttMHlkWXlsMzNzZExFZDVRV2dMLXROcTRfMTdFQTdfeFB3aGk5Y1dYTHVZU1ZlS2h3LVRKbXRqRFhTZC00SWRKeXZ3WjZ3NTBFLWs3T0NkdXQwSWR3WFNscnNqY1JRSHRFd1E4RHJkVVo0TEx1bGlvN2E4bVFTUDd5cnlWRGpV?oc=5",
+          "publisher": "The Economic Times",
+          "published": "2026-12-28T14:53:35.000Z",
+          "tone": "neutral",
+          "themes": [
+            "india"
+          ]
+        },
+        {
+          "title": "POLYCAB Outlook for the Week (December 28, 2026 – January 01, 2027)",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1aV0RBcnNZRFpwOWZRazctVnpQOTFid01ITVRFX19BZFF1dC1KSE5odUdWX05FSGlRV1ZRaTk5cTVXWVdUYlhqODRPV1phNGk0R1hRMmRvN3FWQlU5ZlF3WUZqRlNhMkJmUGc?oc=5",
+          "publisher": "Equitypandit",
+          "published": "2026-12-24T08:00:00.000Z",
+          "tone": "neutral",
+          "themes": []
+        },
+        {
           "title": "Astral, Hitachi Energy to Polycab: JPMorgan sees 8% to 33% upside in 7 industrial stocks",
           "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNaHNhS25GR1N1X0QwY1R0NHZhcnhTWGFuMnM1R0ZlZFRGSC1hVzFudjdpTDE5Qk9yU0xnYkhGRTJVeGdZNW9fRzBZZUx2OGNUVHAyVEhPeVdiSzR3anNOQkxIVGRxb2xCdG1QT1poTnc1MEZ5aHJYT3NjVURsSVBseHhuQWtSSWJLSWExZXJjRjBCMVl0MUE3MU9fNjh3aW94N3Z3VnNBVzlaQjhCZXA0YmZDaVg2anZHVU11NFl1aFVSNGJ0VGM4Nk01Z0xjUdIB1AFBVV95cUxPM0h3eWVUeGNVLUdfTE41Z19zMjdZNk14TkljVHV0ZFJ3TjhIOUQ4YkhEUFhTUll3V3FsNWcyemg1Q1lYbjRSRGYzbVU1UGJqRG9rdld1RnlMQUZZZWwwN2p6YVVyalA5bXd1bFZud21ZSXpENjYzb1VydGV0RFNpbGZVR01wWlRvekJpNUpoQVU2UTBmeHhPTTdOY1M5NTdQbTJtTFRGX01HMmJFd2lUalBsemtuU2pveGNNZ2xEb2ozOVV0a1I0Nm5qRzJCNFNpdFp3Tw?oc=5",
           "publisher": "The Financial Express",
@@ -255,25 +329,6 @@
           "themes": [
             "india"
           ]
-        },
-        {
-          "title": "Bharat Forge, Dixon, Polycab And 20 Others: India-US Deal Gives Exporters A 17% Tariff Edge. Which Stocks Stand To Gain?",
-          "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxQa2NYSUE3S090MEVpam8yV0RFYjUweU9CZ3lmcm1JYS1ZaUtxMkNuN21aMkk2bE55eVAzS2FqN2ZFRlBTVGI2dUhCWHFIYVpod2I5cG92X1hCTUwzV0lxeXFmYnJCNzB3a3NNR3h3RG12aTNUbFRDNUZraWttamE4Ni1mZExSRnJRVkMzak5tSnJ3b1NyWC1Xd1BNSUlIUjY4cmVMd1NNdkpwOUNXN0xfU1U5NWIzYThaUVJxVS1YNTlfV09IeUtoaXFkUWRmUkJnOUFMNi1CUGJLYTBXbkJVdDNmeDRxS2dXZnlya0ZueVJudjJOR0dwM1FEeEhXX1k2dFhIU0JwOFFUOHBYVnNpU3VvSVctemQ5YmNRX0dzSdIBpwJBVV95cUxQNDdoNEowNWFJLUVoSkNJZkNzOC1vMktzdkNsZmxqODljN29Od3VWLTg4c1JWeWdzc2VtOTg5Qy1IWGdwTmttMWVDYmtSN3pLNjNHMkRqMk9oUV92aUhmRllJamlYbzNaUTB6djhITWdRcFBXbzVydUJxWURkekRucl8yWEZpT2gyck01eTVPQU9pRkVHX2c2Q0dCUzdnYnpMeDlZMkxteWdINXZEY01USTdJMkhjVjg2QjZsaVVhelBObHRyVWpiRU9VX1ZaOHlxNUFXLXQyeG1Odndub2xpVVFQdEs1M0xPdTd3WmFIUGZ1N2psOWhkOWRBLS1ESDFXWm9hS1E3N29pdDZSRWVyUUZzOUJPRjZpcDFVTGs3YUhKbXE1ZkVr?oc=5",
-          "publisher": "NDTV Profit",
-          "published": "2026-12-16T08:00:00.000Z",
-          "tone": "positive",
-          "themes": [
-            "tariffs",
-            "india"
-          ]
-        },
-        {
-          "title": "Polycab taps Mumbai’s Lohar Chawl for year-round brand visibility among electrical traders",
-          "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPOWNZUmFlRkV4bDJQLUh1T2VUR2Zmb1pseGVyalRja3JVYUp2NFB1MUNFMkpNSEdUd3I1SEo5ZnkxWVIydmY0R1dudW10ZzdWTEFpS0pUYVRBa0U2VElySllNWlFCMnM0NU9TMV9QMmxfM08ya043VWJIVWUtdjdpdk11VjVBZ2oyRUFWbXRoMmpYSW9Lc3ppSFdFWmd5ajlEY2ltOW1hcllMa282VjhLZXhoNEJsV240RlZqYWV3aDhqSmNsa2hqT1BHd1RVc3JVMmxmTWhDMWtTZjZDTFEwVXNvdmt2OVo0aUk5M19KQVJpNFBCZ2fSAfsBQVVfeXFMTlhBanZFY2xOby1aRzBqc2lhdmRMUWlraHBnTUdzMU9IS3ZBNnF6dlRva2Jka1BWVDdVNTNFanVjZFR5eF82QnFmUTBXc2p6QllKM3B6a25KV2ZjTHlJTS1pSUJuUDIxd01RSHJMZ0o0ZGRfdkwxZHJXU2hJaGp1V0MyRXJOTGNYd3JqbUhPN1lSR1NlNzVaeVN6RkhjTXowZE9nZjFfd3RXU2QzaEtxZVVpU3lZVy0xeEY3c1R2NnNyZXNNd20zbUtQSFhmMFVvb2NYRjFramhsQ0ZGRW9wNTczcGJrZEFDTzZ4eEd0djlxY0JZR0ZkT2JKdzA?oc=5",
-          "publisher": "ET BrandEquity",
-          "published": "2026-12-13T08:00:00.000Z",
-          "tone": "neutral",
-          "themes": []
         }
       ]
     },
@@ -287,8 +342,8 @@
       "newResults": false,
       "headlines": [
         {
-          "title": "Electra Sells 2.5% Stake In Elsewedy Electric For $106.1M",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNzdiTk1pcnZLdE0yTkgwOVhBa3FjYXctSGlPZzVQN0oyTVllMzl4U3gxU3J3NGZjMXVOcVY2U3pIbE1Qa3Y2ZlFPVTdyNEhmMk5wNnNUYnhFRDZ3Y09Ua18wLVJUQ3p5Zjc0aHF0YlVBbEw1UWE3dUh6V0thcVR6OUxjQUdidDUtdEdKVXJXZ3NIaERQOUNndzlWQzJ6M3h2WXl3?oc=5",
+          "title": "Electra Cuts Elsewedy Electric Stake To 16.37% In $106.1M Share Sale",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOaVgyY25faUhnTWk4aUR4S0kwU2wzd1NCdXJ3ZnFZejctM2Z0S24zS01KZlJQc0NjSHU0WEtFYUdRV0M5d1J2ZUZSbjRLbmMwdVoxZ1E3M3BtTW1QSldWQXd6ajdhMF9Pcko1MFJQZTJTb3Q3bG9wdGhTZGxKVTMzZTI2NjI2UERpSE5BWjJ1VXpfOEZ0UTZGU1NKa0p1MW1zd3kySF9PTFI?oc=5",
           "publisher": "Forbes Middle East",
           "published": "2026-12-20T13:21:25.000Z",
           "tone": "neutral",
@@ -303,14 +358,6 @@
           "themes": [
             "capacity"
           ]
-        },
-        {
-          "title": "Egyptian tycoon Ahmed ElSewedy's group signs phosphate deal for $500 million fertilizer plant",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOcl9TSC1nY2tmRzlQWTA0RmRpQmlmckN6UF9HcWhuaE9pTUZxZVNnRGU4SktoYktVX2JFcE42NlVvT1FKOEd0bWl4UjV4cFBkbVFfdkgyekEyZ3h6MlpPTGVZWm1OWEtZTlJtVEZRT0VjX1ZQbE9JdXREZHFUcFJoQUtEVDM3UTgteWhaRVVCcnJ6NFJaYUF3ODFmVU9jUXU5bFhjWS1DYTcxY2h3OE80b2twLWFCeUFNem1kV2V4YjlTaTV5RTdHclRwd3ptMy15?oc=5",
-          "publisher": "Billionaires.Africa",
-          "published": "2026-12-09T08:00:00.000Z",
-          "tone": "neutral",
-          "themes": []
         },
         {
           "title": "Billionaire Ahmed Elsewedy's company opens Saudi 220kV line",
@@ -329,6 +376,14 @@
           "themes": [
             "capacity"
           ]
+        },
+        {
+          "title": "Egyptian billionaire Ahmed El Sewedy's Elsewedy Electric studies aluminium, steel plants in Algeria",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNbXl5a0xxNTAtanJzaUxXRzdGT3dLcVFxZ3VQVFpxTnNJZW52dVR4cEhmVVZFR3dMY2V2Qkt2NFRyd1lJMlVCczhfNERaZ2hoQXhZVlB1SUw4VVhvbVpwUnlwYWpMYlhPV1lPaEpvd19oV2IwY3FUQnc5Z1BVT3BZSEdxblFWT1N4NDRBbWdwVDNMSzhaa3ZQdXBSZGwxaC1DUW4xUjlZNVJaNVI4N3hYc21hTjE3bDA2VzNPUTZsSW5UaU1ZMV9SVnlPZm02S2o5QjROUFJSSFc?oc=5",
+          "publisher": "Billionaires.Africa",
+          "published": "2026-11-30T08:00:00.000Z",
+          "tone": "neutral",
+          "themes": []
         }
       ]
     },
@@ -375,14 +430,6 @@
       "newResults": false,
       "headlines": [
         {
-          "title": "Norsk Hydro expects $90 million to $110 million gas-related cost hit",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUHdkWW9hdV9PbVZWRnBxdkhxT0NWUEt0R01yaUh6T2xGUzJ4ZDZ3OVMxWlgtUUVWeHRrUXlYX19UTV8tZHg2QzlGMjltNDdvd2VVUWlKbHZPVDNkeVg0WE15aDhFdVN6NGdPMllqVGdQM1V6ZWhnaG9CRFBNYzBldzVKNWhIdVNlS2NSSC1MbS0?oc=5",
-          "publisher": "Yahoo Finance",
-          "published": "2026-12-15T08:00:00.000Z",
-          "tone": "neutral",
-          "themes": []
-        },
-        {
           "title": "Norsk Hydro: Update on Alunorte gas supply",
           "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOYXBGNTl0S2lmVFNZTEhoYnowYnF2SGNTZWM4VVJOVW84bHZtNDZDazBxcDhQWEkySGJpYU0zLTA4Q3E4ZDVGck1kcGhBaGpGZUJ5dWdFa011dlhYdWMxUVZ0aHNuNlpkd0FTRVZPd21qRzdQNjVLYUhYeWE5QVdBN0dydGVwUkdvUnJWdXNrcjlKdw?oc=5",
           "publisher": "Yahoo Finance",
@@ -413,6 +460,24 @@
       "newResults": false,
       "headlines": [
         {
+          "title": "Hindalco Planning Copper Projects in Gujarat",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFAxVDJRd0dqVzI0dDJaOW9DN1JJR0FiaFkxSE04RGFVZUVwdmRydWlHaVJ0dkZaOVlUbWk3S181dDNvRXA0WmlXa2JLZGw4ckJjTTBKUFFNNFdVU1g4eGJKY19LTGI2RUt4Y1pQU2hySFdFb3NfZ3pmWnRB?oc=5",
+          "publisher": "Chemical Industry Digest",
+          "published": "2026-12-29T05:21:07.000Z",
+          "tone": "neutral",
+          "themes": []
+        },
+        {
+          "title": "Nifty Indices Rejig: Divis Labs, Indian Hotels may see highest inflows; BSE, Hindalco face outflows",
+          "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPTVA2NUp0SXdnTFpxaVNBTzZ1R0Jxc2M4Z3FUUFVWUHZtNXZJbzlveU5XelhHVkY1bldKQlI0Nm1GM2VBXy1EcVNYZU01UG1rNFNveWFHX1piQm5rR3Bxd1JSUm9LeWdXdnFNa3NfVl9uVzRZNWNTMENab3pkSGJoNDhDWlNaa1NqVUV2X0o3bXhuX1NIbno2c1g2X0tnVXhGYU1FZWRTOTJlcGxUeTNaTWVqZC1OMk9fYm03YUxqYnJROEowdkFKSkdGU1FncG1OQ0RKVWlVdWNvd1Jfd29wN3BSb0Q5NnNpTWZBelk5Y2cxNzJOTFHSAfsBQVVfeXFMTWFtMkNVWklEQjRGcmwyY1RnUGxmb0VKcWJ3LWFSQlVYaEQ2bEZBQ0lTNmdvRnFjQURkLXVLTjB3V1ZnbXBZNEV3Qm5BdmQ4TUw5a1UxV3BWcGN2VGtMNEZUV2VwSDM3N3RTOXBFUmFnSmlzNmZSYUkwTkJsY0pjc2ZHNkRHRzJTaUxydEFjRVc3bzBJalNUS3pGaDEySjhyNVc3anRSeXkzVF9YZTVnanhTMkcxU2dObTBSNG1CMUdSdzVKWk4tTTU4RGVab0FIckJjOFdhdWZ4Ri16ejdrMkFEMlR0ZURZMGFRdFNsaTNRMnlFSjJhMDZ1cjg?oc=5",
+          "publisher": "Business Today",
+          "published": "2026-12-29T03:01:24.000Z",
+          "tone": "neutral",
+          "themes": [
+            "india"
+          ]
+        },
+        {
           "title": "Hec Infra wins ₹136.29 Cr order from Hindalco for transmission line",
           "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQcDRTR1Vxa2tMNTdhSFh0Vi1JTnJXVUQxVmFPY2dFYk1TX2VtZHNWa1pKUmkxVjJab1dGbEU4d0hGMlNpZ0ZsTlc0SlQ5b0ZJcEYzV3JPNlI2cmp5RzBYcWhGR2hwRXRjeWp4T3FRQXZGSF95V1BFX3lEQ0VVNGw2QkxNQjBDU3plb0NsMEhvcGFGRVJudGZTSFNsOFpaSVhqSjhYWHQ0U0FQUUxscUxXaUduSzlCQTJ5dktnR0NTMHROeGdUc1E?oc=5",
           "publisher": "scanx.trade",
@@ -437,22 +502,6 @@
           "published": "2026-12-24T08:00:00.000Z",
           "tone": "neutral",
           "themes": []
-        },
-        {
-          "title": "BSE, M&M, Hindalco: Ajit Mishra bullish on 2 stocks, turns bearish on 1",
-          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOMUktbUtRcUFHSTBtVURUSDd6VHpGTzg3Ukt3bU5BTk9QNHRhUmVwcnFyVHFDMTZyc0RnNzNMaUpPT1BENTRfWWd5bzNkeWVNRlYwU1ZZRnlqajVqWk1JbjExZ1E2Rk5hWEdyOFhmVVB0VllJczg4aUd3c2hXNVl4QjVSOWVqUmc2Q1h5S2VnellFR2hTbktPbXRteDR5cDZTcDc3RDFyMkRxREhGTy14R0lTeUxYcnZKeHJsdEQzOWpYT0NRdGZaUlVHWEI0MjDSAdQBQVVfeXFMT1llSUU1TU9VQ1JvSlhaUDZWVGFTb3lwX2xnLWxrZkJGX3d5V2t1c1JXMVZxVkJwYVRNM1JFVkhmejFKZHhqR0c5RWV6NThIZTI4VTJScTg4cmpUeUtMSThxNnlZa2htR1ZLZWUxS2ltdm0wcUlERVJ4NzlCTE1jWGZQbmg4R0VxWEtpcnNKcFVkaC1adllycmtUUm1lUHpLZkFOWDRVT19QMTNWWlpWaGliX2I1dE90cDlFZThCWEJJNW1ZZG85TmxLTG1jUUdEOGY0QnI?oc=5",
-          "publisher": "Business Standard",
-          "published": "2026-12-24T02:37:13.000Z",
-          "tone": "neutral",
-          "themes": []
-        },
-        {
-          "title": "Bharat Small Reactors to Build on Kaiga Plant Design; Hindalco Sends Proposal, Lok Sabha Told",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNeEEtMFdWVmpGUlZ3eXRScjRsTnZOWVpoelI2UHUzemhjelFBUHRaWGd1aTVKeVlHRlh2ZkdTTmJtSFl4OXptOWlHV3kwUXcyRzdkcTg5MDhUS2djejFhV01VNmRaeFQzMHhPcUs2aGluendrT2dubUd0YXlMVmZlbW9fVHpNSmxvOFlCMDJHc09WQzdiSFF6Y2pDbjF0dE0?oc=5",
-          "publisher": "The Bengaluru Live",
-          "published": "2026-12-23T15:54:00.000Z",
-          "tone": "neutral",
-          "themes": []
         }
       ]
     },
@@ -461,42 +510,42 @@
       "newResults": false,
       "headlines": [
         {
-          "title": "Vedanta Aluminium Buyback: Is It Worth Participating?",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNRUFPMzhucVdRczJWR2lPbTJvakRzOEQ5bXVjMkppUzM0eWpvZDdDVDd2MDBpS1NwVmZXeTR3VFVYMFhnMUt4cmhkVGdnQ3RDVC0wSXlJWWZPMm5tcENSRjdReW9Lam5wQnhTOWpRX1FGNmNsZ3VNMmZPdFNoX1BkMERjeXVES2xSTWduT3VUcmdKaDNFRWRxOWoyV3pzTi1ESld2X0ZYQkFBQ29kTWlQX0ZtYWQwUdIBvAFBVV95cUxQQVJfQW1LWGlDX1ZKQkpKdjhldWlQVWhoVG9ITkhnYkZLcjd1ZXBRYm5fWVQ4dkxaWl85Y3AzUzY3bGxxc2dhTVgwX255cDhHM2hfY1AxX2xXbE1GVE1pMzY4R1pscXhsa0ZmYm1LbFFlOU9ZVlpiQ0dabUdQaFpzU2J5LTZIN2x6NEpiUDE0eTVXckRtZEVvVFZvMG9oN1VOZVFFUUVtbWIxWGhwbFlFbEpnSjJHMHE0U2M0cQ?oc=5",
-          "publisher": "The Financial Express",
-          "published": "2026-12-25T23:55:00.000Z",
-          "tone": "neutral",
-          "themes": []
-        },
-        {
-          "title": "Vedanta Aluminium Metal Limited approves Rs 3,400 crore buyback",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOWkpzUzNueHJ1YmhtanRweUgxZnRUX2FoZ25pVTNMQ2hxU1FVQUxmYjh4UkRwa1VpNTB5aHdDX0pjQW5yaVBMSXdmcUc4ei1oSmlkVzNFbDlqX18xckJ3cmdFaGRSc0dBMUFWRjdpNXg4Yk1rTDRkZXB0a3FhODZsc0RqNUtESkh6cy02bVhFak5oTUlwTjBfY21GUmVLT1dJ?oc=5",
-          "publisher": "Multibagg AI",
-          "published": "2026-12-24T12:31:50.000Z",
-          "tone": "neutral",
-          "themes": []
-        },
-        {
-          "title": "Vedanta Aluminium Metal Approves ₹3,400 Crore Buyback at ₹425",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNZjBRNDhEZmRHMENvb0lTcHgtSEsxV1NSQ2tUdHlSdXhrbHd3S3hKY3lhNUZYX3N2ZC1PR0pmMWdwSl9IQlpjbXI5a0kzZlp3R2lta0NraDI5aVFoMjI2WTd0WHRUZWFZbnF4elFSbE04azNObDhoTjBTWnVfamY3Znd5QTRfV2JS?oc=5",
-          "publisher": "Multibagg AI",
-          "published": "2026-12-24T12:31:12.000Z",
-          "tone": "neutral",
-          "themes": []
-        },
-        {
-          "title": "Vedanta Aluminium clears ₹34bn buyback for primary aluminium production",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSGl4QkdPMU9oZndDdWtCNVo2QWNJSkVSQndNWTZmREI4NTMzTXFFZVBQME9lb1lPOEFEMnkySTNFa0xweEpPSExfVjdtWGJZRFBuSy1ra0x6Zk9tYWhsbURqRFFNSkZtc2Eza0RHV1EyNnBwRGowYnN5dGlldk1VX3JETkhFcHdHc0tpaDlDU1BMNWhCdmhudk1GbkRaaFI3RnhJUzVtOHBHd0E?oc=5",
+          "title": "Vedanta Aluminium reshuffles finance leadership, names Rahul Arora Interim CFO",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQRG42bm41Y2dmR2pIV203TXBiekJ6S2J5ZFdydjNOSGR4MTVYdm9IbC1ueEphcmNRTi14RmJHMnFBNXMxZU1lektFVnBvajJUeXFzZlJULXRkS0dzaGtuZ0Y4TS1qSFhzNS1pLWNqejJIS1JUXzA2NWFXQmpnYlItV1RSdzRKcUlnTk5kVmVyNkhrYkZaVE9RZENKV1RyVHFQUDRuaUwwN252LW80VGtCMVhycE8?oc=5",
           "publisher": "AL Circle",
-          "published": "2026-12-24T11:15:00.000Z",
+          "published": "2026-12-29T06:17:34.000Z",
           "tone": "neutral",
           "themes": []
         },
         {
-          "title": "Vedanta Aluminium Metal buyback 2026: CLSA sees 53% upside after Rs 3,400-crore offer",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQQkthNHVmWFNYV3c1NG1XRDFWWnlYQS02TUJhQmxZVldlQ1dFOWxYUExWTXlqcl9VZFU5Mzc0X3Z6MTFYWkJSYlFxZkFyTnpGcDY1Y013S0h2eDFGeWQ2OERUMkRTUWNNOUpQWFVQNWxYN0xWU2R2LVhaMkQ0TEM1VFh6ZUtJSWluWkpBY0tQV3ZuNGI2cnBXZmk4MWtWYzU5RlFJdzdJTkl3OWM4WlZQQkl2bUR3MDQ?oc=5",
-          "publisher": "Alice Blue",
-          "published": "2026-12-23T09:57:42.000Z",
+          "title": "Vedanta Aluminium falls 2% after CFO Anup Agarwal resigns; Rahul Arora named interim CFO",
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQU1VWNEZSaFh1VGJxRi00dnVqQWNlV1RVLWFoQ2pRTVhUeUwzY3hHZGl6Mk5YOW03bDVQMV85SjdIRFJMQ0ZJeTFfd0ppVmFfOXZGUFpVUU5Fem8tcHR4a3picktBUVZEbm41LUFzdjBJOWwySTVHMkhXWi1LS1dDVExBLU5UNTBCcW5OZi1ZalBmSzVYOVJUcWE3WXY5R0ZvOHA3UUxPTmlFNzZuUUtvejZ5d2h6QjFiRFNJbldTd3VQSUpqUzNMc3gtRjg3ZUJHSVB6X3RzYXdUbU15SHhR0gHmAUFVX3lxTE9ETDJkckpya0E1NEdsd0IwR1FROFlEQUlOa01LTWFYc0tFaWZ1Tm5ZQ1R3NElZalpXRUlUYkVwWjN2MVNwRTJibU1zUm5NaDM5TjZnZHd0WC14YjhnMlB4eDhIbEFUTXBEVllFT0wzWlkzWDVfSnFYcnpkdkJ5NV8wMEVNTjJTVDVaWVltOEMwY1NUYmhoU21zbmlWVllsamthVVlwaHNobUdiX1FTRnhnV1V1SGFET0Vfbl8tcTJDZExIZ0UyVlFETndlTm40VDhsWjFydDFpNmFUQWNBNjVyM0lQZXJn?oc=5",
+          "publisher": "The Financial Express",
+          "published": "2026-12-29T06:03:56.000Z",
+          "tone": "negative",
+          "themes": []
+        },
+        {
+          "title": "Vedanta showcases Odisha’s aluminium journey, tribal art at PARAB 2026",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVlBBdlpydnM3Z0lmcXgxMTN2NldOQ2tCdjdIcUxBZE5sal9pQjZ1MHJ3LUJIb2c3ZFJkeHhTYVdYZG00emZGZFhvaUtJV3JySFRDaHZKU1hWUUdmemRzeEJiZWpVTG1FVXJzdkU2QjhtcXMtU0ZHXzV6ZGxXR3dla2JpdEpVZDloSE5wY1B6OERzS2NYcjZrNU42bVJtVm1EYUY0X19aYjEzZlRn?oc=5",
+          "publisher": "AL Circle",
+          "published": "2026-12-29T02:30:00.000Z",
+          "tone": "neutral",
+          "themes": []
+        },
+        {
+          "title": "Vedanta Aluminium CFO Anup Agarwal Resigns; Rahul Arora Appointed Interim CFO",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSDFELXo1Q2ViTmo3c3U3MThERjVFUEdWZ1AtTkp0c3lQT2J3ZUhqd0dzSVFPNFdnTjllOFlIM0lGQ3U4MUpTV0hYYzFERm5NVVE0Ul9XMG5MVnlxSHIxdlpVdDlZT25MdzVSX2JTZE8xWTVwYU9QeUxHVnQ3aTJjMmsza2xGWmNKVDZzV2hjUUpsZUVWTXhETEVscm1RYmtYYnJXOA?oc=5",
+          "publisher": "Sahi",
+          "published": "2026-12-28T14:05:50.000Z",
+          "tone": "neutral",
+          "themes": []
+        },
+        {
+          "title": "Vedanta Aluminium appoints Rahul Arora as interim CFO",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOeDMtNXJLRk94RFlGOVZPM1BYNEJMQUxLVExCbnhDZmxJdkM2XzRHS1NqYnM1R1JzYnRyS01Ua0hFMm15UzF4alRGOG9QbGNBUWFzT25QNkQxaVIydTNqMUFGemtkN2RWZEtYSWdFSWszZ3ExbWRILUc2QVZldTE0Qi1NdmtzRHNmOHFObDNMMlhHRXpyeHRjUzlCVGE5V19ITUxzSElCOGtqcF9WZEdXc19RTQ?oc=5",
+          "publisher": "scanx.trade",
+          "published": "2026-12-28T13:20:37.000Z",
           "tone": "neutral",
           "themes": []
         }
@@ -532,8 +581,8 @@
         },
         {
           "title": "Alcoa Corporation Announces Expiration and Expiration Date Results of Offers to Purchase for Cash Certain Outstanding Securities Listed Below",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNV2o5WXF4MkFFd09ZT3dGT1BzZTlOdnBFdkdnS3RNTi15UmVHMUh3M1M0dHFOblZyWU8tZUd2NW5fenhiNTRkSGZCZ3dKU3ZyaEZ0U3g4cDNoSmZYdldQcTdKbGZwa2h6Ymx5TVpkSWNYblA0NjV6V2JIQUxQcHloWkJFZW5BbkhvS19jMm1NbHFlclo4cGtpUWhjY2I1bTBDZW5vUXpoSUh2aDh5cEFPOEtRTzQ?oc=5",
-          "publisher": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNV1VvdmpVMXZ0NlpPZ3k3dENrSi1yWU5XQzlNYWxmS2dWYU81VjZEX0Z1dWpfN2xpTzZqcDR2RXBVUjBlWGFlMmtxU20tcTFWd1R6eXlPMGhxNWVmXzlVbU1XbE9ZMTNFWHdVLW5SbEtlQlZQVERlZFduWjBkWndkLUlMSjRzUWd2SXpmaWNaWWZieTJueHNNVXR4WWtzUVRGbEJ2Nmdyc2g3Y3hPcmRHdUtkNzJ0WTNOVHFV?oc=5",
+          "publisher": "Nasdaq",
           "published": "2026-12-17T08:00:00.000Z",
           "tone": "neutral",
           "themes": []
@@ -585,12 +634,15 @@
           "themes": []
         },
         {
-          "title": "Century Aluminum Names Levi Chaffin Global Operations EVP",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOMnRhM3Vydk1Tdjg2dk1nUGtLMnFtNHpucDZocFVTSm5pb3B1ZzVfcUx2b2JOZ3dIMEwzbVJWaUdpVVk1NjZ5aUt4QzVyZmI4dUwwZlJrOC1pWW9fdEdkWDdzcFBFcklUbG12VllKUERuU2hFYjItbXBpMm1jUU8yVW9CdjlzNVUwWS1RSmp4VkNmZmpTUjlJOTVWVlpGMERaRTJwaTlGVkpPclV6NWZCdlU4T0g1Z190VVVGb3pwZw?oc=5",
-          "publisher": "StockTitan",
-          "published": "2026-12-14T08:00:00.000Z",
-          "tone": "neutral",
-          "themes": []
+          "title": "Century Aluminum gets a production boost as Iceland smelter restarts, lifting Q3 performance",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNeWMwQ0xET1h6UDR4X0F5b2tsMmpaRXNHWlpXVkhXNVdKXzRsOFVCaDBjZWk5VkNJLTZYUjJwdGFVcFFsNzJFeFpON0NpSWgybDFCMEdDTnNjVEJ1LV94aDI0dnpRNGxiT0F4NmJjZkpQVFU1XzdyN1ZrS2hMQm5NYk14UG9qTnhDd2NCcXd2ZWVPZ3lLZDVEWEQxaTF6WFFuU3FiQ0RDZ2RDRWhRMXJGalNuUVF0VGlHc1AtMlNVeGdLQU9vQjlB?oc=5",
+          "publisher": "AL Circle",
+          "published": "2026-12-01T08:00:00.000Z",
+          "tone": "positive",
+          "themes": [
+            "restarts"
+          ],
+          "period": "2026-09-30"
         }
       ]
     },
@@ -599,27 +651,11 @@
       "newResults": false,
       "headlines": [
         {
-          "title": "Quanta Services Backlog Hits Record; Margins Are the Catch",
+          "title": "Quanta Services Raises Outlook on Record Backlog, and Margins Now Carry the Story",
           "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZjk5bDNoUGw3cjdDb256OWFfNWs4MHFZcUxCLUlxc0NsN1ZaYU51bDl3Q0oxQkxzTVJxb2E4c1lPbTJESHluU05mTW9XTGpHdUh4cl9KNDJaSXdHYjNDbDFPWnlaN1FIQloySU9WRHJRWmpGZHNOcW1ZcVRRakdkYVVqS2xPcHZjVUZkNnZ5bXN0N1lCUk9nb1FHRDNYSWxveUE4UjdOY0VPLV9tdWJhSUJFVmk0MndKNnlj?oc=5",
           "publisher": "JournalArta",
           "published": "2026-12-24T16:12:00.000Z",
           "tone": "positive",
-          "themes": []
-        },
-        {
-          "title": "Quanta Services, Inc. (PWR) Has a $48 Billion Backlog as Demand for Power Infrastructure Surges",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZFVuZERYRWtVeEl4R2dlU2dhQTBlR2hvSkFDTHVYR25Icjh3cGJyQnpsVm82QXFmM290bzdfN1M0Rm1fY0h2U2dYc05iYVlVLW5IOEJ0c24xU0tzYk1ieU05WE5uM01mZ3BybHB2akZVWjQzYV9CRlhWaE1yX3FLc3FtZDB6c25sTVRINVlxWXBIRHplMkE?oc=5",
-          "publisher": "Yahoo Finance",
-          "published": "2026-12-23T17:39:45.000Z",
-          "tone": "positive",
-          "themes": []
-        },
-        {
-          "title": "What Quanta Services (PWR) Doubters Got Wrong",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPd2VCS1BobHRBR24yLU95U2Z4WXVRdHotc3lGc2VCSHNLVzd0WG9zQW9hTGRoak9ZY1IxTVltbW9vMUQ1anZ2TGxWbDlQNEMxeFhHVzNhSFh2SnMyT3RWUG0wTFJvVl9YMHlXV0lrZTJyN2Ixa2ZPOUVjSl82UnlWRWNUVmlMTENDN3pzSng2b19Vcmo5TjZ1X3RMYWo1MENGUHBRSmV4aUw5Q0ZuQlBRckRXYS00U1JtcE5N?oc=5",
-          "publisher": "Simply Wall St",
-          "published": "2026-12-23T17:12:56.000Z",
-          "tone": "neutral",
           "themes": []
         },
         {
@@ -639,6 +675,22 @@
           "published": "2026-12-21T16:51:00.000Z",
           "tone": "neutral",
           "themes": []
+        },
+        {
+          "title": "Quanta Services climbs 7% amid broad market rally (PWR)",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPRHFzQl9lTVJYUEZmZTdHTGVpbjRsb0RuZ19QYl8xMmV2cVBSVFpFNk45djhISmtSdGlFSVFwdTNRZHk1Y3BzdVZjVE5fam52MjIzY2NaNDdOVUxMVzdOa1NOcy1jMHR1TkI5YmlwU1RRN3dQdW5OUFNHU2gwa1pYdHp3WnZTWVcwX0UtM2wzam85bDJBSGYwRVFR?oc=5",
+          "publisher": "Seeking Alpha",
+          "published": "2026-12-17T18:41:27.000Z",
+          "tone": "positive",
+          "themes": []
+        },
+        {
+          "title": "3 Reasons Growth Investors Will Love Quanta Services (PWR)",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNdHFTbm1lUTE2UnBlR2JGN0Q4TXJTLTl0R2cyeV9TYzROa2VMR2xnZmUzOW5DU3Y2cHJEeW5BaVk2SFJnZktpWjJ3bXNjY21LNzRuN3Mwb2FEeXplRHQ0bWJQaU03eUR1dkhWTVpYSFdfOTEzVVJLNzZBaW5Bdmt0M1hFZU1MLXdmQVFHdHVBbjhraWpndFNTTjRMTzE?oc=5",
+          "publisher": "Yahoo Finance",
+          "published": "2026-12-16T16:45:02.000Z",
+          "tone": "neutral",
+          "themes": []
         }
       ]
     },
@@ -647,48 +699,48 @@
       "newResults": false,
       "headlines": [
         {
-          "title": "Weekly Recap: Siemens Energy orders rise 19% and expects new turbine-slot customer",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOcC1saXU0Q3B2RG10SlVTOTNsbDNjTlE0SEhqaklQY2RaN2xENVlBOE5nekZEUEljQk1tem5PdHV6MmFFc0p4bWZKTFJOMUM4OFM2WFg2ejNEN2VCaV9jSGc0amRhOFN5SlFFdnE0SlRYN1dRVDZ0bXkwZTUwdGM5ZDA0dnRjek0tMTBZeGkyTGkyeFg2TjFwaU1LOXo1VURaS1VCUU9ja2JobmVFbnFmbGVxbnJuNHAzbG1nb2R0OEw1OGJaeURkMC1NaEZWS0JSOWZjd2s2TS1MUQ?oc=5",
+          "title": "Key facts: Siemens Energy's €5 billion buyback averaged €144.84; Q1 results due Feb. 11",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQTy1jOF9ic0t5UVpPTEpPTG8wbV9GZ1hiQjM5NldNZGgweFZsb0JtMVVpM0pVYXBKQ3BhYUUySk1laGMweUlqSlpTY1lSREdmMWc2bTM2bXRVWEZrazNuR1h1NWNqSnZwVnk3T196M3oxenBkYmQ4SWx4dkhYVXQ3Wm1FcUVWVERGdjJpcHhNc2I5eGxrZWxxRE1EMW1xQWpTZjVwN0Q2M0NobjNmODRGMkVYQmU2UVJybEZUbmg1OTFidE1Wd2UwT1p3YTNtZEx1aDRqbDY1U1lWWjVv?oc=5",
           "publisher": "TradingView",
-          "published": "2026-12-28T05:00:00.000Z",
-          "tone": "positive",
-          "themes": []
-        },
-        {
-          "title": "Siemens Energy CEO Sees Solid Outlook on Broad Electrification",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNU1F6SDB3VjV3TjZaTFhlYXNwSmVNbkEzNG5QTDNBck9HYk1pOVd1WGNxLWtaNDdZcm1RcHJSWnJqaVpHNFQ1ZnRtd2FuTzBkN3B3NFBHQklRUEZWXzJBR1ItZGdydTM1UWhzT2tfUThJTldHQXpGcUtuYjVWQkVFRkY4Wlk4UTdWRXduQUVSd2U5NnpFdkwxQQ?oc=5",
-          "publisher": "EnergyNow.com",
-          "published": "2026-12-27T18:28:24.000Z",
+          "published": "2026-12-29T06:00:00.000Z",
           "tone": "neutral",
-          "themes": [
-            "grid"
-          ]
+          "themes": [],
+          "period": "2025-12-31"
         },
         {
-          "title": "Siemens Energy Profit Soars on AI-Driven Power Demand, Shares Hit Record",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPdG5naHh4UUxXd3pVcExHZ0NaVFhxQ2RqRnplM3VxSElKd1ZBVE0wNC11cUtqTmpZeGJSdzZEOXJSZWs5V201TTFKSWVBRGxHRVVMR1Z1VkEyVWlCeGg4V3FGam1zY2xfd19hbVRvZkJrRDkyWVg2XzVEMmhrMlFac1VjTGxUdkhjRGdYeng3SkdkWWU5SloxejFvT3pOTlMtX0FxNg?oc=5",
-          "publisher": "EnergyNow.com",
-          "published": "2026-12-25T16:30:07.000Z",
-          "tone": "positive",
-          "themes": [
-            "datacentres"
-          ]
+          "title": "Siemens Energy, Standard Uranium and RWE: Nuclear Power Needs Fuel and These Three Stocks Could Benefit",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOTEMzeC1faDVEUGxGMUNKV0ZmVDNTcFNzSVJxMGozWDFNenlmeVRjTFFqMWhNUTNPUDR5RVBJSTI4LVEtYzhGaGxFTmF0MHpGM0MxNUVoa0V2eWxVV25RU2pBWWRjN0V5V0FxSUI3SkZHZ2lFNlI0ZVdBQ2Foa0JJZVI2QWctQktlWjRsdjBwWXJNTVM0c25hcTlBOUpGR2pOWHo4cmlpaHVhUlZEZ1NxZEdNVjR6akdHTFluR2p5RGFMd3pMNlVMb3dTS2ZVZHlu?oc=5",
+          "publisher": "Stockhouse",
+          "published": "2026-12-29T04:53:42.000Z",
+          "tone": "neutral",
+          "themes": []
         },
         {
           "title": "Siemens Energy CEO Sees Data Center Boom Lasting on Power Needs",
           "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQNG9NWHo3c3FtVHkzbmxwZVEwcnJpeElka3czUTlpbjJkZFBiYXZGN3dlYjhKZ1pPOE1rVlotMVFoaFNKVEljSldhek5sX09KU3lQRDFCNGdDU2taVVR2RTY5RjBvWldXQ045WTY5YlZxOENLejdibnJpUkg4eFhhcVNjX3A5TTd4c2N2M0VyaUJMX2trN2ZRdzBn?oc=5",
           "publisher": "EnergyNow.com",
-          "published": "2026-12-24T22:53:30.000Z",
+          "published": "2026-12-28T12:12:05.000Z",
           "tone": "neutral",
           "themes": [
             "datacentres"
           ]
         },
         {
-          "title": "Key facts: Siemens Energy orders rise 19%; says slot reassignment may help, not hurt demand",
-          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPakhydkpCRjhFWXVCSFV6SUVWSGpwakFrSk91THBNdXU0UzU0SUlEUWtzQW1BME5vbzlLX0ZBNldKcWNuSkhEcC1vZmNxS2ZOUEItSGJPRnpuaHRpVUFuUmlUZ0tqYkpVRENuczBzN2hFUVduaEJuUW4zbTZRZmdYaGpuNmdJS0xKLUtDMExsMXg4SGt6TVFuRVlPdFg3VkduVzNmUXV4SWtIR3hiVHRaaXVtWHc4N0FHc3BuTzVuNHR3bzlWb0xZOFNSZ1BCTzZmaTNqMGRDdy1IbDhsUGowQUlQbw?oc=5",
+          "title": "Siemens Energy India ENRIN Trading Window Closure Q1",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPRmgzdnVraWJicHFjQlI5dXNsSGhDTTZST2RGU25FZGRSMUdLdF9BZWJHMU1DTEs5QmdzTHBWQnRZQmtHTFpjX29XeTJGQmRHR1BKTEUyMWtEZmlrVzhfd3dEek1RZHo4b3E4ZGdYN2FNd0JRYzhmZXB6M1ZvVk1ZdDlSd1h2RVV3cmgzOFBPY1diMnczLW45cm9aYnpWdjBtV0tOVy1uQkVvVmpfRDVYV1ZHNHNlMjNHOXRLeXgzVzFXVE15cy1yMmpQeGcxUQ?oc=5",
+          "publisher": "Kalkine India",
+          "published": "2026-12-28T10:15:00.000Z",
+          "tone": "neutral",
+          "themes": [
+            "india"
+          ],
+          "period": "2025-12-31"
+        },
+        {
+          "title": "Weekly Recap: Siemens Energy orders rise 19% and expects new turbine-slot customer",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOcC1saXU0Q3B2RG10SlVTOTNsbDNjTlE0SEhqaklQY2RaN2xENVlBOE5nekZEUEljQk1tem5PdHV6MmFFc0p4bWZKTFJOMUM4OFM2WFg2ejNEN2VCaV9jSGc0amRhOFN5SlFFdnE0SlRYN1dRVDZ0bXkwZTUwdGM5ZDA0dnRjek0tMTBZeGkyTGkyeFg2TjFwaU1LOXo1VURaS1VCUU9ja2JobmVFbnFmbGVxbnJuNHAzbG1nb2R0OEw1OGJaeURkMC1NaEZWS0JSOWZjd2s2TS1MUQ?oc=5",
           "publisher": "TradingView",
-          "published": "2026-12-23T06:00:00.000Z",
+          "published": "2026-12-28T05:00:00.000Z",
           "tone": "positive",
           "themes": []
         }
