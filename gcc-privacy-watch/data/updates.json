@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2027-01-01T11:24:53.553Z",
+  "generatedAt": "2027-01-02T10:36:02.629Z",
   "retentionDays": 120,
-  "count": 106,
+  "count": 107,
   "items": [
     {
       "id": "ae1297fb7889",
@@ -18,12 +18,12 @@
       "firstSeen": "2027-01-01T11:24:53.551Z"
     },
     {
-      "id": "e7ac8b152de9",
-      "title": "Surfshark's no-log policy explored – how secure is your personal data with Surfshark VPN?",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQd3B1emxXdEItNFRZUFZHY0pPTG9hN1poTmlmRUJUYmdXc3pZYzJhei1JNDBraVM1OVc5bmJQeHZYLU9WMUxRSzBZX2dVTUVSYVRObThTX0xtYUd6SVZNWm5fbTFkTFp2eVoySWlCNHIxSFZIdXc4UFJ2MzBwQ1o4OGVR?oc=5",
-      "publisher": "TechRadar",
-      "publisherUrl": "https://www.techradar.com",
-      "published": "2027-01-01T04:41:30.000Z",
+      "id": "8d4a148aabb0",
+      "title": "Wyoming Cyberattack: Personal Data Taken, What to Do Now",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1GTzVrLXBTN0t1VVRzd2VuQWxDM1lab1VOVkx1RzI2TXV2d3U0TUpTQ3ZOTVc4ZlV3U0NwOXFJRFRGS2pNTzBqT3NNaF9zcW9zdXJFUzVZSXhTYjZaWnk4S29oWTVYLVB4VjdsVGVWZWcxdnRKVWo5Rg?oc=5",
+      "publisher": "Digital Boom",
+      "publisherUrl": "https://adigitalboom.com",
+      "published": "2026-12-31T20:25:34.000Z",
       "description": "",
       "countries": [
         "SA"
@@ -32,18 +32,32 @@
       "firstSeen": "2026-12-30T10:55:55.330Z"
     },
     {
-      "id": "8d4a148aabb0",
-      "title": "Wyoming Cyberattack: Personal Data Taken, What to Do Now",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1GTzVrLXBTN0t1VVRzd2VuQWxDM1lab1VOVkx1RzI2TXV2d3U0TUpTQ3ZOTVc4ZlV3U0NwOXFJRFRGS2pNTzBqT3NNaF9zcW9zdXJFUzVZSXhTYjZaWnk4S29oWTVYLVB4VjdsVGVWZWcxdnRKVWo5Rg?oc=5",
-      "publisher": "Digital Boom",
-      "publisherUrl": "https://adigitalboom.com",
-      "published": "2026-12-29T18:51:16.000Z",
+      "id": "e7ac8b152de9",
+      "title": "Surfshark's no-log policy explored – how secure is your personal data with Surfshark VPN?",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQd3B1emxXdEItNFRZUFZHY0pPTG9hN1poTmlmRUJUYmdXc3pZYzJhei1JNDBraVM1OVc5bmJQeHZYLU9WMUxRSzBZX2dVTUVSYVRObThTX0xtYUd6SVZNWm5fbTFkTFp2eVoySWlCNHIxSFZIdXc4UFJ2MzBwQ1o4OGVR?oc=5",
+      "publisher": "TechRadar",
+      "publisherUrl": "https://www.techradar.com",
+      "published": "2026-12-31T10:41:32.000Z",
       "description": "",
       "countries": [
-        "AE"
+        "SA"
       ],
       "category": "news",
       "firstSeen": "2026-12-30T10:55:55.330Z"
+    },
+    {
+      "id": "1c36fa975de9",
+      "title": "Croatia investigates personal data breaches following cyberattacks on banks, retailers",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRXlHR2VTeGpmcnZpd096SmFjOVc1X2JoclRGMU9yRkdTOEl1RGI2dDhwbnpyT1JtLXB2N1I2VXNuWTV1clJnZXFJTGhsQTBBT190WVN6MjlYbmpQdzlra1JISm91ZkVaaGVPOC1CamRITHU0MkdMaUxTSHpIeDE5OGxyY0haeUdaNUVIZXJrN1Z2Ym5uMW1JNTB4Zl9HMllsY3FGRHpYbTZldHFERkhaMUVIYVJyWVNCX0NrRGFn?oc=5",
+      "publisher": "Anadolu Ajansı",
+      "publisherUrl": "https://aa.com.tr",
+      "published": "2026-12-30T10:40:02.000Z",
+      "description": "",
+      "countries": [
+        "KW"
+      ],
+      "category": "news",
+      "firstSeen": "2027-01-02T10:36:02.627Z"
     },
     {
       "id": "cab1425f2aac",
